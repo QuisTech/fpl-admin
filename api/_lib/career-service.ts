@@ -794,10 +794,15 @@ export class CareerService {
       }
     }
 
-    if (missingGws.length > 0 || !userRealHistory.transfers || userRealHistory.transfers.length === 0) {
+    const maxTransferEvent = Array.isArray(userRealHistory.transfers) && userRealHistory.transfers.length > 0
+      ? Math.max(...userRealHistory.transfers.map((t: any) => t.event || 0))
+      : 0;
+    const needsTransfers = !userRealHistory.transfers || userRealHistory.transfers.length === 0 || maxTransferEvent < effectiveEndGw || missingGws.length > 0;
+
+    if (missingGws.length > 0 || needsTransfers) {
       try {
         const fetchPromises: Promise<any>[] = [];
-        if (!userRealHistory.transfers || userRealHistory.transfers.length === 0) {
+        if (needsTransfers) {
           fetchPromises.push(
             axios.get(`${this.FPL_BASE}/entry/${cleanId}/transfers/`, { headers: { 'User-Agent': 'Mozilla/5.0' }, timeout: 6000 })
               .then(res => { if (Array.isArray(res.data)) userRealHistory.transfers = res.data; })
@@ -854,7 +859,8 @@ export class CareerService {
     let squadValueDisplay = existingHuman?.squadValueDisplay;
     let teamValueDisplay = existingHuman?.teamValueDisplay;
 
-    const gwPickData = userRealHistory?.picksByGw?.[String(gw)] || userRealHistory?.picksByGw?.[gw];
+    const gwPickData = userRealHistory?.picksByGw?.[String(gw)] || userRealHistory?.picksByGw?.[gw] || (userGwRecord?.livePicks ? { picks: userGwRecord.livePicks, entry_history: userGwRecord } : null);
+    const prevGwPickData = gw > 1 ? (userRealHistory?.picksByGw?.[String(gw - 1)] || userRealHistory?.picksByGw?.[gw - 1]) : null;
     if ((!startingXI || startingXI.length === 0) && gwPickData?.picks && Array.isArray(gwPickData.picks)) {
       const starters = gwPickData.picks.filter((p: any) => p.position <= 11);
       const reserves = gwPickData.picks.filter((p: any) => p.position > 11);
@@ -901,30 +907,72 @@ export class CareerService {
 
       if (transfersIn.length === 0 && Array.isArray(userRealHistory?.transfers)) {
         const gwTransfers = userRealHistory.transfers.filter((t: any) => t.event === gw);
-        transfersIn = gwTransfers.map((t: any) => {
-          const pIn = baseData.players.find((pl: any) => pl.id === t.element_in);
-          return {
-            id: t.element_in,
-            name: pIn ? this.getDisambiguatedName(pIn, baseData.players) : `Player ${t.element_in}`,
-            position: pIn?.element_type === 1 ? 'GKP' : pIn?.element_type === 2 ? 'DEF' : pIn?.element_type === 3 ? 'MID' : 'FWD',
-            costDisplay: `£${((t.element_in_cost || 0) / 10).toFixed(1)}m`
-          };
-        });
-        transfersOut = gwTransfers.map((t: any) => {
-          const pOut = baseData.players.find((pl: any) => pl.id === t.element_out);
-          return {
-            id: t.element_out,
-            name: pOut ? this.getDisambiguatedName(pOut, baseData.players) : `Player ${t.element_out}`,
-            position: pOut?.element_type === 1 ? 'GKP' : pOut?.element_type === 2 ? 'DEF' : pOut?.element_type === 3 ? 'MID' : 'FWD',
-            costDisplay: `£${((t.element_out_cost || 0) / 10).toFixed(1)}m`
-          };
-        });
+        if (gwTransfers.length > 0) {
+          transfersIn = gwTransfers.map((t: any) => {
+            const pIn = baseData.players.find((pl: any) => pl.id === t.element_in);
+            return {
+              id: t.element_in,
+              name: pIn ? this.getDisambiguatedName(pIn, baseData.players) : `Player ${t.element_in}`,
+              position: pIn?.element_type === 1 ? 'GKP' : pIn?.element_type === 2 ? 'DEF' : pIn?.element_type === 3 ? 'MID' : 'FWD',
+              costDisplay: `£${((t.element_in_cost || pIn?.now_cost || 0) / 10).toFixed(1)}m`
+            };
+          });
+          transfersOut = gwTransfers.map((t: any) => {
+            const pOut = baseData.players.find((pl: any) => pl.id === t.element_out);
+            return {
+              id: t.element_out,
+              name: pOut ? this.getDisambiguatedName(pOut, baseData.players) : `Player ${t.element_out}`,
+              position: pOut?.element_type === 1 ? 'GKP' : pOut?.element_type === 2 ? 'DEF' : pOut?.element_type === 3 ? 'MID' : 'FWD',
+              costDisplay: `£${((t.element_out_cost || pOut?.now_cost || 0) / 10).toFixed(1)}m`
+            };
+          });
+        }
       }
+
+      // Squad diff fallback: If transfers endpoint is missing, delayed, or empty, diff current 15 picks against previous 15 picks
+      if (transfersIn.length === 0 && prevGwPickData?.picks && Array.isArray(prevGwPickData.picks) && gwPickData?.picks && Array.isArray(gwPickData.picks)) {
+        const prevIds = new Set<number>(prevGwPickData.picks.map((p: any) => p.element));
+        const currIds = new Set<number>(gwPickData.picks.map((p: any) => p.element));
+        const diffIn = gwPickData.picks.filter((p: any) => !prevIds.has(p.element));
+        const diffOut = prevGwPickData.picks.filter((p: any) => !currIds.has(p.element));
+
+        if (diffIn.length > 0 && diffOut.length > 0) {
+          transfersIn = diffIn.map((p: any) => {
+            const pIn = baseData.players.find((pl: any) => pl.id === p.element);
+            return {
+              id: p.element,
+              name: pIn ? this.getDisambiguatedName(pIn, baseData.players) : `Player ${p.element}`,
+              position: pIn?.element_type === 1 ? 'GKP' : pIn?.element_type === 2 ? 'DEF' : pIn?.element_type === 3 ? 'MID' : 'FWD',
+              costDisplay: `£${((pIn?.now_cost || 50) / 10).toFixed(1)}m`
+            };
+          });
+          transfersOut = diffOut.map((p: any) => {
+            const pOut = baseData.players.find((pl: any) => pl.id === p.element);
+            return {
+              id: p.element,
+              name: pOut ? this.getDisambiguatedName(pOut, baseData.players) : `Player ${p.element}`,
+              position: pOut?.element_type === 1 ? 'GKP' : pOut?.element_type === 2 ? 'DEF' : pOut?.element_type === 3 ? 'MID' : 'FWD',
+              costDisplay: `£${((pOut?.now_cost || 50) / 10).toFixed(1)}m`
+            };
+          });
+        }
+      }
+    }
+
+    let decisionLog = '';
+    if (transfersIn.length > 0 && transfersOut.length > 0) {
+      const transferStr = transfersIn.map((t: any, idx: number) => {
+        const out = transfersOut[idx];
+        return `${out?.name || 'Player'} (${out?.position || ''}) → ${t.name} (${t.position || ''})`;
+      }).join(', ');
+      decisionLog = `Real Transfer: ${transferStr}. Captain: ${captain?.web_name || 'Captain'} (2×).`;
+    } else if (userGwRecord?.event_transfers === 0 || transfersIn.length === 0) {
+      decisionLog = `No transfers made in real life (Free Transfer rolled). Captain: ${captain?.web_name || 'Captain'} (2×).`;
     }
 
     return {
       gameweek: gw,
-      transfers: userGwRecord?.event_transfers || 0,
+      transfers: userGwRecord?.event_transfers || transfersIn.length || 0,
       transfersCost: humanHit,
       grossPoints: humanGross,
       netPoints: humanNet,
@@ -940,7 +988,8 @@ export class CareerService {
       transfersOut,
       bankDisplay,
       squadValueDisplay,
-      teamValueDisplay
+      teamValueDisplay,
+      decisionLog
     };
   }
 

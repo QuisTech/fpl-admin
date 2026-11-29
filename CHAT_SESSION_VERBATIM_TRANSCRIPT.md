@@ -33388,3 +33388,33 @@ Why is that so difficult for you to do?
   3. Under Points Row: Dedicated row (`min-h-[18px] my-1`) rendering the `[● Viewing]` badge directly underneath the points on the active card, with matching reserved spacing on unselected cards to keep the cards perfectly level.
   4. Hits Row: Clean disciplinary line (`Hits: 0 pts`).
 - Verified TypeScript compilation (`tsc --noEmit`) with 0 errors across both repositories and deployed to `origin/main`.
+
+
+### User Request
+You are wrong here:
+GW12 Your Real Decision
+2 Net Pts
+No transfers made in real life (Free Transfer rolled).
+
+Your Real Transfer Execution
+Switch to Frozen AI
+No transfers made in real life (Free Transfer rolled)
+Bank:
+£0.2m
+Squad:
+£102.4m
+(£102.6m)
+
+I did Dubravka to Kinsky, so why is it saying No transfers made in real life (Free Transfer rolled). GW 12 is still ongoing anyways so I don't if that has to do with anything...
+[GW12 Real Lineup: Kinsky GKP £4.5m 0 pts, Evanilson (C) 2×, etc.]
+
+### Assistant Response
+- Diagnosed the root cause of the missing real transfer detection for GW12:
+  1. Stale Transfers Cache: In `CareerService.ensureUserRealHistory`, the condition `if (!userRealHistory.transfers || userRealHistory.transfers.length === 0)` halted fetching new transfers once any transfers existed in local disk cache (`user_real_history_532002.json`). As a result, transfers made for GW11 (Saliba → Van Hecke) and GW12 (Dubravka → Kinsky) were never ingested into the local cache.
+  2. Missing Squad Diff Fallback: If the official transfers endpoint was stale, delayed, or missing, `buildHumanComparison` had no mechanism to infer real transfers by comparing consecutive gameweek pick sets.
+- Implemented Comprehensive Fix in `api/_lib/career-service.ts`:
+  1. Dynamic Transfers Refresh: Updated `ensureUserRealHistory` to automatically fetch fresh transfers from `/entry/${cleanId}/transfers/` whenever the highest cached transfer event is less than `effectiveEndGw` or whenever missing gameweeks are detected.
+  2. Ingested Live Transfers: Fetched live FPL API transfers, updating `user_real_history_532002.json` with the user's real GW12 transfer (`element_in: 496` [Kinsky], `element_out: 497` [Dubravka]).
+  3. Resilient Squad Diff Fallback: Added automatic squad diffing between GW(n-1) picks and GW(n) picks in `buildHumanComparison` as a failsafe so real transfers are guaranteed to be detected regardless of external API caching.
+  4. Real Decision Log: Formulated explicit `decisionLog` (`Real Transfer: Dubravka (GKP) → Kinsky (GKP). Captain: Evanilson (2×).`) and populated `transfersIn` and `transfersOut` with exact player names, positions, and price tags.
+- Verified TypeScript compilation (`tsc --noEmit`) with 0 errors across both repositories and deployed to `origin/main`.
