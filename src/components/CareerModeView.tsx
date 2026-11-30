@@ -207,6 +207,77 @@ export const CareerModeView = ({
       cloned.totalPoints = runningTotal;
 
       if (latestGw.humanComparison && cloned.humanSummary) {
+        if (latestGw.humanComparison.startingXI && latestGw.humanComparison.startingXI.length > 0) {
+          latestGw.humanComparison.startingXI.forEach(p => {
+            if (liveMap[p.id]) {
+              p.points = liveMap[p.id].points;
+              p.minutes = liveMap[p.id].minutes;
+            }
+          });
+          if (latestGw.humanComparison.bench) {
+            latestGw.humanComparison.bench.forEach(p => {
+              if (liveMap[p.id]) {
+                p.points = liveMap[p.id].points;
+                p.minutes = liveMap[p.id].minutes;
+              }
+            });
+          }
+          if (latestGw.humanComparison.captain && liveMap[latestGw.humanComparison.captain.id]) {
+            latestGw.humanComparison.captain.points = liveMap[latestGw.humanComparison.captain.id].points;
+            latestGw.humanComparison.captain.minutes = liveMap[latestGw.humanComparison.captain.id].minutes;
+          }
+          if (latestGw.humanComparison.viceCaptain && liveMap[latestGw.humanComparison.viceCaptain.id]) {
+            latestGw.humanComparison.viceCaptain.points = liveMap[latestGw.humanComparison.viceCaptain.id].points;
+            latestGw.humanComparison.viceCaptain.minutes = liveMap[latestGw.humanComparison.viceCaptain.id].minutes;
+          }
+
+          // Active captain promotion for human
+          if (latestGw.humanComparison.captain && latestGw.humanComparison.captain.minutes === 0 &&
+              latestGw.humanComparison.viceCaptain && (liveMap[latestGw.humanComparison.viceCaptain.id]?.minutes || 0) > 0) {
+            const capStarter = latestGw.humanComparison.startingXI.find(p => p.id === latestGw.humanComparison?.captain?.id);
+            const vcStarter = latestGw.humanComparison.startingXI.find(p => p.id === latestGw.humanComparison?.viceCaptain?.id);
+            if (capStarter) capStarter.multiplier = 1;
+            if (vcStarter) vcStarter.multiplier = 2;
+          }
+
+          let humanGross = latestGw.humanComparison.startingXI.reduce((sum, p) => sum + (p.points || 0) * (p.multiplier || 1), 0);
+
+          // Auto-subs check if any starter featured with 0 mins
+          if (latestGw.humanComparison.bench && latestGw.humanComparison.bench.length > 0) {
+            const usedSubIds = new Set<number>();
+            latestGw.humanComparison.startingXI.forEach(starter => {
+              if (starter.minutes === 0) {
+                const sPos = starter.position;
+                const subIdx = latestGw.humanComparison!.bench!.findIndex(b => {
+                  if (usedSubIds.has(b.id)) return false;
+                  if (sPos === 'GKP') return b.position === 'GKP';
+                  return b.position !== 'GKP';
+                });
+                if (subIdx !== -1) {
+                  const sub = latestGw.humanComparison!.bench![subIdx];
+                  if (sub && (sub.minutes || 0) > 0) {
+                    usedSubIds.add(sub.id);
+                    humanGross += sub.points || 0;
+                  }
+                }
+              }
+            });
+          }
+
+          const prevGross = latestGw.humanComparison.grossPoints || 0;
+          if (humanGross > prevGross || prevGross <= 2) {
+            const diff = humanGross - prevGross;
+            latestGw.humanComparison.grossPoints = humanGross;
+            latestGw.humanComparison.netPoints = humanGross - (latestGw.humanComparison.transfersCost || 0);
+            if (typeof latestGw.humanComparison.cumulativePoints === 'number') {
+              latestGw.humanComparison.cumulativePoints += diff;
+            }
+            if (cloned.humanSummary && typeof cloned.humanSummary.totalPoints === 'number') {
+              cloned.humanSummary.totalPoints += diff;
+            }
+          }
+        }
+
         latestGw.humanComparison.alphaDelta = latestGw.netPoints - latestGw.humanComparison.netPoints;
         let cumAlpha = 0;
         cloned.gameweeks.forEach(g => {

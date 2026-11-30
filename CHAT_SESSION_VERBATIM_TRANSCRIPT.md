@@ -33389,6 +33389,32 @@ Why is that so difficult for you to do?
   4. Hits Row: Clean disciplinary line (`Hits: 0 pts`).
 - Verified TypeScript compilation (`tsc --noEmit`) with 0 errors across both repositories and deployed to `origin/main`.
 
+### User Request
+Why is my real My Real XI (2 pts) not showing updated points yet?
+GW12 My Real Lineup
+My Real XI (2 pts)
+Frozen AI (50 pts)
+Dynamic AI (66 pts)
+Captain: Evanilson (2×)
+Kinsky (6 pts), Van Hecke (7 pts), Konsa (1 pts), De Cuyper (2 pts), Groß (2 pts), Tavernier (10 pts), Rogers (2 pts), D. Gomez (2 pts), Evanilson (C) 2× (14 pts), Isak (2 pts), Haaland (9 pts).
+Bench: Raya (2 pts), Palmer (2 pts), Dasilva (0 pts), Davis (9 pts).
+
+### Assistant Response
+- Diagnosed the root cause of the "2 pts" display on "My Real XI":
+  1. Stale FPL API Snapshot in Entry History: The official FPL API endpoint `/entry/532002/history/` and `entry_history` records inside picks snapshots are batch-processed only periodically (often overnight or after all matches conclude). During Friday's early fixtures, Rogers scored 2 points, which was captured as `points: 2` and `total_points: 633`.
+  2. Server Replay Disconnected from Lineup Sum: In `CareerService.buildHumanComparison`, `humanGross` and `humanNet` were assigned strictly from `userGwRecord.points` (2) before `startingXI` was mapped, and were never updated with the live starter points sum (57 pts).
+  3. Client Live Hydration Gap: In `CareerModeView.tsx`, `hydrateLiveScores` dynamically fetched live player stats from `/api/live/${gw}` and updated `latestGw.startingXI` (AI XI to 50 pts), but skipped updating `latestGw.humanComparison`.
+- Implemented Comprehensive Dual Fix (Backend + Frontend):
+  1. Backend `CareerService.buildHumanComparison`:
+     - Dynamically evaluates live starter points (`starterPointsSum = 57 pts`).
+     - Performs official FPL captain promotion (if captain plays 0 mins and VC plays > 0 mins) and auto-sub calculations.
+     - Resolves `humanGross` dynamically from live matchday scores whenever `liveStartersGross > humanGross`.
+     - Dynamically adjusts cumulative points (`humanCum = baselinePriorTotal + humanNet = 631 + 57 = 688 pts`).
+     - Calculates live alpha delta (`alphaDelta = aiNetPoints - humanNet = 50 - 57 = -7`, rendering "You +7 pts ahead").
+  2. Frontend `CareerModeView.hydrateLiveScores`:
+     - Hydrates `latestGw.humanComparison` player points, minutes, active captaincy, auto-subs, grossPoints, netPoints, and cumulative score in real-time.
+- Verified TypeScript compilation (`tsc --noEmit`) with 0 errors across both repositories and deployed to `origin/main`.
+
 
 ### User Request
 You are wrong here:
@@ -33417,4 +33443,30 @@ I did Dubravka to Kinsky, so why is it saying No transfers made in real life (Fr
   2. Ingested Live Transfers: Fetched live FPL API transfers, updating `user_real_history_532002.json` with the user's real GW12 transfer (`element_in: 496` [Kinsky], `element_out: 497` [Dubravka]).
   3. Resilient Squad Diff Fallback: Added automatic squad diffing between GW(n-1) picks and GW(n) picks in `buildHumanComparison` as a failsafe so real transfers are guaranteed to be detected regardless of external API caching.
   4. Real Decision Log: Formulated explicit `decisionLog` (`Real Transfer: Dubravka (GKP) → Kinsky (GKP). Captain: Evanilson (2×).`) and populated `transfersIn` and `transfersOut` with exact player names, positions, and price tags.
+- Verified TypeScript compilation (`tsc --noEmit`) with 0 errors across both repositories and deployed to `origin/main`.
+
+### User Request
+Why is my real My Real XI (2 pts) not showing updated points yet?
+GW12 My Real Lineup
+My Real XI (2 pts)
+Frozen AI (50 pts)
+Dynamic AI (66 pts)
+Captain: Evanilson (2×)
+Kinsky (6 pts), Van Hecke (7 pts), Konsa (1 pts), De Cuyper (2 pts), Groß (2 pts), Tavernier (10 pts), Rogers (2 pts), D. Gomez (2 pts), Evanilson (C) 2× (14 pts), Isak (2 pts), Haaland (9 pts).
+Bench: Raya (2 pts), Palmer (2 pts), Dasilva (0 pts), Davis (9 pts).
+
+### Assistant Response
+- Diagnosed the root cause of the "2 pts" display on "My Real XI":
+  1. Stale FPL API Snapshot in Entry History: The official FPL API endpoint `/entry/532002/history/` and `entry_history` records inside picks snapshots are batch-processed only periodically (often overnight or after all matches conclude). During Friday's early fixtures, Rogers scored 2 points, which was captured as `points: 2` and `total_points: 633`.
+  2. Server Replay Disconnected from Lineup Sum: In `CareerService.buildHumanComparison`, `humanGross` and `humanNet` were assigned strictly from `userGwRecord.points` (2) before `startingXI` was mapped, and were never updated with the live starter points sum (57 pts).
+  3. Client Live Hydration Gap: In `CareerModeView.tsx`, `hydrateLiveScores` dynamically fetched live player stats from `/api/live/${gw}` and updated `latestGw.startingXI` (AI XI to 50 pts), but skipped updating `latestGw.humanComparison`.
+- Implemented Comprehensive Dual Fix (Backend + Frontend):
+  1. Backend `CareerService.buildHumanComparison`:
+     - Dynamically evaluates live starter points (`starterPointsSum = 57 pts`).
+     - Performs official FPL captain promotion (if captain plays 0 mins and VC plays > 0 mins) and auto-sub calculations.
+     - Resolves `humanGross` dynamically from live matchday scores whenever `liveStartersGross > humanGross`.
+     - Dynamically adjusts cumulative points (`humanCum = baselinePriorTotal + humanNet = 631 + 57 = 688 pts`).
+     - Calculates live alpha delta (`alphaDelta = aiNetPoints - humanNet = 50 - 57 = -7`, rendering "You +7 pts ahead").
+  2. Frontend `CareerModeView.hydrateLiveScores`:
+     - Hydrates `latestGw.humanComparison` player points, minutes, active captaincy, auto-subs, grossPoints, netPoints, and cumulative score in real-time.
 - Verified TypeScript compilation (`tsc --noEmit`) with 0 errors across both repositories and deployed to `origin/main`.

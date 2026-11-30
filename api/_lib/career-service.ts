@@ -843,12 +843,6 @@ export class CareerService {
     runningAlpha: number,
     existingHuman?: any
   ): any {
-    const humanGross = userGwRecord ? (typeof userGwRecord.points === 'number' ? userGwRecord.points : aiNetPoints) : aiNetPoints;
-    const humanHit = userGwRecord ? (userGwRecord.event_transfers_cost || 0) : 0;
-    const humanNet = humanGross - humanHit;
-    const humanCum = userGwRecord?.total_points || humanNet;
-    const alphaDelta = aiNetPoints - humanNet;
-
     let startingXI = existingHuman?.startingXI;
     let bench = existingHuman?.bench;
     let captain = existingHuman?.captain;
@@ -959,6 +953,93 @@ export class CareerService {
       }
     }
 
+    // Refresh live stats into startingXI, bench, captain, and viceCaptain if actualStats are provided
+    if (startingXI && startingXI.length > 0 && actualStats && Object.keys(actualStats).length > 0) {
+      startingXI.forEach((p: any) => {
+        if (actualStats[p.id]) {
+          p.points = actualStats[p.id].points;
+          p.minutes = actualStats[p.id].minutes;
+        }
+      });
+      if (bench && bench.length > 0) {
+        bench.forEach((p: any) => {
+          if (actualStats[p.id]) {
+            p.points = actualStats[p.id].points;
+            p.minutes = actualStats[p.id].minutes;
+          }
+        });
+      }
+      if (captain && actualStats[captain.id]) {
+        captain.points = actualStats[captain.id].points;
+        captain.minutes = actualStats[captain.id].minutes;
+      }
+      if (viceCaptain && actualStats[viceCaptain.id]) {
+        viceCaptain.points = actualStats[viceCaptain.id].points;
+        viceCaptain.minutes = actualStats[viceCaptain.id].minutes;
+      }
+    }
+
+    // Captaincy promotion: If captain featured with 0 mins and vice-captain featured with > 0 mins
+    if (captain && captain.minutes === 0 && viceCaptain && (actualStats[viceCaptain.id]?.minutes || 0) > 0) {
+      if (startingXI && startingXI.length > 0) {
+        const cStarter = startingXI.find((p: any) => p.id === captain.id);
+        const vcStarter = startingXI.find((p: any) => p.id === viceCaptain.id);
+        if (cStarter) cStarter.multiplier = 1;
+        if (vcStarter) vcStarter.multiplier = 2;
+      }
+    }
+
+    // Auto-substitutions calculation for human team if any starter featured with 0 minutes
+    const autoSubs: { outPlayer: string; inPlayer: string; points: number }[] = [];
+    if (startingXI && startingXI.length > 0 && bench && bench.length > 0) {
+      const usedSubIds = new Set<number>();
+      startingXI.forEach((starter: any) => {
+        if (starter.minutes === 0) {
+          const sPos = starter.position;
+          const subIdx = bench.findIndex((b: any) => {
+            if (usedSubIds.has(b.id)) return false;
+            if (sPos === 'GKP') return b.position === 'GKP';
+            return b.position !== 'GKP';
+          });
+          if (subIdx !== -1) {
+            const candidate = bench[subIdx];
+            if (candidate && (candidate.minutes || 0) > 0) {
+              usedSubIds.add(candidate.id);
+              autoSubs.push({
+                outPlayer: starter.name || starter.web_name,
+                inPlayer: candidate.name || candidate.web_name,
+                points: candidate.points || 0
+              });
+            }
+          }
+        }
+      });
+    }
+
+    const starterPointsSum = startingXI && startingXI.length > 0
+      ? startingXI.reduce((sum: number, p: any) => sum + (p.points || 0) * (p.multiplier || 1), 0)
+      : 0;
+    const autoSubPts = autoSubs.reduce((sum, a) => sum + a.points, 0);
+    const liveStartersGross = starterPointsSum + autoSubPts;
+
+    let humanGross = userGwRecord ? (typeof userGwRecord.points === 'number' ? userGwRecord.points : aiNetPoints) : aiNetPoints;
+    if (liveStartersGross > 0 && (liveStartersGross > humanGross || !userGwRecord || typeof userGwRecord.points !== 'number')) {
+      humanGross = liveStartersGross;
+    }
+    const humanHit = userGwRecord ? (userGwRecord.event_transfers_cost || 0) : 0;
+    const humanNet = humanGross - humanHit;
+
+    let humanCum = userGwRecord?.total_points || humanNet;
+    if (userGwRecord && typeof userGwRecord.total_points === 'number' && typeof userGwRecord.points === 'number') {
+      if (humanGross !== userGwRecord.points) {
+        const baselinePriorTotal = userGwRecord.total_points - userGwRecord.points;
+        humanCum = baselinePriorTotal + humanNet;
+      }
+    }
+
+    const alphaDelta = aiNetPoints - humanNet;
+    const cumulativeAlphaDelta = runningAlpha + alphaDelta;
+
     let decisionLog = '';
     if (transfersIn.length > 0 && transfersOut.length > 0) {
       const transferStr = transfersIn.map((t: any, idx: number) => {
@@ -970,6 +1051,10 @@ export class CareerService {
       decisionLog = `No transfers made in real life (Free Transfer rolled). Captain: ${captain?.web_name || 'Captain'} (2×).`;
     }
 
+    if (autoSubs.length > 0) {
+      decisionLog += ` Auto-sub: ${autoSubs.map(a => `${a.inPlayer} (+${a.points} pts)`).join(', ')}.`;
+    }
+
     return {
       gameweek: gw,
       transfers: userGwRecord?.event_transfers || transfersIn.length || 0,
@@ -979,7 +1064,7 @@ export class CareerService {
       cumulativePoints: humanCum,
       overallRank: userGwRecord?.overall_rank,
       alphaDelta,
-      cumulativeAlphaDelta: runningAlpha,
+      cumulativeAlphaDelta,
       startingXI,
       bench,
       captain,
@@ -989,7 +1074,8 @@ export class CareerService {
       bankDisplay,
       squadValueDisplay,
       teamValueDisplay,
-      decisionLog
+      decisionLog,
+      autoSubs
     };
   }
 
@@ -1163,19 +1249,7 @@ export class CareerService {
         g.cumulativePoints = runningTotal;
 
         const userGwRecord = userHistoryEvents.find((e: any) => e.event === g.gameweek);
-        if (userGwRecord) {
-          let humanGross = userGwRecord.points;
-          if (userGwRecord.livePicks && Array.isArray(userGwRecord.livePicks) && Object.keys(stats).length > 0) {
-            humanGross = userGwRecord.livePicks
-              .filter((p: any) => p.position <= 11)
-              .reduce((sum: number, p: any) => sum + (stats[p.element]?.points || 0) * (p.multiplier || 1), 0);
-          }
-          const humanHit = userGwRecord.event_transfers_cost || 0;
-          const humanNet = humanGross - humanHit;
-          const humanCum = userGwRecord.total_points || (runningTotal - runningAlpha + humanNet);
-          const alphaDelta = g.netPoints - humanNet;
-          runningAlpha += alphaDelta;
-
+        if (userGwRecord || userRealHistory?.picksByGw?.[String(g.gameweek)] || userRealHistory?.picksByGw?.[g.gameweek]) {
           const existingHuman = g.humanComparison;
           const humanComparison = this.buildHumanComparison(
             g.gameweek,
@@ -1191,6 +1265,9 @@ export class CareerService {
           );
           runningAlpha = humanComparison.cumulativeAlphaDelta;
           g.humanComparison = humanComparison;
+
+          const humanNet = humanComparison.netPoints;
+          const alphaDelta = humanComparison.alphaDelta;
 
           if (g.gameweek === 1 && g.activeCaptain) {
             g.decisionLog = `Identical GW1 base squad. AI Captain: ${g.activeCaptain.web_name} (${g.activeCaptain.points * (g.activeCaptain.multiplier || 2)} pts).`;
@@ -1226,7 +1303,7 @@ export class CareerService {
         finalBank: lastGw ? lastGw.bankDisplay : '£0.0m',
         finalTeamValue: lastGw ? lastGw.teamValueDisplay : '£100.0m',
         humanSummary: {
-          totalPoints: lastGwRecord?.total_points || lastGw?.humanComparison?.cumulativePoints || 0,
+          totalPoints: lastGw?.humanComparison?.cumulativePoints || lastGwRecord?.total_points || 0,
           totalHitsCost: userHistoryEvents.reduce((acc: number, e: any) => acc + (e.event_transfers_cost || 0), 0),
           totalTransfersMade: userHistoryEvents.reduce((acc: number, e: any) => acc + (e.event_transfers || 0), 0),
           currentOverallRank: lastGwRecord?.overall_rank || 0,
@@ -1576,7 +1653,7 @@ export class CareerService {
       finalBank: `£${(state.bank / 10).toFixed(1)}m`,
       finalTeamValue: `£${((gameweeks[gameweeks.length - 1]?.teamValue || 1000) / 10).toFixed(1)}m`,
       humanSummary: {
-        totalPoints: lastGwRecord?.total_points || 0,
+        totalPoints: gameweeks[gameweeks.length - 1]?.humanComparison?.cumulativePoints || lastGwRecord?.total_points || 0,
         totalHitsCost: userHistoryEvents.reduce((acc, e) => acc + (e.event_transfers_cost || 0), 0),
         totalTransfersMade: userHistoryEvents.reduce((acc, e) => acc + (e.event_transfers || 0), 0),
         currentOverallRank: lastGwRecord?.overall_rank || 0,
