@@ -68,6 +68,7 @@ export interface CareerGameweek {
     viceCaptain?: CareerPlayer;
     transfersIn?: { id?: number; name: string; position?: string; costDisplay?: string }[];
     transfersOut?: { id?: number; name: string; position?: string; costDisplay?: string }[];
+    activeChip?: string | null;
   };
 }
 
@@ -231,19 +232,28 @@ export const CareerModeView = ({
             latestGw.humanComparison.viceCaptain.minutes = liveMap[latestGw.humanComparison.viceCaptain.id].minutes;
           }
 
+          const humanChipNorm = String(latestGw.humanComparison.activeChip || '').toLowerCase().trim();
+          const isHumanBB = humanChipNorm === 'bboost' || humanChipNorm === 'bb';
+          const isHumanTC = humanChipNorm === '3xc' || humanChipNorm === 'tc';
+
           // Active captain promotion for human
           if (latestGw.humanComparison.captain && latestGw.humanComparison.captain.minutes === 0 &&
               latestGw.humanComparison.viceCaptain && (liveMap[latestGw.humanComparison.viceCaptain.id]?.minutes || 0) > 0) {
             const capStarter = latestGw.humanComparison.startingXI.find(p => p.id === latestGw.humanComparison?.captain?.id);
             const vcStarter = latestGw.humanComparison.startingXI.find(p => p.id === latestGw.humanComparison?.viceCaptain?.id);
             if (capStarter) capStarter.multiplier = 1;
-            if (vcStarter) vcStarter.multiplier = 2;
+            if (vcStarter) vcStarter.multiplier = isHumanTC ? 3 : 2;
           }
 
           let humanGross = latestGw.humanComparison.startingXI.reduce((sum, p) => sum + (p.points || 0) * (p.multiplier || 1), 0);
 
-          // Auto-subs check if any starter featured with 0 mins
-          if (latestGw.humanComparison.bench && latestGw.humanComparison.bench.length > 0) {
+          // Bench Boost vs Auto-subs check
+          if (isHumanBB && latestGw.humanComparison.bench && latestGw.humanComparison.bench.length > 0) {
+            latestGw.humanComparison.bench.forEach(b => {
+              b.multiplier = 1;
+              humanGross += b.points || 0;
+            });
+          } else if (latestGw.humanComparison.bench && latestGw.humanComparison.bench.length > 0) {
             const usedSubIds = new Set<number>();
             latestGw.humanComparison.startingXI.forEach(starter => {
               if (starter.minutes === 0) {
@@ -1428,12 +1438,19 @@ export const CareerModeView = ({
 
                 {/* Bench Section */}
                 <div className="mt-4 pt-3 border-t border-fpl-border/60">
-                  <div className="text-[10px] font-mono uppercase font-bold text-slate-400 mb-2">
-                    {isHumanView 
-                      ? (teamId === '532002' ? "Your Real Substitutes Bench" : "Real Substitutes Bench") 
-                      : isDynamicView 
-                      ? "Dynamic AI Substitutes Bench" 
-                      : "Substitutes Bench (Reserve GK + Ordered Priority)"}
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <div className="text-[10px] font-mono uppercase font-bold text-slate-400">
+                      {isHumanView 
+                        ? (teamId === '532002' ? "Your Real Substitutes Bench" : "Real Substitutes Bench") 
+                        : isDynamicView 
+                        ? "Dynamic AI Substitutes Bench" 
+                        : "Substitutes Bench (Reserve GK + Ordered Priority)"}
+                    </div>
+                    {isHumanView && ['bboost', 'bb'].includes(String(activeGwData.humanComparison?.activeChip || '').toLowerCase()) && (
+                      <span className="text-[9px] font-mono font-black px-2 py-0.5 rounded bg-purple-500/25 text-purple-300 border border-purple-500/40 uppercase tracking-wider">
+                        Bench Boost Active · All 4 Score
+                      </span>
+                    )}
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {(() => {

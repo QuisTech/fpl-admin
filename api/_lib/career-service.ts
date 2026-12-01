@@ -70,6 +70,7 @@ export interface CareerGameweek {
     viceCaptain?: CareerPlayer;
     transfersIn?: { id?: number; name: string; position?: string; costDisplay?: string }[];
     transfersOut?: { id?: number; name: string; position?: string; costDisplay?: string }[];
+    activeChip?: string | null;
   };
 }
 
@@ -853,7 +854,11 @@ export class CareerService {
     let squadValueDisplay = existingHuman?.squadValueDisplay;
     let teamValueDisplay = existingHuman?.teamValueDisplay;
 
-    const gwPickData = userRealHistory?.picksByGw?.[String(gw)] || userRealHistory?.picksByGw?.[gw] || (userGwRecord?.livePicks ? { picks: userGwRecord.livePicks, entry_history: userGwRecord } : null);
+    const gwPickData = userRealHistory?.picksByGw?.[String(gw)] || userRealHistory?.picksByGw?.[gw] || (userGwRecord?.livePicks ? { picks: userGwRecord.livePicks, entry_history: userGwRecord, active_chip: userGwRecord.active_chip || null } : null);
+    const activeChip: string | null = gwPickData?.active_chip || userGwRecord?.active_chip || existingHuman?.activeChip || null;
+    const normalizedChip = String(activeChip || '').toLowerCase().trim();
+    const isBenchBoost = normalizedChip === 'bboost' || normalizedChip === 'bb';
+    const isTripleCaptain = normalizedChip === '3xc' || normalizedChip === 'tc';
     const prevGwPickData = gw > 1 ? (userRealHistory?.picksByGw?.[String(gw - 1)] || userRealHistory?.picksByGw?.[gw - 1]) : null;
     if ((!startingXI || startingXI.length === 0) && gwPickData?.picks && Array.isArray(gwPickData.picks)) {
       const starters = gwPickData.picks.filter((p: any) => p.position <= 11);
@@ -882,10 +887,10 @@ export class CareerService {
         this.mapPlayer(p.element, baseData, dummyOracle, actualStats, p.is_captain, p.is_vice_captain, p.multiplier || 1, gw)
       );
       bench = reserves.map((p: any) =>
-        this.mapPlayer(p.element, baseData, dummyOracle, actualStats, false, false, 0, gw)
+        this.mapPlayer(p.element, baseData, dummyOracle, actualStats, false, false, isBenchBoost ? 1 : (p.multiplier || 0), gw)
       );
       if (capPick) {
-        captain = this.mapPlayer(capPick.element, baseData, dummyOracle, actualStats, true, false, capPick.multiplier || 2, gw);
+        captain = this.mapPlayer(capPick.element, baseData, dummyOracle, actualStats, true, false, capPick.multiplier || (isTripleCaptain ? 3 : 2), gw);
       }
       if (vcPick) {
         viceCaptain = this.mapPlayer(vcPick.element, baseData, dummyOracle, actualStats, false, true, 1, gw);
@@ -985,13 +990,20 @@ export class CareerService {
         const cStarter = startingXI.find((p: any) => p.id === captain.id);
         const vcStarter = startingXI.find((p: any) => p.id === viceCaptain.id);
         if (cStarter) cStarter.multiplier = 1;
-        if (vcStarter) vcStarter.multiplier = 2;
+        if (vcStarter) vcStarter.multiplier = isTripleCaptain ? 3 : 2;
       }
     }
 
-    // Auto-substitutions calculation for human team if any starter featured with 0 minutes
+    // Bench Boost vs Auto-substitutions calculation for human team
     const autoSubs: { outPlayer: string; inPlayer: string; points: number }[] = [];
-    if (startingXI && startingXI.length > 0 && bench && bench.length > 0) {
+    let benchBoostPts = 0;
+    if (isBenchBoost && bench && bench.length > 0) {
+      // On Bench Boost, all 4 bench players score directly (1x multiplier); no auto-subs occur
+      bench.forEach((b: any) => {
+        b.multiplier = 1;
+        benchBoostPts += b.points || 0;
+      });
+    } else if (startingXI && startingXI.length > 0 && bench && bench.length > 0) {
       const usedSubIds = new Set<number>();
       startingXI.forEach((starter: any) => {
         if (starter.minutes === 0) {
@@ -1020,7 +1032,7 @@ export class CareerService {
       ? startingXI.reduce((sum: number, p: any) => sum + (p.points || 0) * (p.multiplier || 1), 0)
       : 0;
     const autoSubPts = autoSubs.reduce((sum, a) => sum + a.points, 0);
-    const liveStartersGross = starterPointsSum + autoSubPts;
+    const liveStartersGross = starterPointsSum + (isBenchBoost ? benchBoostPts : autoSubPts);
 
     let humanGross = userGwRecord ? (typeof userGwRecord.points === 'number' ? userGwRecord.points : aiNetPoints) : aiNetPoints;
     if (liveStartersGross > 0 && (liveStartersGross > humanGross || !userGwRecord || typeof userGwRecord.points !== 'number')) {
@@ -1040,18 +1052,24 @@ export class CareerService {
     const alphaDelta = aiNetPoints - humanNet;
     const cumulativeAlphaDelta = runningAlpha + alphaDelta;
 
+    const chipLabel = isBenchBoost ? 'Bench Boost' : isTripleCaptain ? 'Triple Captain' : normalizedChip === 'freehit' ? 'Free Hit' : normalizedChip === 'wildcard' ? 'Wildcard' : null;
+    const chipPrefix = chipLabel ? `[CHIP: ${chipLabel}] ` : '';
+    const capMultStr = isTripleCaptain ? '3×' : '2×';
+
     let decisionLog = '';
     if (transfersIn.length > 0 && transfersOut.length > 0) {
       const transferStr = transfersIn.map((t: any, idx: number) => {
         const out = transfersOut[idx];
         return `${out?.name || 'Player'} (${out?.position || ''}) → ${t.name} (${t.position || ''})`;
       }).join(', ');
-      decisionLog = `Real Transfer: ${transferStr}. Captain: ${captain?.web_name || 'Captain'} (2×).`;
+      decisionLog = `${chipPrefix}Real Transfer: ${transferStr}. Captain: ${captain?.web_name || 'Captain'} (${capMultStr}).`;
     } else if (userGwRecord?.event_transfers === 0 || transfersIn.length === 0) {
-      decisionLog = `No transfers made in real life (Free Transfer rolled). Captain: ${captain?.web_name || 'Captain'} (2×).`;
+      decisionLog = `${chipPrefix}No transfers made in real life (Free Transfer rolled). Captain: ${captain?.web_name || 'Captain'} (${capMultStr}).`;
     }
 
-    if (autoSubs.length > 0) {
+    if (isBenchBoost) {
+      decisionLog += ` Bench Boost: +${benchBoostPts} pts from bench.`;
+    } else if (autoSubs.length > 0) {
       decisionLog += ` Auto-sub: ${autoSubs.map(a => `${a.inPlayer} (+${a.points} pts)`).join(', ')}.`;
     }
 
@@ -1075,7 +1093,8 @@ export class CareerService {
       squadValueDisplay,
       teamValueDisplay,
       decisionLog,
-      autoSubs
+      autoSubs,
+      activeChip
     };
   }
 
@@ -1136,7 +1155,8 @@ export class CareerService {
               event_transfers_cost: entryHist.event_transfers_cost || 0,
               total_points: entryHist.total_points || 0,
               overall_rank: entryHist.overall_rank || 0,
-              livePicks: livePicksRes.data.picks
+              livePicks: livePicksRes.data.picks,
+              active_chip: livePicksRes.data.active_chip || null
             });
           }
         } catch {
