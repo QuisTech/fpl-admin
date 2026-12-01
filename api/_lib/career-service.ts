@@ -1687,6 +1687,31 @@ export class CareerService {
     let managerName = 'Autonomous Squad';
     let teamName = 'AI Optimization Unit';
 
+    const mapFplChipKey = (rawName?: string | null): 'WC' | 'FH' | 'BB' | 'TC' | null => {
+      if (!rawName) return null;
+      const normalized = String(rawName).toLowerCase().trim();
+      if (normalized === 'wildcard' || normalized === 'wc') return 'WC';
+      if (normalized === 'freehit' || normalized === 'fh') return 'FH';
+      if (normalized === 'bboost' || normalized === 'bb') return 'BB';
+      if (normalized === '3xc' || normalized === 'tc') return 'TC';
+      return null;
+    };
+
+    const isStartingInSet1 = startGw <= 19;
+    const activeSetMinGw = isStartingInSet1 ? 1 : 20;
+    const activeSetMaxGw = isStartingInSet1 ? 19 : 38;
+    const initialChipState: Record<'WC' | 'FH' | 'BB' | 'TC', number> = { WC: 1, FH: 1, BB: 1, TC: 1 };
+    const initialChipUsedInGw: Partial<Record<'WC' | 'FH' | 'BB' | 'TC', number>> = {};
+
+    const markChipUsedIfInActiveSet = (rawName: string | null | undefined, eventGw: number) => {
+      const key = mapFplChipKey(rawName);
+      if (!key) return;
+      if (eventGw >= activeSetMinGw && eventGw <= activeSetMaxGw && eventGw <= currentGw) {
+        initialChipState[key] = 0;
+        initialChipUsedInGw[key] = eventGw;
+      }
+    };
+
     if (forwardSource === 'duel' && teamId) {
       const cleanId = String(teamId).trim();
       try {
@@ -1699,6 +1724,11 @@ export class CareerService {
           initialAccumulatedScore = duelCareer.totalPoints;
           managerName = duelCareer.managerName ? `${duelCareer.managerName} (AI Co-Pilot)` : 'AI Co-Pilot (Duel)';
           teamName = duelCareer.teamName ? `${duelCareer.teamName} (AI Co-Pilot)` : 'AI Co-Pilot Team';
+        }
+        for (const g of duelCareer.gameweeks) {
+          if (g.chipActive) {
+            markChipUsedIfInActiveSet(g.chipActive, g.gameweek);
+          }
         }
       } catch (e: any) {
         console.warn(`[CareerService] Forward roadmap duel fetch failed for ${teamId}:`, e.message);
@@ -1715,6 +1745,9 @@ export class CareerService {
           squad = picksRes.data.picks.map((p: any) => p.element);
           bank = picksRes.data.entry_history?.bank || 0;
         }
+        if (picksRes.data?.active_chip) {
+          markChipUsedIfInActiveSet(picksRes.data.active_chip, currentGw);
+        }
         if (entryRes.data) {
           managerName = `${entryRes.data.player_first_name || ''} ${entryRes.data.player_last_name || ''}`.trim() || 'Manager';
           teamName = entryRes.data.name || teamName;
@@ -1724,6 +1757,11 @@ export class CareerService {
           const lastEvent = histRes.data.current[histRes.data.current.length - 1];
           if (lastEvent?.total_points) {
             initialAccumulatedScore = Number(lastEvent.total_points);
+          }
+        }
+        if (histRes.data?.chips && Array.isArray(histRes.data.chips)) {
+          for (const chip of histRes.data.chips) {
+            markChipUsedIfInActiveSet(chip?.name, Number(chip?.event || 0));
           }
         }
       } catch (e: any) {
@@ -1741,6 +1779,11 @@ export class CareerService {
           initialAccumulatedScore = autoCareer.totalPoints;
           managerName = 'Autonomous AI Squad';
           teamName = `AI Optimization Unit (GW${currentGw} Seed)`;
+        }
+        for (const g of autoCareer.gameweeks) {
+          if (g.chipActive) {
+            markChipUsedIfInActiveSet(g.chipActive, g.gameweek);
+          }
         }
       } catch (e: any) {
         console.warn('[CareerService] Failed to seed from Autonomous Career:', e.message);
@@ -1773,7 +1816,7 @@ export class CareerService {
       squad,
       bank,
       freeTransfers: initialFt,
-      chipState: { 'WC': 1, 'FH': 1, 'BB': 1, 'TC': 1 },
+      chipState: { ...initialChipState },
       gameweek: startGw,
       accumulatedScore: initialAccumulatedScore,
       purchasePrices
@@ -2016,13 +2059,13 @@ export class CareerService {
       finalBank: `£${(state.bank / 10).toFixed(1)}m`,
       finalTeamValue: `£${((gameweeks[gameweeks.length - 1]?.teamValue || 1000) / 10).toFixed(1)}m`,
       chipInventory: {
-        currentSet: (gameweeks[gameweeks.length - 1]?.gameweek || startGw) <= 19 ? 'Set 1 (GW1–19)' : 'Set 2 (GW20–38)',
-        deadlineGw: (gameweeks[gameweeks.length - 1]?.gameweek || startGw) <= 19 ? 19 : 38,
+        currentSet: isStartingInSet1 ? 'Set 1 (GW1–19)' : 'Set 2 (GW20–38)',
+        deadlineGw: isStartingInSet1 ? 19 : 38,
         chips: [
-          { name: 'WC', label: 'Wildcard', status: state.chipState['WC'] > 0 ? 'AVAILABLE' : 'USED' },
-          { name: 'TC', label: 'Triple Captain', status: state.chipState['TC'] > 0 ? 'AVAILABLE' : 'USED' },
-          { name: 'BB', label: 'Bench Boost', status: state.chipState['BB'] > 0 ? 'AVAILABLE' : 'USED' },
-          { name: 'FH', label: 'Free Hit', status: state.chipState['FH'] > 0 ? 'AVAILABLE' : 'USED' }
+          { name: 'WC', label: 'Wildcard', status: initialChipState['WC'] > 0 ? 'AVAILABLE' : 'USED', usedInGw: initialChipUsedInGw['WC'] },
+          { name: 'TC', label: 'Triple Captain', status: initialChipState['TC'] > 0 ? 'AVAILABLE' : 'USED', usedInGw: initialChipUsedInGw['TC'] },
+          { name: 'BB', label: 'Bench Boost', status: initialChipState['BB'] > 0 ? 'AVAILABLE' : 'USED', usedInGw: initialChipUsedInGw['BB'] },
+          { name: 'FH', label: 'Free Hit', status: initialChipState['FH'] > 0 ? 'AVAILABLE' : 'USED', usedInGw: initialChipUsedInGw['FH'] }
         ]
       },
       gameweeks

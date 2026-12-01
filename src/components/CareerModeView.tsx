@@ -715,39 +715,72 @@ export const CareerModeView = ({
           </div>
 
           {/* 2026/27 Two-Set Chip System HUD */}
-          <div className="bg-gradient-to-r from-purple-950/40 via-indigo-950/30 to-slate-950/60 p-3.5 rounded-2xl border border-purple-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 shadow-sm">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className="inline-block w-2 h-2 rounded-full bg-purple-400 animate-pulse" />
-                <span className="text-xs font-black text-purple-300 uppercase tracking-widest">
-                  2026/27 Chip System: Set 1 Active (GW1–GW19)
-                </span>
-                <span className="text-[9px] font-extrabold px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 uppercase tracking-wider">
-                  GW19 Expiration Cutoff
-                </span>
-              </div>
-              <p className="text-[11px] text-slate-300">
-                Set 1 chips must be deployed before Gameweek 19 or they expire. All 4 chips held in reserve for high-xP/Double Gameweek execution. Fresh Set 2 unlocks in GW20.
-              </p>
-            </div>
+          {(() => {
+            const hudChips = data.chipInventory?.chips || [
+              { name: 'WC', label: 'Wildcard', status: 'AVAILABLE' as const },
+              { name: 'TC', label: 'Triple Captain', status: 'AVAILABLE' as const },
+              { name: 'BB', label: 'Bench Boost', status: 'AVAILABLE' as const },
+              { name: 'FH', label: 'Free Hit', status: 'AVAILABLE' as const }
+            ];
+            const currentSetLabel = data.chipInventory?.currentSet || 'Set 1 (GW1–19)';
+            const deadlineGw = data.chipInventory?.deadlineGw || 19;
+            const availableCount = hudChips.filter(c => c.status === 'AVAILABLE').length;
+            const isSet1Hud = deadlineGw <= 19;
 
-            <div className="flex items-center gap-1.5 flex-wrap">
-              {[
-                { id: 'WC', label: 'Wildcard' },
-                { id: 'TC', label: 'Triple Cap' },
-                { id: 'BB', label: 'Bench Boost' },
-                { id: 'FH', label: 'Free Hit' }
-              ].map(chip => (
-                <span 
-                  key={chip.id}
-                  className="px-2 py-0.5 rounded text-[9.5px] font-mono font-bold bg-slate-900 border border-emerald-500/40 text-emerald-300 flex items-center gap-1"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  {chip.label}
-                </span>
-              ))}
-            </div>
-          </div>
+            const hudSubtitle = availableCount === 0
+              ? isSet1Hud
+                ? 'All 4 Set 1 chips have been played. Already-used chips are locked out until fresh Set 2 unlocks in GW20.'
+                : 'All 4 Set 2 chips have been played for the 2026/27 campaign.'
+              : availableCount < 4
+                ? `${availableCount} of 4 chips remaining before GW${deadlineGw} cutoff. Already-played chips are automatically excluded from recommendations.`
+                : isSet1Hud
+                  ? 'Set 1 chips must be deployed before Gameweek 19 or they expire. All 4 chips held in reserve for high-xP/Double Gameweek execution. Fresh Set 2 unlocks in GW20.'
+                  : 'Set 2 chips active for GW20–GW38. Deploy before GW38 for Double and Blank Gameweek execution.';
+
+            return (
+              <div className="bg-gradient-to-r from-purple-950/40 via-indigo-950/30 to-slate-950/60 p-3.5 rounded-2xl border border-purple-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 shadow-sm">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className={cn("inline-block w-2 h-2 rounded-full", availableCount > 0 ? "bg-purple-400 animate-pulse" : "bg-slate-500")} />
+                    <span className="text-xs font-black text-purple-300 uppercase tracking-widest">
+                      2026/27 Chip System: {currentSetLabel}
+                    </span>
+                    <span className="text-[9px] font-extrabold px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 uppercase tracking-wider">
+                      GW{deadlineGw} Expiration Cutoff
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-slate-300">
+                    {hudSubtitle}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  {hudChips.map(chip => {
+                    const isAvailable = chip.status === 'AVAILABLE';
+                    const shortLabel = chip.name === 'TC' ? 'Triple Cap' : chip.label;
+                    return (
+                      <span
+                        key={chip.name}
+                        className={cn(
+                          "px-2 py-0.5 rounded text-[9.5px] font-mono font-bold bg-slate-900 border flex items-center gap-1",
+                          isAvailable
+                            ? "border-emerald-500/40 text-emerald-300"
+                            : "border-slate-700/80 text-slate-500"
+                        )}
+                        title={isAvailable ? `${chip.label}: Available` : `${chip.label}: Used${chip.usedInGw ? ` in GW${chip.usedInGw}` : ''}`}
+                      >
+                        <span className={cn("w-1.5 h-1.5 rounded-full", isAvailable ? "bg-emerald-400" : "bg-slate-600")} />
+                        <span className={!isAvailable ? "line-through" : undefined}>{shortLabel}</span>
+                        {!isAvailable && chip.usedInGw && (
+                          <span className="text-[8.5px] text-amber-400/80 no-underline ml-0.5">GW{chip.usedInGw}</span>
+                        )}
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Gameweek Step Timeline */}
           <div className="bg-slate-950 border border-fpl-border rounded-2xl p-3">
