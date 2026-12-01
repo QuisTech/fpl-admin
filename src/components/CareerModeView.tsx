@@ -1341,9 +1341,17 @@ export const CareerModeView = ({
                         </div>
                       )}
                     </div>
-                    <span className="text-[10px] font-mono text-slate-400">
-                      Captain: <strong className={isHumanView ? "text-cyan-400" : isDynamicView ? "text-purple-400" : "text-emerald-400"}>{displayedCaptain?.web_name || 'Captain'} (2×)</strong>
-                    </span>
+                    {(() => {
+                      const isTCActive = isHumanView
+                        ? ['3xc', 'tc'].includes(String(activeGwData.humanComparison?.activeChip || '').toLowerCase()) || (displayedCaptain?.multiplier === 3)
+                        : activeGwData.chipActive === 'TC' || (displayedCaptain?.multiplier === 3);
+                      const capMult = isTCActive ? 3 : 2;
+                      return (
+                        <span className="text-[10px] font-mono text-slate-400">
+                          Captain: <strong className={isHumanView ? "text-cyan-400" : isDynamicView ? "text-purple-400" : "text-emerald-400"}>{displayedCaptain?.web_name || 'Captain'} ({capMult}×)</strong>
+                        </span>
+                      );
+                    })()}
                   </div>
 
                   {/* Starting XI List Cards / Loading Spinner */}
@@ -1359,7 +1367,12 @@ export const CareerModeView = ({
                       {displayedStartingXI.map((p) => {
                         const isCap = p.id === displayedCaptain?.id || p.isCaptain;
                         const isVc = (p.id === displayedViceCaptain?.id || p.isViceCaptain) && !isCap;
-                        const scoreDisplay = isCap ? p.points * 2 : p.points;
+                        const isTCActive = isHumanView
+                          ? ['3xc', 'tc'].includes(String(activeGwData.humanComparison?.activeChip || '').toLowerCase()) || (displayedCaptain?.multiplier === 3)
+                          : activeGwData.chipActive === 'TC' || (displayedCaptain?.multiplier === 3);
+                        const capMult = isTCActive ? 3 : 2;
+                        const effectiveMult = p.multiplier && p.multiplier > 1 ? p.multiplier : (isCap ? capMult : 1);
+                        const scoreDisplay = p.points * effectiveMult;
 
                         return (
                           <div 
@@ -1389,7 +1402,7 @@ export const CareerModeView = ({
                                   "px-1.5 py-0.2 rounded text-[8.5px] font-black",
                                   isHumanView ? "bg-cyan-500 text-slate-950" : isDynamicView ? "bg-purple-500 text-white" : "bg-emerald-500 text-slate-950"
                                 )}>
-                                  (C) 2×
+                                  (C) {capMult}×
                                 </span>
                               )}
                               {isVc && (
@@ -1409,14 +1422,14 @@ export const CareerModeView = ({
                                 <>
                                   <span className="text-[10px] text-slate-500">{p.costDisplay}</span>
                                   <span className="text-xs font-black min-w-[28px] text-right text-emerald-400">
-                                    {p.xP !== undefined ? `${(isCap ? p.xP * (activeGwData.chipActive === 'TC' ? 3 : 2) : p.xP).toFixed(1)} xP` : '—'}
+                                    {p.xP !== undefined ? `${(isCap ? p.xP * capMult : p.xP).toFixed(1)} xP` : '—'}
                                   </span>
                                 </>
                               ) : (
                                 <>
                                   {p.xP !== undefined && (
                                     <span className="text-[10px] text-slate-400">
-                                      Exp: <span className="text-slate-300 font-bold">{(isCap ? p.xP * (activeGwData.chipActive === 'TC' ? 3 : 2) : p.xP).toFixed(1)} xP</span>
+                                      Exp: <span className="text-slate-300 font-bold">{(isCap ? p.xP * capMult : p.xP).toFixed(1)} xP</span>
                                     </span>
                                   )}
                                   <span className="text-[10px] text-slate-500">{p.costDisplay}</span>
