@@ -2052,7 +2052,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (url.includes('/api/career')) {
       const mode = ((query.mode || req.body?.mode) as string) || 'autonomous';
       const teamId = (query.teamId || req.body?.teamId) as string;
-      const fuel = ((query.fuel || req.body?.fuel) as string) || 'native';
+      const fuel = ((query.fuel || req.body?.fuel) as string) || 'fplform';
       const riskMode = ((query.riskMode || req.body?.riskMode) as string) || 'safe';
       const scenario = (((query.scenario || req.body?.scenario) as string) || 'template') as 'quant' | 'template';
       const forwardSource = (((query.forwardSource || req.body?.forwardSource) as string) || 'autonomous') as 'autonomous' | 'synced' | 'duel';

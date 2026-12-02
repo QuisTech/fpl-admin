@@ -34,7 +34,7 @@ export const MonteCarloAuditView: React.FC<MonteCarloAuditViewProps> = ({ initia
   };
 
   const [fuel, setFuel] = useState<'fplform' | 'native' | 'eye-test'>(normalizeFuel(initialFuel));
-  const [scenario, setScenario] = useState<'quant' | 'template'>('quant');
+  const [scenario, setScenario] = useState<'quant' | 'template'>('template');
   const [selectedMode, setSelectedMode] = useState<'safe' | 'aggressive' | 'value'>('safe');
   const [data, setData] = useState<MonteCarloAuditDataset | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
