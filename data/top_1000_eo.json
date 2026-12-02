@@ -1,52 +1,36 @@
 {
-  "gameweek": 9,
-  "lastUpdated": 1793985637425,
-  "sampleSize": 896,
+  "gameweek": 13,
+  "lastUpdated": 1796252411223,
+  "sampleSize": 233,
   "leagueId": "321",
   "leagueName": "Top 1% 25/26 League",
   "players": {
     "1": {
       "name": "Raya",
-      "ownership": 73.4,
-      "started": 67.5,
-      "eo": 67.6,
-      "captain": 0.1,
+      "ownership": 50.2,
+      "started": 27,
+      "eo": 27,
+      "captain": 0,
       "tripleCaptain": 0
     },
     "4": {
       "name": "Gabriel",
-      "ownership": 12.8,
-      "started": 12.6,
-      "eo": 12.6,
+      "ownership": 27.5,
+      "started": 27,
+      "eo": 27,
       "captain": 0,
       "tripleCaptain": 0
     },
     "8": {
       "name": "Calafiori",
-      "ownership": 80.7,
-      "started": 38.6,
-      "eo": 38.6,
+      "ownership": 27.5,
+      "started": 10.3,
+      "eo": 10.3,
       "captain": 0,
       "tripleCaptain": 0
     },
     "10": {
       "name": "White",
-      "ownership": 0.4,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "12": {
-      "name": "Saka",
-      "ownership": 0.6,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "13": {
-      "name": "Rice",
       "ownership": 0.4,
       "started": 0.4,
       "eo": 0.4,
@@ -55,95 +39,47 @@
     },
     "15": {
       "name": "Ødegaard",
-      "ownership": 3.8,
-      "started": 2.1,
-      "eo": 2.2,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "26": {
-      "name": "Havertz",
-      "ownership": 0.1,
-      "started": 0.1,
-      "eo": 0.1,
+      "ownership": 1.3,
+      "started": 0.9,
+      "eo": 0.9,
       "captain": 0,
       "tripleCaptain": 0
     },
     "31": {
       "name": "Konsa",
-      "ownership": 91.7,
-      "started": 65.3,
-      "eo": 65.4,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "32": {
-      "name": "Cash",
-      "ownership": 0.2,
-      "started": 0.2,
-      "eo": 0.2,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "37": {
-      "name": "Lindelöf",
-      "ownership": 0.1,
-      "started": 0.1,
-      "eo": 0.1,
+      "ownership": 43.8,
+      "started": 23.2,
+      "eo": 23.2,
       "captain": 0,
       "tripleCaptain": 0
     },
     "40": {
       "name": "Rogers",
-      "ownership": 92.5,
-      "started": 92.3,
-      "eo": 92.9,
+      "ownership": 81.5,
+      "started": 81.5,
+      "eo": 82,
       "captain": 0.4,
-      "tripleCaptain": 0
-    },
-    "41": {
-      "name": "Buendía",
-      "ownership": 0.2,
-      "started": 0.2,
-      "eo": 0.2,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "45": {
-      "name": "McGinn",
-      "ownership": 0.3,
-      "started": 0.2,
-      "eo": 0.2,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "51": {
-      "name": "George Hemmings",
-      "ownership": 0.3,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
       "tripleCaptain": 0
     },
     "53": {
       "name": "Manzambi",
-      "ownership": 21.9,
-      "started": 21.8,
-      "eo": 21.9,
+      "ownership": 19.3,
+      "started": 16.3,
+      "eo": 16.3,
       "captain": 0,
       "tripleCaptain": 0
     },
     "57": {
       "name": "Petrović",
-      "ownership": 1,
-      "started": 0.6,
-      "eo": 0.6,
+      "ownership": 2.6,
+      "started": 0.9,
+      "eo": 0.9,
       "captain": 0,
       "tripleCaptain": 0
     },
     "58": {
       "name": "Forster",
-      "ownership": 2.8,
+      "ownership": 1.3,
       "started": 0,
       "eo": 0,
       "captain": 0,
@@ -151,7 +87,7 @@
     },
     "59": {
       "name": "Dennis",
-      "ownership": 0.1,
+      "ownership": 0.4,
       "started": 0,
       "eo": 0,
       "captain": 0,
@@ -159,135 +95,63 @@
     },
     "60": {
       "name": "Hill",
-      "ownership": 1.2,
-      "started": 1.2,
-      "eo": 1.2,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "61": {
-      "name": "Truffert",
-      "ownership": 0.3,
-      "started": 0.3,
-      "eo": 0.3,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "64": {
-      "name": "Smith",
-      "ownership": 0.1,
-      "started": 0.1,
-      "eo": 0.1,
+      "ownership": 11.2,
+      "started": 11.2,
+      "eo": 11.2,
       "captain": 0,
       "tripleCaptain": 0
     },
     "67": {
       "name": "Rayan",
-      "ownership": 0.8,
-      "started": 0.7,
-      "eo": 0.7,
+      "ownership": 1.7,
+      "started": 0.9,
+      "eo": 0.9,
       "captain": 0,
       "tripleCaptain": 0
     },
     "68": {
       "name": "Tavernier",
-      "ownership": 61.5,
-      "started": 61,
-      "eo": 61.2,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "69": {
-      "name": "Scott",
-      "ownership": 0.1,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "78": {
-      "name": "Kroupi.Jr",
-      "ownership": 0.1,
-      "started": 0,
-      "eo": 0,
+      "ownership": 72.5,
+      "started": 72.1,
+      "eo": 72.1,
       "captain": 0,
       "tripleCaptain": 0
     },
     "79": {
       "name": "Evanilson",
-      "ownership": 17.1,
-      "started": 17.1,
-      "eo": 17.1,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "82": {
-      "name": "Kelleher",
-      "ownership": 0.6,
-      "started": 0.4,
-      "eo": 0.4,
+      "ownership": 22.3,
+      "started": 21.9,
+      "eo": 21.9,
       "captain": 0,
       "tripleCaptain": 0
     },
     "87": {
       "name": "Ajer",
-      "ownership": 5.9,
-      "started": 5.5,
-      "eo": 5.5,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "88": {
-      "name": "Kayode",
-      "ownership": 0.8,
-      "started": 0.6,
-      "eo": 0.6,
+      "ownership": 1.7,
+      "started": 0.4,
+      "eo": 0.4,
       "captain": 0,
       "tripleCaptain": 0
     },
     "94": {
       "name": "Schade",
-      "ownership": 19.4,
-      "started": 18.9,
-      "eo": 18.9,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "98": {
-      "name": "Janelt",
-      "ownership": 0.6,
-      "started": 0.3,
-      "eo": 0.3,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "106": {
-      "name": "Thiago",
-      "ownership": 1.5,
-      "started": 1.5,
-      "eo": 1.5,
+      "ownership": 2.6,
+      "started": 0,
+      "eo": 0,
       "captain": 0,
       "tripleCaptain": 0
     },
     "109": {
       "name": "Verbruggen",
-      "ownership": 27.9,
-      "started": 7.7,
-      "eo": 7.8,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "110": {
-      "name": "Rushworth",
-      "ownership": 0.4,
-      "started": 0.3,
-      "eo": 0.3,
+      "ownership": 35.2,
+      "started": 18.5,
+      "eo": 18.5,
       "captain": 0,
       "tripleCaptain": 0
     },
     "111": {
       "name": "Steele",
-      "ownership": 3.1,
+      "ownership": 2.6,
       "started": 0,
       "eo": 0,
       "captain": 0,
@@ -295,31 +159,23 @@
     },
     "112": {
       "name": "Van Hecke",
-      "ownership": 53.5,
-      "started": 53.5,
-      "eo": 53.5,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "113": {
-      "name": "F.Kadıoğlu",
-      "ownership": 0.1,
-      "started": 0,
-      "eo": 0,
+      "ownership": 80.3,
+      "started": 80.3,
+      "eo": 80.3,
       "captain": 0,
       "tripleCaptain": 0
     },
     "115": {
       "name": "De Cuyper",
-      "ownership": 81,
-      "started": 14.5,
-      "eo": 14.7,
+      "ownership": 75.5,
+      "started": 46.4,
+      "eo": 46.4,
       "captain": 0,
       "tripleCaptain": 0
     },
     "123": {
       "name": "Hinshelwood",
-      "ownership": 0.3,
+      "ownership": 0.4,
       "started": 0,
       "eo": 0,
       "captain": 0,
@@ -327,63 +183,39 @@
     },
     "124": {
       "name": "Groß",
-      "ownership": 92.2,
-      "started": 44.3,
-      "eo": 44.4,
-      "captain": 0.1,
+      "ownership": 90.1,
+      "started": 44.2,
+      "eo": 44.2,
+      "captain": 0,
       "tripleCaptain": 0
     },
     "127": {
       "name": "Gomez",
-      "ownership": 3,
+      "ownership": 1.7,
       "started": 0.4,
       "eo": 0.4,
       "captain": 0,
       "tripleCaptain": 0
     },
-    "131": {
-      "name": "Baleba",
-      "ownership": 0.1,
+    "129": {
+      "name": "Ayari",
+      "ownership": 0.4,
       "started": 0,
       "eo": 0,
       "captain": 0,
       "tripleCaptain": 0
     },
-    "138": {
-      "name": "Kostoulas",
-      "ownership": 1.7,
-      "started": 0.8,
-      "eo": 0.8,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
     "154": {
       "name": "Palmer",
-      "ownership": 86.2,
-      "started": 86,
-      "eo": 87.6,
-      "captain": 1.5,
-      "tripleCaptain": 0
-    },
-    "155": {
-      "name": "Enzo",
-      "ownership": 0.1,
-      "started": 0.1,
-      "eo": 0.1,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "156": {
-      "name": "Neto",
-      "ownership": 0.2,
-      "started": 0.2,
-      "eo": 0.2,
-      "captain": 0,
+      "ownership": 39.9,
+      "started": 39.5,
+      "eo": 42.1,
+      "captain": 2.6,
       "tripleCaptain": 0
     },
     "165": {
       "name": "João Pedro",
-      "ownership": 8.9,
+      "ownership": 1.3,
       "started": 0,
       "eo": 0,
       "captain": 0,
@@ -391,23 +223,15 @@
     },
     "166": {
       "name": "N.Jackson",
-      "ownership": 81.9,
-      "started": 81.9,
-      "eo": 83.3,
-      "captain": 1.3,
-      "tripleCaptain": 0
-    },
-    "167": {
-      "name": "Delap",
-      "ownership": 0.1,
-      "started": 0.1,
-      "eo": 0.1,
+      "ownership": 73.8,
+      "started": 73.4,
+      "eo": 73.4,
       "captain": 0,
       "tripleCaptain": 0
     },
     "171": {
       "name": "Dovin",
-      "ownership": 1.5,
+      "ownership": 0.9,
       "started": 0,
       "eo": 0,
       "captain": 0,
@@ -415,167 +239,79 @@
     },
     "173": {
       "name": "Thomas",
-      "ownership": 14.8,
-      "started": 0,
-      "eo": 0.1,
+      "ownership": 14.6,
+      "started": 12.4,
+      "eo": 12.4,
       "captain": 0,
       "tripleCaptain": 0
     },
     "175": {
       "name": "van Ewijk",
-      "ownership": 1.3,
-      "started": 0.8,
-      "eo": 0.8,
+      "ownership": 0.9,
+      "started": 0.4,
+      "eo": 0.4,
       "captain": 0,
       "tripleCaptain": 0
     },
     "183": {
       "name": "Rudoni",
-      "ownership": 3.6,
-      "started": 3.1,
-      "eo": 3.1,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "194": {
-      "name": "Thomas-Asante",
-      "ownership": 0.1,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "199": {
-      "name": "Benitez",
-      "ownership": 0.1,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
+      "ownership": 16.7,
+      "started": 16.3,
+      "eo": 17.2,
+      "captain": 0.9,
       "tripleCaptain": 0
     },
     "201": {
       "name": "Muñoz",
-      "ownership": 0.3,
-      "started": 0.3,
-      "eo": 0.3,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "204": {
-      "name": "Mitchell",
-      "ownership": 0.3,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "212": {
-      "name": "Hughes",
-      "ownership": 0.3,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "221": {
-      "name": "Drakes-Thomas",
-      "ownership": 0.1,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "226": {
-      "name": "Pickford",
-      "ownership": 0.2,
-      "started": 0.1,
-      "eo": 0.1,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "229": {
-      "name": "Tarkowski",
-      "ownership": 5.1,
-      "started": 4.6,
-      "eo": 4.6,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "230": {
-      "name": "Branthwaite",
       "ownership": 0.4,
-      "started": 0.3,
-      "eo": 0.3,
+      "started": 0.4,
+      "eo": 0.4,
       "captain": 0,
       "tripleCaptain": 0
     },
     "233": {
       "name": "Mykolenko",
-      "ownership": 1.5,
-      "started": 0.9,
-      "eo": 0.9,
+      "ownership": 1.3,
+      "started": 0,
+      "eo": 0,
       "captain": 0,
       "tripleCaptain": 0
     },
     "236": {
       "name": "Dewsbury-Hall",
-      "ownership": 8.9,
-      "started": 6.8,
-      "eo": 6.8,
+      "ownership": 3.4,
+      "started": 2.6,
+      "eo": 2.6,
       "captain": 0,
       "tripleCaptain": 0
     },
     "237": {
       "name": "Ndiaye",
       "ownership": 1.7,
-      "started": 1.3,
-      "eo": 1.3,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "239": {
-      "name": "Garner",
-      "ownership": 0.2,
-      "started": 0.1,
-      "eo": 0.1,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "244": {
-      "name": "Armstrong",
-      "ownership": 0.1,
-      "started": 0,
-      "eo": 0,
+      "started": 0.9,
+      "eo": 0.9,
       "captain": 0,
       "tripleCaptain": 0
     },
     "249": {
       "name": "Barry",
-      "ownership": 33.1,
-      "started": 29.1,
-      "eo": 29.1,
+      "ownership": 23.6,
+      "started": 15.5,
+      "eo": 15.5,
       "captain": 0,
       "tripleCaptain": 0
     },
     "250": {
       "name": "Leno",
-      "ownership": 2.3,
-      "started": 0.4,
-      "eo": 0.4,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "251": {
-      "name": "Lecomte",
-      "ownership": 4.6,
+      "ownership": 0.9,
       "started": 0,
       "eo": 0,
       "captain": 0,
       "tripleCaptain": 0
     },
-    "252": {
-      "name": "McNally",
-      "ownership": 0.1,
+    "251": {
+      "name": "Lecomte",
+      "ownership": 3,
       "started": 0,
       "eo": 0,
       "captain": 0,
@@ -583,15 +319,7 @@
     },
     "254": {
       "name": "Robinson",
-      "ownership": 0.1,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "258": {
-      "name": "Castagne",
-      "ownership": 0.2,
+      "ownership": 0.4,
       "started": 0,
       "eo": 0,
       "captain": 0,
@@ -599,23 +327,7 @@
     },
     "259": {
       "name": "Diop",
-      "ownership": 2.2,
-      "started": 0.4,
-      "eo": 0.4,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "261": {
-      "name": "Iwobi",
-      "ownership": 0.2,
-      "started": 0.2,
-      "eo": 0.2,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "265": {
-      "name": "Berge",
-      "ownership": 0.1,
+      "ownership": 1.7,
       "started": 0,
       "eo": 0,
       "captain": 0,
@@ -623,23 +335,15 @@
     },
     "268": {
       "name": "King",
-      "ownership": 4.7,
-      "started": 1,
-      "eo": 1,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "270": {
-      "name": "Reed",
-      "ownership": 0.1,
+      "ownership": 1.3,
       "started": 0,
       "eo": 0,
       "captain": 0,
       "tripleCaptain": 0
     },
-    "272": {
-      "name": "Kusi-Asare",
-      "ownership": 0.3,
+    "270": {
+      "name": "Reed",
+      "ownership": 0.4,
       "started": 0,
       "eo": 0,
       "captain": 0,
@@ -647,7 +351,7 @@
     },
     "273": {
       "name": "Phillips",
-      "ownership": 1.7,
+      "ownership": 0.9,
       "started": 0,
       "eo": 0,
       "captain": 0,
@@ -655,79 +359,47 @@
     },
     "277": {
       "name": "Egan",
-      "ownership": 11.7,
-      "started": 9.4,
-      "eo": 9.4,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "279": {
-      "name": "Ajayi",
-      "ownership": 0.7,
-      "started": 0.6,
-      "eo": 0.6,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "282": {
-      "name": "Giles",
-      "ownership": 0.9,
-      "started": 0.3,
-      "eo": 0.3,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "286": {
-      "name": "Belloumi",
-      "ownership": 2.3,
-      "started": 2.1,
-      "eo": 2.1,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "290": {
-      "name": "Slater",
-      "ownership": 5.9,
-      "started": 0.2,
-      "eo": 0.2,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "295": {
-      "name": "McBurnie",
-      "ownership": 0.3,
-      "started": 0.2,
-      "eo": 0.3,
-      "captain": 0.1,
-      "tripleCaptain": 0
-    },
-    "300": {
-      "name": "Walton",
-      "ownership": 0.1,
-      "started": 0.1,
-      "eo": 0.1,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "301": {
-      "name": "Palmer",
-      "ownership": 4.6,
-      "started": 0,
-      "eo": 0.1,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "302": {
-      "name": "Button",
-      "ownership": 5.9,
+      "ownership": 3.9,
       "started": 0,
       "eo": 0,
       "captain": 0,
       "tripleCaptain": 0
     },
-    "303": {
-      "name": "Kipré",
-      "ownership": 0.1,
+    "286": {
+      "name": "Belloumi",
+      "ownership": 0.4,
+      "started": 0.4,
+      "eo": 0.4,
+      "captain": 0,
+      "tripleCaptain": 0
+    },
+    "290": {
+      "name": "Slater",
+      "ownership": 2.1,
+      "started": 0.4,
+      "eo": 0.4,
+      "captain": 0,
+      "tripleCaptain": 0
+    },
+    "295": {
+      "name": "McBurnie",
+      "ownership": 0.9,
+      "started": 0.9,
+      "eo": 0.9,
+      "captain": 0,
+      "tripleCaptain": 0
+    },
+    "301": {
+      "name": "Palmer",
+      "ownership": 3,
+      "started": 0,
+      "eo": 0,
+      "captain": 0,
+      "tripleCaptain": 0
+    },
+    "302": {
+      "name": "Button",
+      "ownership": 0.9,
       "started": 0,
       "eo": 0,
       "captain": 0,
@@ -735,39 +407,23 @@
     },
     "304": {
       "name": "O'Shea",
-      "ownership": 5.7,
-      "started": 3,
-      "eo": 3.1,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "305": {
-      "name": "Davis",
-      "ownership": 3.1,
-      "started": 1.1,
-      "eo": 1.1,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "306": {
-      "name": "Greaves",
-      "ownership": 0.3,
+      "ownership": 3,
       "started": 0,
       "eo": 0,
       "captain": 0,
       "tripleCaptain": 0
     },
-    "321": {
-      "name": "Walle Egeli",
-      "ownership": 1.8,
-      "started": 0,
-      "eo": 0.1,
+    "305": {
+      "name": "Davis",
+      "ownership": 1.3,
+      "started": 0.4,
+      "eo": 0.4,
       "captain": 0,
       "tripleCaptain": 0
     },
-    "327": {
-      "name": "Bijol",
-      "ownership": 0.1,
+    "321": {
+      "name": "Walle Egeli",
+      "ownership": 0.9,
       "started": 0,
       "eo": 0,
       "captain": 0,
@@ -775,63 +431,63 @@
     },
     "330": {
       "name": "Bogle",
-      "ownership": 1.5,
-      "started": 0.4,
-      "eo": 0.4,
+      "ownership": 1.3,
+      "started": 0,
+      "eo": 0,
       "captain": 0,
       "tripleCaptain": 0
     },
     "332": {
       "name": "Justin",
-      "ownership": 1,
-      "started": 0.1,
-      "eo": 0.1,
+      "ownership": 1.3,
+      "started": 0,
+      "eo": 0,
       "captain": 0,
       "tripleCaptain": 0
     },
     "334": {
       "name": "Muharemović",
-      "ownership": 40.8,
-      "started": 35.2,
-      "eo": 35.3,
+      "ownership": 72.1,
+      "started": 1.7,
+      "eo": 1.7,
       "captain": 0,
       "tripleCaptain": 0
     },
-    "335": {
-      "name": "Stach",
-      "ownership": 0.2,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "338": {
-      "name": "Ampadu",
-      "ownership": 0.1,
-      "started": 0,
-      "eo": 0,
+    "336": {
+      "name": "Okafor",
+      "ownership": 0.4,
+      "started": 0.4,
+      "eo": 0.4,
       "captain": 0,
       "tripleCaptain": 0
     },
     "346": {
       "name": "Calvert-Lewin",
-      "ownership": 38.5,
-      "started": 32.8,
-      "eo": 32.9,
-      "captain": 0,
+      "ownership": 57.5,
+      "started": 21,
+      "eo": 21.5,
+      "captain": 0.4,
       "tripleCaptain": 0
     },
-    "352": {
-      "name": "Woodman",
-      "ownership": 0.1,
-      "started": 0,
-      "eo": 0,
+    "350": {
+      "name": "A.Becker",
+      "ownership": 2.1,
+      "started": 2.1,
+      "eo": 2.1,
       "captain": 0,
       "tripleCaptain": 0
     },
     "354": {
       "name": "Jaros",
-      "ownership": 0.1,
+      "ownership": 0.4,
+      "started": 0,
+      "eo": 0,
+      "captain": 0,
+      "tripleCaptain": 0
+    },
+    "355": {
+      "name": "Davies",
+      "ownership": 0.4,
       "started": 0,
       "eo": 0,
       "captain": 0,
@@ -839,134 +495,62 @@
     },
     "356": {
       "name": "Virgil",
-      "ownership": 0.6,
-      "started": 0.3,
-      "eo": 0.3,
+      "ownership": 15.9,
+      "started": 15.9,
+      "eo": 15.9,
       "captain": 0,
       "tripleCaptain": 0
     },
     "362": {
       "name": "Jacquet",
-      "ownership": 0.6,
-      "started": 0.4,
-      "eo": 0.4,
+      "ownership": 27.9,
+      "started": 27.9,
+      "eo": 27.9,
       "captain": 0,
       "tripleCaptain": 0
     },
     "366": {
       "name": "Wirtz",
-      "ownership": 0.3,
-      "started": 0.2,
-      "eo": 0.2,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "367": {
-      "name": "Gakpo",
-      "ownership": 0.3,
-      "started": 0.2,
-      "eo": 0.2,
-      "captain": 0,
+      "ownership": 69.5,
+      "started": 69.5,
+      "eo": 76,
+      "captain": 6.4,
       "tripleCaptain": 0
     },
     "368": {
       "name": "Szoboszlai",
-      "ownership": 2.9,
-      "started": 0,
-      "eo": 0,
+      "ownership": 9.9,
+      "started": 9.9,
+      "eo": 9.9,
       "captain": 0,
       "tripleCaptain": 0
     },
     "379": {
       "name": "Isak",
-      "ownership": 7.9,
-      "started": 7.1,
-      "eo": 7.1,
-      "captain": 0,
+      "ownership": 21.9,
+      "started": 21.9,
+      "eo": 23.6,
+      "captain": 1.7,
       "tripleCaptain": 0
     },
     "384": {
       "name": "Donnarumma",
-      "ownership": 0.1,
-      "started": 0.1,
-      "eo": 0.1,
+      "ownership": 0.4,
+      "started": 0.4,
+      "eo": 0.4,
       "captain": 0,
       "tripleCaptain": 0
     },
     "385": {
       "name": "Trafford",
-      "ownership": 1.8,
-      "started": 1.2,
-      "eo": 1.2,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "388": {
-      "name": "Guéhi",
-      "ownership": 0.1,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "390": {
-      "name": "Rúben",
-      "ownership": 0.1,
-      "started": 0.1,
-      "eo": 0.1,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "391": {
-      "name": "Gvardiol",
-      "ownership": 5.8,
-      "started": 5.4,
-      "eo": 5.5,
-      "captain": 0.1,
-      "tripleCaptain": 0
-    },
-    "397": {
-      "name": "Semenyo",
-      "ownership": 0.2,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "398": {
-      "name": "Foden",
-      "ownership": 0.3,
-      "started": 0.2,
-      "eo": 0.2,
+      "ownership": 18.5,
+      "started": 3.4,
+      "eo": 3.4,
       "captain": 0,
       "tripleCaptain": 0
     },
     "399": {
       "name": "Cherki",
-      "ownership": 6.4,
-      "started": 4.4,
-      "eo": 4.4,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "400": {
-      "name": "Doku",
-      "ownership": 0.6,
-      "started": 0.6,
-      "eo": 0.6,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "401": {
-      "name": "Marmoush",
-      "ownership": 0.1,
-      "started": 0.1,
-      "eo": 0.1,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "403": {
-      "name": "Sávio",
       "ownership": 0.4,
       "started": 0,
       "eo": 0,
@@ -975,39 +559,23 @@
     },
     "411": {
       "name": "Haaland",
-      "ownership": 99.9,
-      "started": 99.9,
-      "eo": 196.1,
-      "captain": 96.2,
+      "ownership": 97.4,
+      "started": 97.4,
+      "eo": 183.7,
+      "captain": 86.3,
       "tripleCaptain": 0
     },
     "412": {
       "name": "Lammens",
-      "ownership": 0.1,
-      "started": 0.1,
-      "eo": 0.1,
+      "ownership": 0.4,
+      "started": 0,
+      "eo": 0,
       "captain": 0,
       "tripleCaptain": 0
     },
     "414": {
       "name": "Heaton",
-      "ownership": 0.1,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "418": {
-      "name": "Maguire",
-      "ownership": 0.7,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "423": {
-      "name": "Shaw",
-      "ownership": 0.1,
+      "ownership": 0.4,
       "started": 0,
       "eo": 0,
       "captain": 0,
@@ -1015,31 +583,23 @@
     },
     "426": {
       "name": "B.Fernandes",
-      "ownership": 1,
-      "started": 1,
-      "eo": 1,
+      "ownership": 6,
+      "started": 6,
+      "eo": 6,
       "captain": 0,
       "tripleCaptain": 0
     },
     "427": {
       "name": "Mbeumo",
-      "ownership": 26.5,
-      "started": 26,
-      "eo": 26.1,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "428": {
-      "name": "Cunha",
-      "ownership": 0.1,
-      "started": 0.1,
-      "eo": 0.1,
+      "ownership": 4.3,
+      "started": 2.6,
+      "eo": 2.6,
       "captain": 0,
       "tripleCaptain": 0
     },
     "445": {
       "name": "Thiaw",
-      "ownership": 0.3,
+      "ownership": 0.4,
       "started": 0,
       "eo": 0,
       "captain": 0,
@@ -1047,174 +607,86 @@
     },
     "449": {
       "name": "Hall",
-      "ownership": 28.3,
-      "started": 26.5,
-      "eo": 26.5,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "453": {
-      "name": "Barnes",
-      "ownership": 9.7,
-      "started": 9.2,
-      "eo": 9.2,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "455": {
-      "name": "Tonali",
-      "ownership": 0.3,
-      "started": 0.3,
-      "eo": 0.3,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "460": {
-      "name": "Willock",
-      "ownership": 0.1,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "464": {
-      "name": "Wissa",
-      "ownership": 1.5,
-      "started": 0.8,
-      "eo": 0.8,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "469": {
-      "name": "N.Williams",
-      "ownership": 1.6,
+      "ownership": 1.7,
       "started": 0.9,
       "eo": 0.9,
       "captain": 0,
       "tripleCaptain": 0
     },
+    "453": {
+      "name": "Barnes",
+      "ownership": 24.9,
+      "started": 24.9,
+      "eo": 26.2,
+      "captain": 1.3,
+      "tripleCaptain": 0
+    },
+    "464": {
+      "name": "Wissa",
+      "ownership": 0.4,
+      "started": 0,
+      "eo": 0,
+      "captain": 0,
+      "tripleCaptain": 0
+    },
+    "469": {
+      "name": "N.Williams",
+      "ownership": 0.4,
+      "started": 0.4,
+      "eo": 0.4,
+      "captain": 0,
+      "tripleCaptain": 0
+    },
+    "473": {
+      "name": "Aina",
+      "ownership": 0.4,
+      "started": 0,
+      "eo": 0,
+      "captain": 0,
+      "tripleCaptain": 0
+    },
     "480": {
       "name": "Gibbs-White",
-      "ownership": 24.6,
-      "started": 24.3,
-      "eo": 24.3,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "481": {
-      "name": "Anderson",
-      "ownership": 0.2,
-      "started": 0.2,
-      "eo": 0.2,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "483": {
-      "name": "Ndoye",
-      "ownership": 0.1,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "488": {
-      "name": "I.Sangaré",
-      "ownership": 0.1,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "495": {
-      "name": "Austin",
-      "ownership": 0.3,
-      "started": 0,
-      "eo": 0,
+      "ownership": 43.3,
+      "started": 43.3,
+      "eo": 43.3,
       "captain": 0,
       "tripleCaptain": 0
     },
     "496": {
       "name": "Kinsky",
-      "ownership": 21.1,
-      "started": 20.1,
-      "eo": 20.3,
+      "ownership": 51.9,
+      "started": 46.4,
+      "eo": 46.4,
       "captain": 0,
       "tripleCaptain": 0
     },
     "497": {
       "name": "Dubravka",
-      "ownership": 22.8,
+      "ownership": 8.2,
       "started": 0,
-      "eo": 0.1,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "499": {
-      "name": "Pedro Porro",
-      "ownership": 0.1,
-      "started": 0.1,
-      "eo": 0.1,
+      "eo": 0,
       "captain": 0,
       "tripleCaptain": 0
     },
     "502": {
       "name": "Robertson",
-      "ownership": 0.1,
-      "started": 0.1,
-      "eo": 0.1,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "503": {
-      "name": "Van de Ven",
-      "ownership": 0.2,
-      "started": 0.2,
-      "eo": 0.2,
+      "ownership": 0.4,
+      "started": 0.4,
+      "eo": 0.4,
       "captain": 0,
       "tripleCaptain": 0
     },
     "504": {
       "name": "Vuskovic",
-      "ownership": 11,
-      "started": 1,
-      "eo": 1,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "506": {
-      "name": "Udogie",
-      "ownership": 0.1,
-      "started": 0.1,
-      "eo": 0.1,
+      "ownership": 27.5,
+      "started": 3.9,
+      "eo": 3.9,
       "captain": 0,
       "tripleCaptain": 0
     },
     "512": {
       "name": "Kudus",
-      "ownership": 2,
-      "started": 2,
-      "eo": 2.2,
-      "captain": 0,
-      "tripleCaptain": 0.1
-    },
-    "515": {
-      "name": "Maddison",
-      "ownership": 0.2,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "524": {
-      "name": "Olusesi",
-      "ownership": 0.6,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "526": {
-      "name": "Solanke",
       "ownership": 1.3,
       "started": 1.3,
       "eo": 1.3,
@@ -1223,39 +695,7 @@
     },
     "529": {
       "name": "Roefs",
-      "ownership": 0.2,
-      "started": 0.1,
-      "eo": 0.1,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "534": {
-      "name": "Hume",
-      "ownership": 0.2,
-      "started": 0.1,
-      "eo": 0.1,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "542": {
-      "name": "E.Le Fée",
-      "ownership": 1.6,
-      "started": 1.5,
-      "eo": 1.5,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "553": {
-      "name": "Isidor",
-      "ownership": 0.1,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "555": {
-      "name": "Matthews",
-      "ownership": 0.3,
+      "ownership": 0.4,
       "started": 0,
       "eo": 0,
       "captain": 0,
@@ -1263,7 +703,7 @@
     },
     "564": {
       "name": "Scherpen",
-      "ownership": 0.2,
+      "ownership": 0.4,
       "started": 0,
       "eo": 0,
       "captain": 0,
@@ -1271,39 +711,39 @@
     },
     "565": {
       "name": "M.Sangaré",
-      "ownership": 6.5,
-      "started": 1.1,
-      "eo": 1.1,
+      "ownership": 0.9,
+      "started": 0,
+      "eo": 0,
       "captain": 0,
       "tripleCaptain": 0
     },
     "566": {
       "name": "Silva",
-      "ownership": 20.8,
-      "started": 20.6,
-      "eo": 20.6,
+      "ownership": 51.5,
+      "started": 48.1,
+      "eo": 48.1,
       "captain": 0,
       "tripleCaptain": 0
     },
     "567": {
       "name": "Horníček",
       "ownership": 0.4,
-      "started": 0.2,
-      "eo": 0.2,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "569": {
-      "name": "Gonzalo",
-      "ownership": 3.2,
-      "started": 1.2,
-      "eo": 1.2,
+      "started": 0,
+      "eo": 0,
       "captain": 0,
       "tripleCaptain": 0
     },
     "572": {
       "name": "Tzolakis",
-      "ownership": 0.8,
+      "ownership": 1.3,
+      "started": 0.4,
+      "eo": 0.4,
+      "captain": 0,
+      "tripleCaptain": 0
+    },
+    "579": {
+      "name": "Araujo",
+      "ownership": 0.4,
       "started": 0.4,
       "eo": 0.4,
       "captain": 0,
@@ -1311,22 +751,14 @@
     },
     "586": {
       "name": "Mendy",
-      "ownership": 5.5,
-      "started": 3,
-      "eo": 3.1,
+      "ownership": 2.6,
+      "started": 0.4,
+      "eo": 0.4,
       "captain": 0,
       "tripleCaptain": 0
     },
     "591": {
       "name": "Enciso",
-      "ownership": 0.6,
-      "started": 0.6,
-      "eo": 0.6,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "593": {
-      "name": "Dedić",
       "ownership": 0.4,
       "started": 0.4,
       "eo": 0.4,
@@ -1335,31 +767,15 @@
     },
     "597": {
       "name": "Suzuki",
-      "ownership": 0.4,
-      "started": 0.4,
-      "eo": 0.4,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "599": {
-      "name": "Cherif",
-      "ownership": 0.1,
-      "started": 0.1,
-      "eo": 0.1,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "605": {
-      "name": "Yalcouyé",
-      "ownership": 0.8,
-      "started": 0,
-      "eo": 0,
+      "ownership": 2.1,
+      "started": 0.9,
+      "eo": 0.9,
       "captain": 0,
       "tripleCaptain": 0
     },
     "623": {
       "name": "Bentley",
-      "ownership": 17,
+      "ownership": 9,
       "started": 0,
       "eo": 0,
       "captain": 0,
@@ -1367,7 +783,7 @@
     },
     "625": {
       "name": "Cairns",
-      "ownership": 1.7,
+      "ownership": 1.3,
       "started": 0,
       "eo": 0,
       "captain": 0,
@@ -1375,23 +791,15 @@
     },
     "627": {
       "name": "Barcola",
-      "ownership": 0.2,
-      "started": 0.2,
-      "eo": 0.2,
+      "ownership": 0.9,
+      "started": 0.4,
+      "eo": 0.4,
       "captain": 0,
       "tripleCaptain": 0
     },
     "629": {
       "name": "Zetterer",
-      "ownership": 1.7,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "649": {
-      "name": "Maitland-Niles",
-      "ownership": 0.3,
+      "ownership": 0.4,
       "started": 0,
       "eo": 0,
       "captain": 0,
@@ -1399,31 +807,7 @@
     },
     "650": {
       "name": "Affengruber",
-      "ownership": 1.6,
-      "started": 0.2,
-      "eo": 0.2,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "651": {
-      "name": "J.Angulo",
-      "ownership": 0.1,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "661": {
-      "name": "Balcombe",
-      "ownership": 0.2,
-      "started": 0,
-      "eo": 0,
-      "captain": 0,
-      "tripleCaptain": 0
-    },
-    "664": {
-      "name": "Salia",
-      "ownership": 0.2,
+      "ownership": 0.9,
       "started": 0,
       "eo": 0,
       "captain": 0,

@@ -245,9 +245,18 @@ async function run() {
       fs.mkdirSync(destDir, { recursive: true });
     }
     const destPath = path.join(destDir, 'top_1000_eo.json');
-    fs.writeFileSync(destPath, JSON.stringify(outputData, null, 2));
-    
-    console.log(`[Top 1K Fetcher] ✅ Successfully saved Top 1,000 manager EO data to: ${destPath}`);
+    const serialized = JSON.stringify(outputData, null, 2);
+    fs.writeFileSync(destPath, serialized);
+
+    // Also archive point-in-time EO snapshot for this exact gameweek to eliminate future-EO leakage
+    const snapDir = path.resolve(process.cwd(), `data/snapshots/gw_${currentGW}`);
+    if (!fs.existsSync(snapDir)) {
+      fs.mkdirSync(snapDir, { recursive: true });
+    }
+    const snapPath = path.join(snapDir, 'top_1000_eo.json');
+    fs.writeFileSync(snapPath, serialized);
+
+    console.log(`[Top 1K Fetcher] ✅ Successfully saved Top 1,000 manager EO data to: ${destPath} and ${snapPath}`);
   } catch (error: any) {
     console.error('[Top 1K Fetcher] ❌ Fatal error running scanner:', error.message);
     process.exit(1);

@@ -47,7 +47,7 @@ function getCachedFile(filePath: string): string | null {
   }
 }
 
-let cachedTop1kData: { raw: string; parsed: any } | null = null;
+const cachedTop1kByPath: Record<string, { raw: string; parsed: any }> = {};
 
 // ─────────────────────────────────────────────────────────────────────────────
 // BaseOracle — Shared metadata, Sentiment, and Feature mappings from FPL API.
@@ -79,37 +79,68 @@ export abstract class BaseOracle implements XPOracle {
   }
 
   private loadTop1kData(players: any[] = []) {
-    const raw = getCachedFile('data/top_1000_eo.json');
-    if (raw) {
+    // Strictly prevent future-EO lookahead leakage:
+    // Only load an EO dataset whose recorded gameweek <= this.nextEventId.
+    const tryParseEo = (filePath: string): any | null => {
+      const raw = getCachedFile(filePath);
+      if (!raw) return null;
       try {
-        let parsed = (cachedTop1kData && cachedTop1kData.raw === raw) ? cachedTop1kData.parsed : null;
-        if (!parsed) {
-          parsed = JSON.parse(raw);
-          cachedTop1kData = { raw, parsed };
+        let entry = cachedTop1kByPath[filePath];
+        if (!entry || entry.raw !== raw) {
+          entry = { raw, parsed: JSON.parse(raw) };
+          cachedTop1kByPath[filePath] = entry;
         }
-        if (parsed && parsed.players) {
-          Object.keys(parsed.players).forEach(pId => {
-            const data = parsed.players[pId];
-            let fplId = parseInt(pId);
-
-            if (players.length > 0) {
-              const directMatch = players.find(p => p.id === fplId);
-              if (!directMatch && data.name) {
-                const pName = data.name.toLowerCase();
-                const match = players.find(p => {
-                  const wName = (p.web_name || '').toLowerCase();
-                  const sName = (p.second_name || '').toLowerCase();
-                  return wName === pName || sName === pName;
-                });
-                if (match) fplId = match.id;
-              }
-            }
-            this.top1kData[fplId] = data;
-          });
-        }
-      } catch (err: any) {
-        console.warn(`[${this.fuelSource}Oracle] Failed to parse Top 1,000 EO data: ${err.message}`);
+        return entry.parsed;
+      } catch {
+        return null;
       }
+    };
+
+    let selectedParsed: any = null;
+    let selectedGw = -1;
+
+    // 1. Search per-GW archived EO snapshots from this.nextEventId backwards to GW1
+    for (let gw = this.nextEventId; gw >= 1; gw--) {
+      const snap = tryParseEo(`data/snapshots/gw_${gw}/top_1000_eo.json`);
+      if (snap && snap.players) {
+        const snapGw = Number(snap.gameweek || gw);
+        if (snapGw <= this.nextEventId && snapGw > selectedGw) {
+          selectedParsed = snap;
+          selectedGw = snapGw;
+          break;
+        }
+      }
+    }
+
+    // 2. Check root data/top_1000_eo.json ONLY if its recorded gameweek <= this.nextEventId and newer than snapshot
+    const rootEo = tryParseEo('data/top_1000_eo.json');
+    if (rootEo && rootEo.players) {
+      const rootGw = Number(rootEo.gameweek || 0);
+      if (rootGw > 0 && rootGw <= this.nextEventId && rootGw >= selectedGw) {
+        selectedParsed = rootEo;
+        selectedGw = rootGw;
+      }
+    }
+
+    if (selectedParsed && selectedParsed.players) {
+      Object.keys(selectedParsed.players).forEach(pId => {
+        const data = selectedParsed.players[pId];
+        let fplId = parseInt(pId);
+
+        if (players.length > 0) {
+          const directMatch = players.find(p => p.id === fplId);
+          if (!directMatch && data.name) {
+            const pName = data.name.toLowerCase();
+            const match = players.find(p => {
+              const wName = (p.web_name || '').toLowerCase();
+              const sName = (p.second_name || '').toLowerCase();
+              return wName === pName || sName === pName;
+            });
+            if (match) fplId = match.id;
+          }
+        }
+        this.top1kData[fplId] = data;
+      });
     }
   }
 
@@ -155,19 +186,49 @@ export abstract class BaseOracle implements XPOracle {
     const liveTeamRatings: Record<number, { attack: number, defense: number }> = {};
     const teamNameMap: Record<number, string> = {};
 
-    // 1. Build live team ratings and team short name map
+    // 1. Build point-in-time team ratings (higher attack = stronger attack, higher defense = STRONGER defense)
+    // Note: feature-store.json stores defense as goals conceded (lower = stronger), whereas baseline.json weights
+    // use positive betaTeamDefense (+0.40) and negative betaOppDefense (-1.10) expecting higher = stronger defense.
+    // We invert prior defense (3.0 - goalsConceded) and blend with strictly past (< nextEventId) finished 2026/27 matches.
     if (teams && teams.length > 0) {
       const currentSeason = this.resolveSeason(fixtures);
       const previousGw = nextEventId > 1 ? nextEventId - 1 : 38;
+
+      const gfByTeam: Record<number, number> = {};
+      const gaByTeam: Record<number, number> = {};
+      const gpByTeam: Record<number, number> = {};
+      if (fixtures && fixtures.length > 0) {
+        for (const f of fixtures) {
+          if (f.finished && f.event && f.event < nextEventId && f.team_h_score !== null && f.team_a_score !== null) {
+            gfByTeam[f.team_h] = (gfByTeam[f.team_h] || 0) + Number(f.team_h_score);
+            gaByTeam[f.team_h] = (gaByTeam[f.team_h] || 0) + Number(f.team_a_score);
+            gpByTeam[f.team_h] = (gpByTeam[f.team_h] || 0) + 1;
+
+            gfByTeam[f.team_a] = (gfByTeam[f.team_a] || 0) + Number(f.team_a_score);
+            gaByTeam[f.team_a] = (gaByTeam[f.team_a] || 0) + Number(f.team_h_score);
+            gpByTeam[f.team_a] = (gpByTeam[f.team_a] || 0) + 1;
+          }
+        }
+      }
+
       teams.forEach(t => {
         teamNameMap[t.id] = t.short_name;
         const features = featureStore.getFeatures(currentSeason, previousGw, t.id);
-        liveTeamRatings[t.id] = {
-          attack: features.attack,
-          defense: features.defense
-        };
-        const strengthMetric = ((t.strength_overall_home || 2) + (t.strength_overall_away || 2));
-        this.teamDefenseRatings[t.short_name] = strengthMetric;
+        const priorAttack = Math.max(0.7, Math.min(2.5, Number(features.attack || 1.4)));
+        // Invert goals-conceded prior so higher = stronger defense (e.g. 1.05 GA -> 1.95 defense strength)
+        const priorDefStrength = Math.max(0.6, Math.min(2.4, 3.0 - Number(features.defense || 1.5)));
+
+        const gp = gpByTeam[t.id] || 0;
+        const liveBlend = Math.min(0.85, gp / (gp + 4)); // Smooth Empirical Bayes shrinkage with 4-match prior
+        const liveAttack = gp > 0 ? Math.max(0.5, Math.min(2.8, (gfByTeam[t.id] || 0) / gp)) : priorAttack;
+        const liveDefStrength = gp > 0 ? Math.max(0.5, Math.min(2.5, 3.0 - ((gaByTeam[t.id] || 0) / gp))) : priorDefStrength;
+
+        const attack = (liveAttack * liveBlend) + (priorAttack * (1 - liveBlend));
+        const defense = (liveDefStrength * liveBlend) + (priorDefStrength * (1 - liveBlend));
+
+        liveTeamRatings[t.id] = { attack, defense };
+        // Also populate teamDefenseRatings (higher = stronger defense) for defensive diversification guardrails
+        this.teamDefenseRatings[t.short_name] = Math.round(defense * 100) / 100;
       });
     }
 
@@ -654,36 +715,48 @@ export class NativeOracle extends BaseOracle {
       });
     }
 
-    // Populate xpMatrix using pre-deadline projection for nextEventId,
-    // and calibrating multi-week forward projections (GW+1 through GW+14)
-    // using the structural projection engine.
+    // Populate xpMatrix by blending fixture-driven structural xP (70%) with capped official ep_next (30%),
+    // preventing noisy 30-day trailing form spikes (e.g. defenders projecting 10+ xP) from dominating decisions.
     players.forEach(p => {
       const fplId = p.id;
-      const epNext = snapshotXpMap.has(fplId) ? snapshotXpMap.get(fplId)! : (parseFloat(p.ep_next) || 0);
+      const rawEpNext = snapshotXpMap.has(fplId) ? snapshotXpMap.get(fplId)! : (parseFloat(p.ep_next) || 0);
       const features = this.featuresMatrix[fplId];
+      // Realistic single-gameweek football ceilings per position:
+      // Def/Gkp max 6.5 xP, Mid max 9.5 xP, Fwd max 10.5 xP
+      const maxSgwXp = (p.element_type === 1 || p.element_type === 2) ? 6.5 : (p.element_type === 3 ? 9.5 : 10.5);
+      const cappedEpNext = Math.min(maxSgwXp, Math.max(0, rawEpNext));
 
       this.xpMatrix[fplId] = {};
 
-      // GW nextEventId: Lock in official FPL API projection directly
-      this.xpMatrix[fplId][nextEventId] = epNext;
-
       if (!features) {
-        for (let step = 1; step < 15; step++) {
-          this.xpMatrix[fplId][nextEventId + step] = epNext;
+        const fallbackXp = Math.round(cappedEpNext * 10) / 10;
+        for (let step = 0; step < 15; step++) {
+          this.xpMatrix[fplId][nextEventId + step] = fallbackXp;
         }
         return;
       }
 
-      // Calculate baseline engine prediction for nextEventId
+      // Calculate baseline fixture-aware structural engine prediction for nextEventId
       const engineNext = this.projectionEngine.predict(
         { source: 'EYE_TEST', features, playerId: fplId },
         nextEventId
       ).expected;
 
-      // Calibration ratio between official FPL perspective and underlying engine
-      // Shrink calibration ratio towards 1.0 (Bayesian shrinkage) to avoid runaway denominator distortion
-      const rawRatio = (engineNext > 0 && epNext > 0) ? epNext / engineNext : 1.0;
-      const calibrationRatio = Math.max(0.7, Math.min(1.4, 1.0 + (rawRatio - 1.0) * 0.5));
+      // GW nextEventId: Respect 0 ep_next (unavailable/doubtful); otherwise blend 70% structural + 30% capped ep_next
+      let blendedNext = 0;
+      if (rawEpNext <= 0) {
+        blendedNext = 0;
+      } else if (engineNext > 0) {
+        blendedNext = (engineNext * 0.70) + (cappedEpNext * 0.30);
+      } else {
+        blendedNext = cappedEpNext;
+      }
+      blendedNext = Math.min(maxSgwXp, Math.max(0, Math.round(blendedNext * 10) / 10));
+      this.xpMatrix[fplId][nextEventId] = blendedNext;
+
+      // Shrink calibration ratio gently around blendedNext / engineNext to prevent runaway scaling
+      const rawRatio = (engineNext > 0 && blendedNext > 0) ? blendedNext / engineNext : 1.0;
+      const calibrationRatio = Math.max(0.8, Math.min(1.25, 1.0 + (rawRatio - 1.0) * 0.5));
 
       // Project forward gameweeks (GW+1 to GW+14) using the calibrated structural engine
       for (let step = 1; step < 15; step++) {
@@ -695,13 +768,10 @@ export class NativeOracle extends BaseOracle {
 
         // If player has official epNext, scale future weeks by the calibration ratio.
         // If epNext was 0 (e.g. short-term suspension/doubt for next match), engineFuture models their return naturally.
-        const projectedXp = epNext > 0
+        const projectedXp = rawEpNext > 0
           ? Math.round(engineFuture * calibrationRatio * 10) / 10
-          : engineFuture;
+          : Math.round(engineFuture * 10) / 10;
 
-        // Cap single-gameweek expectations at realistic football ceilings:
-        // Def/Gkp max 6.5 xP, Mid max 9.5 xP, Fwd max 10.5 xP
-        const maxSgwXp = (p.element_type === 1 || p.element_type === 2) ? 6.5 : (p.element_type === 3 ? 9.5 : 10.5);
         this.xpMatrix[fplId][gw] = Math.min(maxSgwXp, Math.max(0, projectedXp));
       }
     });
