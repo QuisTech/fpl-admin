@@ -69,6 +69,7 @@ export interface CareerGameweek {
     transfersIn?: { id?: number; name: string; position?: string; costDisplay?: string }[];
     transfersOut?: { id?: number; name: string; position?: string; costDisplay?: string }[];
     activeChip?: string | null;
+    isFinalized?: boolean;
   };
 }
 
@@ -256,27 +257,39 @@ export const CareerModeView = ({
             });
           } else if (latestGw.humanComparison.bench && latestGw.humanComparison.bench.length > 0) {
             const usedSubIds = new Set<number>();
+            const activeCounts = { GKP: 0, DEF: 0, MID: 0, FWD: 0 };
+            latestGw.humanComparison.startingXI.forEach(p => {
+              if (liveMap[p.id]?.canAutoSubOut !== true) {
+                const pos = p.position as 'GKP' | 'DEF' | 'MID' | 'FWD';
+                if (activeCounts[pos] !== undefined) activeCounts[pos]++;
+              }
+            });
             latestGw.humanComparison.startingXI.forEach(starter => {
               if (liveMap[starter.id]?.canAutoSubOut === true) {
                 const sPos = starter.position;
+                const needDef = activeCounts.DEF < 3;
+                const needFwd = activeCounts.FWD < 1;
                 const subIdx = latestGw.humanComparison!.bench!.findIndex(b => {
-                  if (usedSubIds.has(b.id)) return false;
+                  if (usedSubIds.has(b.id) || (b.minutes || 0) <= 0) return false;
                   if (sPos === 'GKP') return b.position === 'GKP';
-                  return b.position !== 'GKP';
+                  if (b.position === 'GKP') return false;
+                  if (sPos === 'DEF' && needDef) return b.position === 'DEF';
+                  if (sPos === 'FWD' && needFwd) return b.position === 'FWD';
+                  return true;
                 });
                 if (subIdx !== -1) {
                   const sub = latestGw.humanComparison!.bench![subIdx];
-                  if (sub && (sub.minutes || 0) > 0) {
-                    usedSubIds.add(sub.id);
-                    humanGross += sub.points || 0;
-                  }
+                  usedSubIds.add(sub.id);
+                  const cPos = sub.position as 'GKP' | 'DEF' | 'MID' | 'FWD';
+                  if (activeCounts[cPos] !== undefined) activeCounts[cPos]++;
+                  humanGross += sub.points || 0;
                 }
               }
             });
           }
 
           const prevGross = latestGw.humanComparison.grossPoints || 0;
-          if (humanGross > prevGross || prevGross <= 2) {
+          if (!latestGw.humanComparison.isFinalized && (humanGross > prevGross || prevGross <= 2)) {
             latestGw.humanComparison.grossPoints = humanGross;
             latestGw.humanComparison.netPoints = humanGross - (latestGw.humanComparison.transfersCost || 0);
           }

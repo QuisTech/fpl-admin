@@ -71,6 +71,7 @@ export interface CareerGameweek {
     transfersIn?: { id?: number; name: string; position?: string; costDisplay?: string }[];
     transfersOut?: { id?: number; name: string; position?: string; costDisplay?: string }[];
     activeChip?: string | null;
+    isFinalized?: boolean;
   };
 }
 
@@ -1110,28 +1111,49 @@ export class CareerService {
       });
     } else if (startingXI && startingXI.length > 0 && bench && bench.length > 0) {
       const usedSubIds = new Set<number>();
+      // Track active playing formation to respect official FPL min 3 DEF & min 1 FWD rules
+      const activeCounts = { GKP: 0, DEF: 0, MID: 0, FWD: 0 };
+      startingXI.forEach((p: any) => {
+        if (!this.isEligibleForAutoSub(p.id, gw, baseData, actualStats)) {
+          const pos = p.position as 'GKP' | 'DEF' | 'MID' | 'FWD';
+          if (activeCounts[pos] !== undefined) activeCounts[pos]++;
+        }
+      });
+
       startingXI.forEach((starter: any) => {
         if (this.isEligibleForAutoSub(starter.id, gw, baseData, actualStats)) {
           const sPos = starter.position;
+          const needDef = activeCounts.DEF < 3;
+          const needFwd = activeCounts.FWD < 1;
           const subIdx = bench.findIndex((b: any) => {
-            if (usedSubIds.has(b.id)) return false;
+            if (usedSubIds.has(b.id) || (b.minutes || 0) <= 0) return false;
             if (sPos === 'GKP') return b.position === 'GKP';
-            return b.position !== 'GKP';
+            if (b.position === 'GKP') return false;
+            if (sPos === 'DEF' && needDef) return b.position === 'DEF';
+            if (sPos === 'FWD' && needFwd) return b.position === 'FWD';
+            return true;
           });
           if (subIdx !== -1) {
             const candidate = bench[subIdx];
-            if (candidate && (candidate.minutes || 0) > 0) {
-              usedSubIds.add(candidate.id);
-              autoSubs.push({
-                outPlayer: starter.name || starter.web_name,
-                inPlayer: candidate.name || candidate.web_name,
-                points: candidate.points || 0
-              });
-            }
+            usedSubIds.add(candidate.id);
+            const cPos = candidate.position as 'GKP' | 'DEF' | 'MID' | 'FWD';
+            if (activeCounts[cPos] !== undefined) activeCounts[cPos]++;
+            autoSubs.push({
+              outPlayer: starter.name || starter.web_name,
+              inPlayer: candidate.name || candidate.web_name,
+              points: candidate.points || 0
+            });
           }
         }
       });
     }
+
+    const gwFixtures = Array.isArray(baseData?.fixtures)
+      ? baseData.fixtures.filter((f: any) => f.event === gw)
+      : [];
+    const isGwFinalized =
+      gw < (baseData?.currentEventId || 1) ||
+      (gwFixtures.length > 0 && gwFixtures.every((f: any) => Boolean(f.finished)));
 
     const starterPointsSum = startingXI && startingXI.length > 0
       ? startingXI.reduce((sum: number, p: any) => sum + (p.points || 0) * (p.multiplier || 1), 0)
@@ -1140,7 +1162,10 @@ export class CareerService {
     const liveStartersGross = starterPointsSum + (isBenchBoost ? benchBoostPts : autoSubPts);
 
     let humanGross = userGwRecord ? (typeof userGwRecord.points === 'number' ? userGwRecord.points : aiNetPoints) : aiNetPoints;
-    if (liveStartersGross > 0 && (liveStartersGross > humanGross || !userGwRecord || typeof userGwRecord.points !== 'number')) {
+    if (isGwFinalized && userGwRecord && typeof userGwRecord.points === 'number') {
+      // Once official FPL has finalized the GW, strictly trust official FPL points (100% parity for every account)
+      humanGross = userGwRecord.points;
+    } else if (liveStartersGross > 0 && (liveStartersGross > humanGross || !userGwRecord || typeof userGwRecord.points !== 'number')) {
       humanGross = liveStartersGross;
     }
     const humanHit = userGwRecord ? (userGwRecord.event_transfers_cost || 0) : 0;
@@ -1199,7 +1224,8 @@ export class CareerService {
       teamValueDisplay,
       decisionLog,
       autoSubs,
-      activeChip
+      activeChip,
+      isFinalized: isGwFinalized
     };
   }
 
