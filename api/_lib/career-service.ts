@@ -1919,11 +1919,45 @@ export class CareerService {
           teamName = entryRes.data.name || teamName;
           initialAccumulatedScore = Number(entryRes.data.summary_overall_points || 0);
         }
+        const picksTotalPoints = Number(picksRes.data?.entry_history?.total_points || 0);
         if (histRes.data?.current && Array.isArray(histRes.data.current) && histRes.data.current.length > 0) {
-          const lastEvent = histRes.data.current[histRes.data.current.length - 1];
-          if (lastEvent?.total_points) {
-            initialAccumulatedScore = Number(lastEvent.total_points);
+          // Sum net points (points - transfer hit cost) across GW1..currentGw to avoid stale mid-GW /history/ total_points
+          const priorEvents = histRes.data.current.filter((e: any) => Number(e.event) < currentGw);
+          const currentEventRec = histRes.data.current.find((e: any) => Number(e.event) === currentGw);
+          const priorNetSum = priorEvents.reduce((sum: number, e: any) => sum + (Number(e.points || 0) - Number(e.event_transfers_cost || 0)), 0);
+
+          let currentGwGross = Number(currentEventRec?.points ?? picksRes.data?.entry_history?.points ?? 0);
+          const currentGwHit = Number(currentEventRec?.event_transfers_cost ?? picksRes.data?.entry_history?.event_transfers_cost ?? 0);
+
+          // If currentGw is still in progress, check live player stats so Base score reflects live matchday points immediately
+          const curGwFixtures = Array.isArray(baseData?.fixtures)
+            ? baseData.fixtures.filter((f: any) => f.event === currentGw)
+            : [];
+          const isCurGwFinalized = curGwFixtures.length > 0 && curGwFixtures.every((f: any) => Boolean(f.finished));
+          if (!isCurGwFinalized && picksRes.data?.picks && Array.isArray(picksRes.data.picks)) {
+            const liveStats = await this.getLiveOrStoredPlayerStats(currentGw, currentGw);
+            if (Object.keys(liveStats).length > 0) {
+              const activeChipNorm = String(picksRes.data?.active_chip || '').toLowerCase().trim();
+              const isBB = activeChipNorm === 'bboost' || activeChipNorm === 'bb';
+              let liveGross = 0;
+              picksRes.data.picks.forEach((pk: any) => {
+                const st = liveStats[pk.element];
+                if (!st) return;
+                const mult = pk.position <= 11 ? (pk.multiplier || 1) : (isBB ? 1 : 0);
+                liveGross += st.points * mult;
+              });
+              if (liveGross > currentGwGross) {
+                currentGwGross = liveGross;
+              }
+            }
           }
+
+          const computedTotal = priorNetSum + (currentGwGross - currentGwHit);
+          initialAccumulatedScore = isCurGwFinalized
+            ? computedTotal
+            : Math.max(computedTotal, picksTotalPoints);
+        } else if (picksTotalPoints > 0) {
+          initialAccumulatedScore = picksTotalPoints;
         }
         if (histRes.data?.chips && Array.isArray(histRes.data.chips)) {
           for (const chip of histRes.data.chips) {
