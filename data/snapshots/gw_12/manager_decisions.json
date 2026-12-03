@@ -3,7 +3,7 @@
   "gameweek": 12,
   "sample_size": 254,
   "is_finalized": true,
-  "last_updated": 1796256578510,
+  "last_updated": 1796257086604,
   "decisions": [
     {
       "season": "2026-27",
@@ -86,7 +86,7 @@
       ],
       "bank": 6,
       "team_value": 1028,
-      "timestamp": 1796256561559
+      "timestamp": 1796257078962
     },
     {
       "season": "2026-27",
@@ -165,7 +165,7 @@
       ],
       "bank": 3,
       "team_value": 1034,
-      "timestamp": 1796256561673
+      "timestamp": 1796257078998
     },
     {
       "season": "2026-27",
@@ -246,7 +246,7 @@
       ],
       "bank": 29,
       "team_value": 1042,
-      "timestamp": 1796256561683
+      "timestamp": 1796257078986
     },
     {
       "season": "2026-27",
@@ -327,7 +327,7 @@
       ],
       "bank": 19,
       "team_value": 1034,
-      "timestamp": 1796256561597
+      "timestamp": 1796257078997
     },
     {
       "season": "2026-27",
@@ -410,7 +410,7 @@
       ],
       "bank": 4,
       "team_value": 1047,
-      "timestamp": 1796256561687
+      "timestamp": 1796257078932
     },
     {
       "season": "2026-27",
@@ -485,7 +485,7 @@
       ],
       "bank": 2,
       "team_value": 1035,
-      "timestamp": 1796256561702
+      "timestamp": 1796257079003
     },
     {
       "season": "2026-27",
@@ -566,7 +566,7 @@
       ],
       "bank": 0,
       "team_value": 1030,
-      "timestamp": 1796256561623
+      "timestamp": 1796257079036
     },
     {
       "season": "2026-27",
@@ -649,7 +649,7 @@
       ],
       "bank": 50,
       "team_value": 1044,
-      "timestamp": 1796256561649
+      "timestamp": 1796257079053
     },
     {
       "season": "2026-27",
@@ -722,7 +722,7 @@
       ],
       "bank": 7,
       "team_value": 1047,
-      "timestamp": 1796256561724
+      "timestamp": 1796257079071
     },
     {
       "season": "2026-27",
@@ -801,7 +801,7 @@
       ],
       "bank": 20,
       "team_value": 1025,
-      "timestamp": 1796256561762
+      "timestamp": 1796257079111
     },
     {
       "season": "2026-27",
@@ -868,7 +868,7 @@
       ],
       "bank": 12,
       "team_value": 1016,
-      "timestamp": 1796256562014
+      "timestamp": 1796257079363
     },
     {
       "season": "2026-27",
@@ -953,7 +953,7 @@
       ],
       "bank": 4,
       "team_value": 1040,
-      "timestamp": 1796256561941
+      "timestamp": 1796257079368
     },
     {
       "season": "2026-27",
@@ -1036,7 +1036,7 @@
       ],
       "bank": 8,
       "team_value": 1054,
-      "timestamp": 1796256562043
+      "timestamp": 1796257079284
     },
     {
       "season": "2026-27",
@@ -1115,7 +1115,7 @@
       ],
       "bank": 48,
       "team_value": 1023,
-      "timestamp": 1796256562029
+      "timestamp": 1796257079372
     },
     {
       "season": "2026-27",
@@ -1198,7 +1198,7 @@
       ],
       "bank": 24,
       "team_value": 1040,
-      "timestamp": 1796256561934
+      "timestamp": 1796257079373
     },
     {
       "season": "2026-27",
@@ -1277,7 +1277,7 @@
       ],
       "bank": 4,
       "team_value": 1038,
-      "timestamp": 1796256561934
+      "timestamp": 1796257079368
     },
     {
       "season": "2026-27",
@@ -1356,7 +1356,7 @@
       ],
       "bank": 21,
       "team_value": 1030,
-      "timestamp": 1796256561934
+      "timestamp": 1796257079284
     },
     {
       "season": "2026-27",
@@ -1425,7 +1425,7 @@
       "transfers_out": [],
       "bank": 0,
       "team_value": 1034,
-      "timestamp": 1796256561934
+      "timestamp": 1796257079365
     },
     {
       "season": "2026-27",
@@ -1530,7 +1530,7 @@
       ],
       "bank": 7,
       "team_value": 1056,
-      "timestamp": 1796256562011
+      "timestamp": 1796257079386
     },
     {
       "season": "2026-27",
@@ -1603,7 +1603,7 @@
       ],
       "bank": 13,
       "team_value": 1038,
-      "timestamp": 1796256561936
+      "timestamp": 1796257079283
     },
     {
       "season": "2026-27",
@@ -1682,7 +1682,7 @@
       ],
       "bank": 4,
       "team_value": 1053,
-      "timestamp": 1796256562306
+      "timestamp": 1796257079557
     },
     {
       "season": "2026-27",
@@ -1761,7 +1761,7 @@
       ],
       "bank": 19,
       "team_value": 1048,
-      "timestamp": 1796256562219
+      "timestamp": 1796257079642
     },
     {
       "season": "2026-27",
@@ -1842,7 +1842,7 @@
       ],
       "bank": 3,
       "team_value": 1032,
-      "timestamp": 1796256562310
+      "timestamp": 1796257079640
     },
     {
       "season": "2026-27",
@@ -1923,7 +1923,7 @@
       ],
       "bank": 105,
       "team_value": 1046,
-      "timestamp": 1796256562215
+      "timestamp": 1796257079644
     },
     {
       "season": "2026-27",
@@ -2002,7 +2002,7 @@
       ],
       "bank": 36,
       "team_value": 1041,
-      "timestamp": 1796256562214
+      "timestamp": 1796257079645
     },
     {
       "season": "2026-27",
@@ -2069,7 +2069,7 @@
       ],
       "bank": 18,
       "team_value": 1053,
-      "timestamp": 1796256562214
+      "timestamp": 1796257079645
     },
     {
       "season": "2026-27",
@@ -2150,7 +2150,7 @@
       ],
       "bank": 51,
       "team_value": 1041,
-      "timestamp": 1796256562216
+      "timestamp": 1796257079650
     },
     {
       "season": "2026-27",
@@ -2223,7 +2223,7 @@
       ],
       "bank": 0,
       "team_value": 1028,
-      "timestamp": 1796256562288
+      "timestamp": 1796257079642
     },
     {
       "season": "2026-27",
@@ -2298,7 +2298,7 @@
       ],
       "bank": 8,
       "team_value": 1054,
-      "timestamp": 1796256562214
+      "timestamp": 1796257079645
     },
     {
       "season": "2026-27",
@@ -2381,7 +2381,7 @@
       ],
       "bank": 19,
       "team_value": 1036,
-      "timestamp": 1796256562213
+      "timestamp": 1796257079642
     },
     {
       "season": "2026-27",
@@ -2480,7 +2480,7 @@
       ],
       "bank": 3,
       "team_value": 1017,
-      "timestamp": 1796256562592
+      "timestamp": 1796257079907
     },
     {
       "season": "2026-27",
@@ -2559,7 +2559,7 @@
       ],
       "bank": 12,
       "team_value": 1028,
-      "timestamp": 1796256562772
+      "timestamp": 1796257079906
     },
     {
       "season": "2026-27",
@@ -2648,7 +2648,7 @@
       ],
       "bank": 2,
       "team_value": 1045,
-      "timestamp": 1796256562622
+      "timestamp": 1796257079911
     },
     {
       "season": "2026-27",
@@ -2725,7 +2725,7 @@
       ],
       "bank": 0,
       "team_value": 1053,
-      "timestamp": 1796256562561
+      "timestamp": 1796257079907
     },
     {
       "season": "2026-27",
@@ -2806,7 +2806,7 @@
       ],
       "bank": 25,
       "team_value": 1046,
-      "timestamp": 1796256562488
+      "timestamp": 1796257079914
     },
     {
       "season": "2026-27",
@@ -2887,7 +2887,7 @@
       ],
       "bank": 1,
       "team_value": 1051,
-      "timestamp": 1796256562486
+      "timestamp": 1796257079909
     },
     {
       "season": "2026-27",
@@ -2962,7 +2962,7 @@
       ],
       "bank": 97,
       "team_value": 1036,
-      "timestamp": 1796256562486
+      "timestamp": 1796257079903
     },
     {
       "season": "2026-27",
@@ -3035,7 +3035,7 @@
       ],
       "bank": 14,
       "team_value": 1035,
-      "timestamp": 1796256562483
+      "timestamp": 1796257079908
     },
     {
       "season": "2026-27",
@@ -3116,7 +3116,7 @@
       ],
       "bank": 65,
       "team_value": 1032,
-      "timestamp": 1796256562483
+      "timestamp": 1796257079906
     },
     {
       "season": "2026-27",
@@ -3191,7 +3191,7 @@
       "transfers_out": [],
       "bank": 15,
       "team_value": 1040,
-      "timestamp": 1796256562486
+      "timestamp": 1796257079909
     },
     {
       "season": "2026-27",
@@ -3266,7 +3266,7 @@
       ],
       "bank": 30,
       "team_value": 1057,
-      "timestamp": 1796256563303
+      "timestamp": 1796257080173
     },
     {
       "season": "2026-27",
@@ -3341,7 +3341,7 @@
       "transfers_out": [],
       "bank": 0,
       "team_value": 1041,
-      "timestamp": 1796256563019
+      "timestamp": 1796257080175
     },
     {
       "season": "2026-27",
@@ -3420,7 +3420,7 @@
       ],
       "bank": 8,
       "team_value": 1025,
-      "timestamp": 1796256562949
+      "timestamp": 1796257080168
     },
     {
       "season": "2026-27",
@@ -3495,7 +3495,7 @@
       "transfers_out": [],
       "bank": 20,
       "team_value": 1034,
-      "timestamp": 1796256562939
+      "timestamp": 1796257080168
     },
     {
       "season": "2026-27",
@@ -3574,7 +3574,7 @@
       ],
       "bank": 12,
       "team_value": 1039,
-      "timestamp": 1796256562938
+      "timestamp": 1796257080170
     },
     {
       "season": "2026-27",
@@ -3655,7 +3655,7 @@
       ],
       "bank": 24,
       "team_value": 1042,
-      "timestamp": 1796256562939
+      "timestamp": 1796257080173
     },
     {
       "season": "2026-27",
@@ -3724,7 +3724,7 @@
       "transfers_out": [],
       "bank": 0,
       "team_value": 1030,
-      "timestamp": 1796256562938
+      "timestamp": 1796257080171
     },
     {
       "season": "2026-27",
@@ -3807,7 +3807,7 @@
       ],
       "bank": 26,
       "team_value": 1048,
-      "timestamp": 1796256562938
+      "timestamp": 1796257080168
     },
     {
       "season": "2026-27",
@@ -3888,7 +3888,7 @@
       ],
       "bank": 45,
       "team_value": 1048,
-      "timestamp": 1796256562939
+      "timestamp": 1796257080168
     },
     {
       "season": "2026-27",
@@ -3979,7 +3979,7 @@
       ],
       "bank": 9,
       "team_value": 1018,
-      "timestamp": 1796256562941
+      "timestamp": 1796257080167
     },
     {
       "season": "2026-27",
@@ -4062,7 +4062,7 @@
       ],
       "bank": 14,
       "team_value": 1039,
-      "timestamp": 1796256563567
+      "timestamp": 1796257080439
     },
     {
       "season": "2026-27",
@@ -4145,7 +4145,7 @@
       ],
       "bank": 4,
       "team_value": 1032,
-      "timestamp": 1796256563557
+      "timestamp": 1796257080431
     },
     {
       "season": "2026-27",
@@ -4224,7 +4224,7 @@
       ],
       "bank": 0,
       "team_value": 1017,
-      "timestamp": 1796256563567
+      "timestamp": 1796257080429
     },
     {
       "season": "2026-27",
@@ -4299,7 +4299,7 @@
       "transfers_out": [],
       "bank": 8,
       "team_value": 1030,
-      "timestamp": 1796256563467
+      "timestamp": 1796257080428
     },
     {
       "season": "2026-27",
@@ -4374,7 +4374,7 @@
       ],
       "bank": 28,
       "team_value": 1046,
-      "timestamp": 1796256563480
+      "timestamp": 1796257080436
     },
     {
       "season": "2026-27",
@@ -4457,7 +4457,7 @@
       ],
       "bank": 32,
       "team_value": 1043,
-      "timestamp": 1796256563465
+      "timestamp": 1796257080445
     },
     {
       "season": "2026-27",
@@ -4520,7 +4520,7 @@
       "transfers_out": [],
       "bank": 17,
       "team_value": 1040,
-      "timestamp": 1796256563484
+      "timestamp": 1796257080439
     },
     {
       "season": "2026-27",
@@ -4593,7 +4593,7 @@
       ],
       "bank": 29,
       "team_value": 1049,
-      "timestamp": 1796256563468
+      "timestamp": 1796257080431
     },
     {
       "season": "2026-27",
@@ -4676,7 +4676,7 @@
       ],
       "bank": 39,
       "team_value": 1042,
-      "timestamp": 1796256563472
+      "timestamp": 1796257080426
     },
     {
       "season": "2026-27",
@@ -4749,7 +4749,7 @@
       ],
       "bank": 9,
       "team_value": 1046,
-      "timestamp": 1796256563468
+      "timestamp": 1796257080431
     },
     {
       "season": "2026-27",
@@ -4828,7 +4828,7 @@
       ],
       "bank": 44,
       "team_value": 1031,
-      "timestamp": 1796256563839
+      "timestamp": 1796257080701
     },
     {
       "season": "2026-27",
@@ -4909,7 +4909,7 @@
       ],
       "bank": 29,
       "team_value": 1036,
-      "timestamp": 1796256563851
+      "timestamp": 1796257080709
     },
     {
       "season": "2026-27",
@@ -4990,7 +4990,7 @@
       ],
       "bank": 12,
       "team_value": 1035,
-      "timestamp": 1796256563821
+      "timestamp": 1796257080709
     },
     {
       "season": "2026-27",
@@ -5073,7 +5073,7 @@
       ],
       "bank": 109,
       "team_value": 1047,
-      "timestamp": 1796256563758
+      "timestamp": 1796257080724
     },
     {
       "season": "2026-27",
@@ -5156,7 +5156,7 @@
       ],
       "bank": 2,
       "team_value": 1040,
-      "timestamp": 1796256563735
+      "timestamp": 1796257080710
     },
     {
       "season": "2026-27",
@@ -5229,7 +5229,7 @@
       ],
       "bank": 12,
       "team_value": 1030,
-      "timestamp": 1796256563735
+      "timestamp": 1796257080703
     },
     {
       "season": "2026-27",
@@ -5292,7 +5292,7 @@
       "transfers_out": [],
       "bank": 7,
       "team_value": 1040,
-      "timestamp": 1796256563736
+      "timestamp": 1796257080703
     },
     {
       "season": "2026-27",
@@ -5369,7 +5369,7 @@
       ],
       "bank": 36,
       "team_value": 1053,
-      "timestamp": 1796256563735
+      "timestamp": 1796257080700
     },
     {
       "season": "2026-27",
@@ -5446,7 +5446,7 @@
       ],
       "bank": 15,
       "team_value": 1047,
-      "timestamp": 1796256563736
+      "timestamp": 1796257080698
     },
     {
       "season": "2026-27",
@@ -5521,7 +5521,7 @@
       ],
       "bank": 72,
       "team_value": 1058,
-      "timestamp": 1796256563744
+      "timestamp": 1796257080612
     },
     {
       "season": "2026-27",
@@ -5594,7 +5594,7 @@
       ],
       "bank": 6,
       "team_value": 1043,
-      "timestamp": 1796256564124
+      "timestamp": 1796257080979
     },
     {
       "season": "2026-27",
@@ -5675,7 +5675,7 @@
       ],
       "bank": 4,
       "team_value": 1033,
-      "timestamp": 1796256565049
+      "timestamp": 1796257080973
     },
     {
       "season": "2026-27",
@@ -5750,7 +5750,7 @@
       "transfers_out": [],
       "bank": 12,
       "team_value": 1040,
-      "timestamp": 1796256564028
+      "timestamp": 1796257080979
     },
     {
       "season": "2026-27",
@@ -5829,7 +5829,7 @@
       ],
       "bank": 6,
       "team_value": 1055,
-      "timestamp": 1796256564018
+      "timestamp": 1796257080982
     },
     {
       "season": "2026-27",
@@ -5906,7 +5906,7 @@
       ],
       "bank": 12,
       "team_value": 1033,
-      "timestamp": 1796256564017
+      "timestamp": 1796257080980
     },
     {
       "season": "2026-27",
@@ -6003,7 +6003,7 @@
       ],
       "bank": 2,
       "team_value": 1023,
-      "timestamp": 1796256564018
+      "timestamp": 1796257080977
     },
     {
       "season": "2026-27",
@@ -6072,7 +6072,7 @@
       "transfers_out": [],
       "bank": 24,
       "team_value": 1032,
-      "timestamp": 1796256564019
+      "timestamp": 1796257080986
     },
     {
       "season": "2026-27",
@@ -6147,7 +6147,7 @@
       ],
       "bank": 26,
       "team_value": 1065,
-      "timestamp": 1796256564017
+      "timestamp": 1796257080978
     },
     {
       "season": "2026-27",
@@ -6226,7 +6226,7 @@
       ],
       "bank": 23,
       "team_value": 1038,
-      "timestamp": 1796256564018
+      "timestamp": 1796257080979
     },
     {
       "season": "2026-27",
@@ -6305,7 +6305,7 @@
       ],
       "bank": 10,
       "team_value": 1030,
-      "timestamp": 1796256564018
+      "timestamp": 1796257080977
     },
     {
       "season": "2026-27",
@@ -6366,7 +6366,7 @@
       ],
       "bank": 12,
       "team_value": 1037,
-      "timestamp": 1796256565293
+      "timestamp": 1796257081255
     },
     {
       "season": "2026-27",
@@ -6441,7 +6441,7 @@
       "transfers_out": [],
       "bank": 53,
       "team_value": 1046,
-      "timestamp": 1796256565310
+      "timestamp": 1796257081240
     },
     {
       "season": "2026-27",
@@ -6568,7 +6568,7 @@
       ],
       "bank": 7,
       "team_value": 1013,
-      "timestamp": 1796256565373
+      "timestamp": 1796257081237
     },
     {
       "season": "2026-27",
@@ -6643,7 +6643,7 @@
       ],
       "bank": 32,
       "team_value": 1053,
-      "timestamp": 1796256565221
+      "timestamp": 1796257081240
     },
     {
       "season": "2026-27",
@@ -6714,7 +6714,7 @@
       ],
       "bank": 20,
       "team_value": 1034,
-      "timestamp": 1796256565229
+      "timestamp": 1796257081252
     },
     {
       "season": "2026-27",
@@ -6795,7 +6795,7 @@
       ],
       "bank": 33,
       "team_value": 1049,
-      "timestamp": 1796256565221
+      "timestamp": 1796257081241
     },
     {
       "season": "2026-27",
@@ -6868,7 +6868,7 @@
       ],
       "bank": 28,
       "team_value": 1055,
-      "timestamp": 1796256565216
+      "timestamp": 1796257081252
     },
     {
       "season": "2026-27",
@@ -6951,7 +6951,7 @@
       ],
       "bank": 1,
       "team_value": 1042,
-      "timestamp": 1796256565215
+      "timestamp": 1796257081235
     },
     {
       "season": "2026-27",
@@ -7030,7 +7030,7 @@
       ],
       "bank": 139,
       "team_value": 1042,
-      "timestamp": 1796256565216
+      "timestamp": 1796257081237
     },
     {
       "season": "2026-27",
@@ -7109,7 +7109,7 @@
       ],
       "bank": 20,
       "team_value": 1050,
-      "timestamp": 1796256565217
+      "timestamp": 1796257081240
     },
     {
       "season": "2026-27",
@@ -7188,7 +7188,7 @@
       ],
       "bank": 9,
       "team_value": 1011,
-      "timestamp": 1796256565644
+      "timestamp": 1796257081508
     },
     {
       "season": "2026-27",
@@ -7259,7 +7259,7 @@
       ],
       "bank": 2,
       "team_value": 1052,
-      "timestamp": 1796256565630
+      "timestamp": 1796257081742
     },
     {
       "season": "2026-27",
@@ -7340,7 +7340,7 @@
       ],
       "bank": 53,
       "team_value": 1040,
-      "timestamp": 1796256565579
+      "timestamp": 1796257081512
     },
     {
       "season": "2026-27",
@@ -7403,7 +7403,7 @@
       "transfers_out": [],
       "bank": 12,
       "team_value": 1021,
-      "timestamp": 1796256565623
+      "timestamp": 1796257081427
     },
     {
       "season": "2026-27",
@@ -7484,7 +7484,7 @@
       ],
       "bank": 6,
       "team_value": 1051,
-      "timestamp": 1796256565545
+      "timestamp": 1796257081514
     },
     {
       "season": "2026-27",
@@ -7561,7 +7561,7 @@
       ],
       "bank": 0,
       "team_value": 1043,
-      "timestamp": 1796256565546
+      "timestamp": 1796257081514
     },
     {
       "season": "2026-27",
@@ -7640,7 +7640,7 @@
       ],
       "bank": 16,
       "team_value": 1040,
-      "timestamp": 1796256565546
+      "timestamp": 1796257081513
     },
     {
       "season": "2026-27",
@@ -7713,7 +7713,7 @@
       ],
       "bank": 12,
       "team_value": 1058,
-      "timestamp": 1796256565546
+      "timestamp": 1796257081516
     },
     {
       "season": "2026-27",
@@ -7788,7 +7788,7 @@
       ],
       "bank": 6,
       "team_value": 1053,
-      "timestamp": 1796256565572
+      "timestamp": 1796257081511
     },
     {
       "season": "2026-27",
@@ -7863,7 +7863,7 @@
       ],
       "bank": 55,
       "team_value": 1044,
-      "timestamp": 1796256565546
+      "timestamp": 1796257081511
     },
     {
       "season": "2026-27",
@@ -7958,7 +7958,7 @@
       ],
       "bank": 1,
       "team_value": 1030,
-      "timestamp": 1796256565907
+      "timestamp": 1796257082035
     },
     {
       "season": "2026-27",
@@ -8037,7 +8037,7 @@
       ],
       "bank": 35,
       "team_value": 1043,
-      "timestamp": 1796256565956
+      "timestamp": 1796257081993
     },
     {
       "season": "2026-27",
@@ -8110,7 +8110,7 @@
       ],
       "bank": 28,
       "team_value": 1049,
-      "timestamp": 1796256565911
+      "timestamp": 1796257081998
     },
     {
       "season": "2026-27",
@@ -8203,7 +8203,7 @@
       ],
       "bank": 2,
       "team_value": 1020,
-      "timestamp": 1796256565889
+      "timestamp": 1796257082026
     },
     {
       "season": "2026-27",
@@ -8284,7 +8284,7 @@
       ],
       "bank": 11,
       "team_value": 1030,
-      "timestamp": 1796256565915
+      "timestamp": 1796257082005
     },
     {
       "season": "2026-27",
@@ -8357,7 +8357,7 @@
       ],
       "bank": 5,
       "team_value": 1026,
-      "timestamp": 1796256565933
+      "timestamp": 1796257082000
     },
     {
       "season": "2026-27",
@@ -8432,7 +8432,7 @@
       ],
       "bank": 20,
       "team_value": 1048,
-      "timestamp": 1796256565901
+      "timestamp": 1796257082002
     },
     {
       "season": "2026-27",
@@ -8511,7 +8511,7 @@
       ],
       "bank": 48,
       "team_value": 1037,
-      "timestamp": 1796256565904
+      "timestamp": 1796257081996
     },
     {
       "season": "2026-27",
@@ -8590,7 +8590,7 @@
       ],
       "bank": 39,
       "team_value": 1047,
-      "timestamp": 1796256566061
+      "timestamp": 1796257081999
     },
     {
       "season": "2026-27",
@@ -8669,7 +8669,7 @@
       ],
       "bank": 52,
       "team_value": 1053,
-      "timestamp": 1796256565894
+      "timestamp": 1796257082001
     },
     {
       "season": "2026-27",
@@ -8750,7 +8750,7 @@
       ],
       "bank": 25,
       "team_value": 1031,
-      "timestamp": 1796256566301
+      "timestamp": 1796257082289
     },
     {
       "season": "2026-27",
@@ -8825,7 +8825,7 @@
       ],
       "bank": 9,
       "team_value": 1054,
-      "timestamp": 1796256566350
+      "timestamp": 1796257082294
     },
     {
       "season": "2026-27",
@@ -8906,7 +8906,7 @@
       ],
       "bank": 60,
       "team_value": 1032,
-      "timestamp": 1796256566330
+      "timestamp": 1796257082289
     },
     {
       "season": "2026-27",
@@ -8987,7 +8987,7 @@
       ],
       "bank": 17,
       "team_value": 1058,
-      "timestamp": 1796256566336
+      "timestamp": 1796257082286
     },
     {
       "season": "2026-27",
@@ -9062,7 +9062,7 @@
       ],
       "bank": 8,
       "team_value": 1044,
-      "timestamp": 1796256566321
+      "timestamp": 1796257082294
     },
     {
       "season": "2026-27",
@@ -9141,7 +9141,7 @@
       ],
       "bank": 50,
       "team_value": 1038,
-      "timestamp": 1796256566498
+      "timestamp": 1796257082289
     },
     {
       "season": "2026-27",
@@ -9218,7 +9218,7 @@
       ],
       "bank": 9,
       "team_value": 1049,
-      "timestamp": 1796256566328
+      "timestamp": 1796257082299
     },
     {
       "season": "2026-27",
@@ -9293,7 +9293,7 @@
       ],
       "bank": 28,
       "team_value": 1014,
-      "timestamp": 1796256566314
+      "timestamp": 1796257082288
     },
     {
       "season": "2026-27",
@@ -9368,7 +9368,7 @@
       ],
       "bank": 6,
       "team_value": 1033,
-      "timestamp": 1796256566330
+      "timestamp": 1796257082288
     },
     {
       "season": "2026-27",
@@ -9449,7 +9449,7 @@
       ],
       "bank": 15,
       "team_value": 1046,
-      "timestamp": 1796256566318
+      "timestamp": 1796257082293
     },
     {
       "season": "2026-27",
@@ -9524,7 +9524,7 @@
       "transfers_out": [],
       "bank": 7,
       "team_value": 1035,
-      "timestamp": 1796256566765
+      "timestamp": 1796257082574
     },
     {
       "season": "2026-27",
@@ -9605,7 +9605,7 @@
       ],
       "bank": 35,
       "team_value": 1042,
-      "timestamp": 1796256566782
+      "timestamp": 1796257082553
     },
     {
       "season": "2026-27",
@@ -9690,7 +9690,7 @@
       ],
       "bank": 70,
       "team_value": 1053,
-      "timestamp": 1796256566907
+      "timestamp": 1796257082554
     },
     {
       "season": "2026-27",
@@ -9767,7 +9767,7 @@
       ],
       "bank": 3,
       "team_value": 1047,
-      "timestamp": 1796256566773
+      "timestamp": 1796257082558
     },
     {
       "season": "2026-27",
@@ -9866,7 +9866,7 @@
       ],
       "bank": 14,
       "team_value": 1037,
-      "timestamp": 1796256566810
+      "timestamp": 1796257082568
     },
     {
       "season": "2026-27",
@@ -9929,7 +9929,7 @@
       "transfers_out": [],
       "bank": 15,
       "team_value": 1036,
-      "timestamp": 1796256566767
+      "timestamp": 1796257082581
     },
     {
       "season": "2026-27",
@@ -10054,7 +10054,7 @@
       ],
       "bank": 30,
       "team_value": 1044,
-      "timestamp": 1796256566770
+      "timestamp": 1796257082551
     },
     {
       "season": "2026-27",
@@ -10135,7 +10135,7 @@
       ],
       "bank": 2,
       "team_value": 1059,
-      "timestamp": 1796256566780
+      "timestamp": 1796257082568
     },
     {
       "season": "2026-27",
@@ -10204,7 +10204,7 @@
       "transfers_out": [],
       "bank": 1,
       "team_value": 1034,
-      "timestamp": 1796256566748
+      "timestamp": 1796257082553
     },
     {
       "season": "2026-27",
@@ -10279,7 +10279,7 @@
       ],
       "bank": 1,
       "team_value": 1026,
-      "timestamp": 1796256566763
+      "timestamp": 1796257082561
     },
     {
       "season": "2026-27",
@@ -10358,7 +10358,7 @@
       ],
       "bank": 23,
       "team_value": 1031,
-      "timestamp": 1796256567199
+      "timestamp": 1796257082847
     },
     {
       "season": "2026-27",
@@ -10437,7 +10437,7 @@
       ],
       "bank": 37,
       "team_value": 1027,
-      "timestamp": 1796256567168
+      "timestamp": 1796257082834
     },
     {
       "season": "2026-27",
@@ -10530,7 +10530,7 @@
       ],
       "bank": 75,
       "team_value": 1036,
-      "timestamp": 1796256567167
+      "timestamp": 1796257082834
     },
     {
       "season": "2026-27",
@@ -10605,7 +10605,7 @@
       "transfers_out": [],
       "bank": 27,
       "team_value": 1039,
-      "timestamp": 1796256567165
+      "timestamp": 1796257082836
     },
     {
       "season": "2026-27",
@@ -10678,7 +10678,7 @@
       ],
       "bank": 3,
       "team_value": 1048,
-      "timestamp": 1796256567173
+      "timestamp": 1796257082836
     },
     {
       "season": "2026-27",
@@ -10751,7 +10751,7 @@
       ],
       "bank": 49,
       "team_value": 1040,
-      "timestamp": 1796256567190
+      "timestamp": 1796257082851
     },
     {
       "season": "2026-27",
@@ -10832,7 +10832,7 @@
       ],
       "bank": 17,
       "team_value": 1057,
-      "timestamp": 1796256567160
+      "timestamp": 1796257082837
     },
     {
       "season": "2026-27",
@@ -10907,7 +10907,7 @@
       ],
       "bank": 71,
       "team_value": 1043,
-      "timestamp": 1796256567071
+      "timestamp": 1796257082838
     },
     {
       "season": "2026-27",
@@ -10986,7 +10986,7 @@
       ],
       "bank": 27,
       "team_value": 1038,
-      "timestamp": 1796256567172
+      "timestamp": 1796257082834
     },
     {
       "season": "2026-27",
@@ -11065,7 +11065,7 @@
       ],
       "bank": 16,
       "team_value": 1034,
-      "timestamp": 1796256567166
+      "timestamp": 1796257082836
     },
     {
       "season": "2026-27",
@@ -11134,7 +11134,7 @@
       "transfers_out": [],
       "bank": 7,
       "team_value": 1052,
-      "timestamp": 1796256567640
+      "timestamp": 1796257083143
     },
     {
       "season": "2026-27",
@@ -11223,7 +11223,7 @@
       ],
       "bank": 60,
       "team_value": 1039,
-      "timestamp": 1796256567489
+      "timestamp": 1796257083103
     },
     {
       "season": "2026-27",
@@ -11296,7 +11296,7 @@
       ],
       "bank": 10,
       "team_value": 1037,
-      "timestamp": 1796256567605
+      "timestamp": 1796257083105
     },
     {
       "season": "2026-27",
@@ -11377,7 +11377,7 @@
       ],
       "bank": 37,
       "team_value": 1046,
-      "timestamp": 1796256567455
+      "timestamp": 1796257083102
     },
     {
       "season": "2026-27",
@@ -11452,7 +11452,7 @@
       ],
       "bank": 9,
       "team_value": 1025,
-      "timestamp": 1796256567470
+      "timestamp": 1796257083105
     },
     {
       "season": "2026-27",
@@ -11531,7 +11531,7 @@
       ],
       "bank": 2,
       "team_value": 1054,
-      "timestamp": 1796256567467
+      "timestamp": 1796257083103
     },
     {
       "season": "2026-27",
@@ -11608,7 +11608,7 @@
       ],
       "bank": 21,
       "team_value": 1063,
-      "timestamp": 1796256567438
+      "timestamp": 1796257083107
     },
     {
       "season": "2026-27",
@@ -11681,7 +11681,7 @@
       ],
       "bank": 10,
       "team_value": 1054,
-      "timestamp": 1796256567438
+      "timestamp": 1796257083102
     },
     {
       "season": "2026-27",
@@ -11750,7 +11750,7 @@
       ],
       "bank": 9,
       "team_value": 1045,
-      "timestamp": 1796256567458
+      "timestamp": 1796257083102
     },
     {
       "season": "2026-27",
@@ -11813,7 +11813,7 @@
       "transfers_out": [],
       "bank": 7,
       "team_value": 1043,
-      "timestamp": 1796256567446
+      "timestamp": 1796257083016
     },
     {
       "season": "2026-27",
@@ -11882,7 +11882,7 @@
       ],
       "bank": 61,
       "team_value": 1027,
-      "timestamp": 1796256567903
+      "timestamp": 1796257083402
     },
     {
       "season": "2026-27",
@@ -11961,7 +11961,7 @@
       ],
       "bank": 4,
       "team_value": 1044,
-      "timestamp": 1796256567905
+      "timestamp": 1796257083397
     },
     {
       "season": "2026-27",
@@ -12042,7 +12042,7 @@
       ],
       "bank": 28,
       "team_value": 1043,
-      "timestamp": 1796256567909
+      "timestamp": 1796257083407
     },
     {
       "season": "2026-27",
@@ -12117,7 +12117,7 @@
       ],
       "bank": 0,
       "team_value": 1051,
-      "timestamp": 1796256567882
+      "timestamp": 1796257083405
     },
     {
       "season": "2026-27",
@@ -12194,7 +12194,7 @@
       ],
       "bank": 2,
       "team_value": 1053,
-      "timestamp": 1796256567930
+      "timestamp": 1796257083398
     },
     {
       "season": "2026-27",
@@ -12267,7 +12267,7 @@
       ],
       "bank": 7,
       "team_value": 1052,
-      "timestamp": 1796256567915
+      "timestamp": 1796257083398
     },
     {
       "season": "2026-27",
@@ -12346,7 +12346,7 @@
       ],
       "bank": 5,
       "team_value": 1028,
-      "timestamp": 1796256567904
+      "timestamp": 1796257083394
     },
     {
       "season": "2026-27",
@@ -12421,7 +12421,7 @@
       ],
       "bank": 72,
       "team_value": 1065,
-      "timestamp": 1796256567916
+      "timestamp": 1796257083396
     },
     {
       "season": "2026-27",
@@ -12504,7 +12504,7 @@
       ],
       "bank": 8,
       "team_value": 1047,
-      "timestamp": 1796256567885
+      "timestamp": 1796257083398
     },
     {
       "season": "2026-27",
@@ -12581,7 +12581,7 @@
       ],
       "bank": 27,
       "team_value": 1056,
-      "timestamp": 1796256567882
+      "timestamp": 1796257083402
     },
     {
       "season": "2026-27",
@@ -12660,7 +12660,7 @@
       ],
       "bank": 16,
       "team_value": 1050,
-      "timestamp": 1796256568205
+      "timestamp": 1796257083661
     },
     {
       "season": "2026-27",
@@ -12741,7 +12741,7 @@
       ],
       "bank": 25,
       "team_value": 1054,
-      "timestamp": 1796256568167
+      "timestamp": 1796257083675
     },
     {
       "season": "2026-27",
@@ -12816,7 +12816,7 @@
       ],
       "bank": 22,
       "team_value": 1021,
-      "timestamp": 1796256568201
+      "timestamp": 1796257083667
     },
     {
       "season": "2026-27",
@@ -12899,7 +12899,7 @@
       ],
       "bank": 8,
       "team_value": 1039,
-      "timestamp": 1796256568102
+      "timestamp": 1796257083665
     },
     {
       "season": "2026-27",
@@ -12978,7 +12978,7 @@
       ],
       "bank": 43,
       "team_value": 1023,
-      "timestamp": 1796256568200
+      "timestamp": 1796257083662
     },
     {
       "season": "2026-27",
@@ -13053,7 +13053,7 @@
       ],
       "bank": 11,
       "team_value": 1048,
-      "timestamp": 1796256568181
+      "timestamp": 1796257083659
     },
     {
       "season": "2026-27",
@@ -13132,7 +13132,7 @@
       ],
       "bank": 17,
       "team_value": 1043,
-      "timestamp": 1796256568190
+      "timestamp": 1796257083664
     },
     {
       "season": "2026-27",
@@ -13219,7 +13219,7 @@
       ],
       "bank": 13,
       "team_value": 1050,
-      "timestamp": 1796256568194
+      "timestamp": 1796257083663
     },
     {
       "season": "2026-27",
@@ -13298,7 +13298,7 @@
       ],
       "bank": 77,
       "team_value": 1030,
-      "timestamp": 1796256568169
+      "timestamp": 1796257083661
     },
     {
       "season": "2026-27",
@@ -13361,7 +13361,7 @@
       "transfers_out": [],
       "bank": 4,
       "team_value": 1054,
-      "timestamp": 1796256568170
+      "timestamp": 1796257083657
     },
     {
       "season": "2026-27",
@@ -13436,7 +13436,7 @@
       "transfers_out": [],
       "bank": 0,
       "team_value": 1045,
-      "timestamp": 1796256568471
+      "timestamp": 1796257083930
     },
     {
       "season": "2026-27",
@@ -13515,7 +13515,7 @@
       ],
       "bank": 97,
       "team_value": 1025,
-      "timestamp": 1796256568488
+      "timestamp": 1796257084127
     },
     {
       "season": "2026-27",
@@ -13588,7 +13588,7 @@
       ],
       "bank": 5,
       "team_value": 1049,
-      "timestamp": 1796256568448
+      "timestamp": 1796257083930
     },
     {
       "season": "2026-27",
@@ -13661,7 +13661,7 @@
       ],
       "bank": 9,
       "team_value": 1043,
-      "timestamp": 1796256568474
+      "timestamp": 1796257083929
     },
     {
       "season": "2026-27",
@@ -13738,7 +13738,7 @@
       ],
       "bank": 6,
       "team_value": 1046,
-      "timestamp": 1796256568502
+      "timestamp": 1796257083946
     },
     {
       "season": "2026-27",
@@ -13811,7 +13811,7 @@
       ],
       "bank": 2,
       "team_value": 1043,
-      "timestamp": 1796256568477
+      "timestamp": 1796257083929
     },
     {
       "season": "2026-27",
@@ -13886,7 +13886,7 @@
       "transfers_out": [],
       "bank": 1,
       "team_value": 1044,
-      "timestamp": 1796256568469
+      "timestamp": 1796257083939
     },
     {
       "season": "2026-27",
@@ -13959,7 +13959,7 @@
       ],
       "bank": 6,
       "team_value": 1051,
-      "timestamp": 1796256568449
+      "timestamp": 1796257083843
     },
     {
       "season": "2026-27",
@@ -14038,7 +14038,7 @@
       ],
       "bank": 5,
       "team_value": 1043,
-      "timestamp": 1796256568480
+      "timestamp": 1796257083927
     },
     {
       "season": "2026-27",
@@ -14117,7 +14117,7 @@
       ],
       "bank": 8,
       "team_value": 1038,
-      "timestamp": 1796256568460
+      "timestamp": 1796257083925
     },
     {
       "season": "2026-27",
@@ -14224,7 +14224,7 @@
       ],
       "bank": 0,
       "team_value": 1050,
-      "timestamp": 1796256568789
+      "timestamp": 1796257084378
     },
     {
       "season": "2026-27",
@@ -14305,7 +14305,7 @@
       ],
       "bank": 15,
       "team_value": 1050,
-      "timestamp": 1796256568769
+      "timestamp": 1796257084383
     },
     {
       "season": "2026-27",
@@ -14378,7 +14378,7 @@
       ],
       "bank": 3,
       "team_value": 1038,
-      "timestamp": 1796256568764
+      "timestamp": 1796257084381
     },
     {
       "season": "2026-27",
@@ -14459,7 +14459,7 @@
       ],
       "bank": 30,
       "team_value": 1049,
-      "timestamp": 1796256568751
+      "timestamp": 1796257084387
     },
     {
       "season": "2026-27",
@@ -14542,7 +14542,7 @@
       ],
       "bank": 81,
       "team_value": 1014,
-      "timestamp": 1796256568764
+      "timestamp": 1796257084380
     },
     {
       "season": "2026-27",
@@ -14621,7 +14621,7 @@
       ],
       "bank": 12,
       "team_value": 1050,
-      "timestamp": 1796256568774
+      "timestamp": 1796257084384
     },
     {
       "season": "2026-27",
@@ -14696,7 +14696,7 @@
       ],
       "bank": 23,
       "team_value": 1057,
-      "timestamp": 1796256568753
+      "timestamp": 1796257084385
     },
     {
       "season": "2026-27",
@@ -14771,7 +14771,7 @@
       ],
       "bank": 61,
       "team_value": 1058,
-      "timestamp": 1796256568765
+      "timestamp": 1796257084386
     },
     {
       "season": "2026-27",
@@ -14850,7 +14850,7 @@
       ],
       "bank": 41,
       "team_value": 1048,
-      "timestamp": 1796256568774
+      "timestamp": 1796257084377
     },
     {
       "season": "2026-27",
@@ -14923,7 +14923,7 @@
       ],
       "bank": 3,
       "team_value": 1046,
-      "timestamp": 1796256568756
+      "timestamp": 1796257084390
     },
     {
       "season": "2026-27",
@@ -14992,7 +14992,7 @@
       ],
       "bank": 3,
       "team_value": 1038,
-      "timestamp": 1796256569092
+      "timestamp": 1796257084651
     },
     {
       "season": "2026-27",
@@ -15075,7 +15075,7 @@
       ],
       "bank": 26,
       "team_value": 1018,
-      "timestamp": 1796256569070
+      "timestamp": 1796257084651
     },
     {
       "season": "2026-27",
@@ -15142,7 +15142,7 @@
       ],
       "bank": 25,
       "team_value": 1043,
-      "timestamp": 1796256569028
+      "timestamp": 1796257084644
     },
     {
       "season": "2026-27",
@@ -15221,7 +15221,7 @@
       ],
       "bank": 50,
       "team_value": 1057,
-      "timestamp": 1796256569033
+      "timestamp": 1796257084643
     },
     {
       "season": "2026-27",
@@ -15296,7 +15296,7 @@
       ],
       "bank": 0,
       "team_value": 1050,
-      "timestamp": 1796256569245
+      "timestamp": 1796257084648
     },
     {
       "season": "2026-27",
@@ -15359,7 +15359,7 @@
       "transfers_out": [],
       "bank": 18,
       "team_value": 1041,
-      "timestamp": 1796256569069
+      "timestamp": 1796257084656
     },
     {
       "season": "2026-27",
@@ -15434,7 +15434,7 @@
       "transfers_out": [],
       "bank": 26,
       "team_value": 1047,
-      "timestamp": 1796256569037
+      "timestamp": 1796257084644
     },
     {
       "season": "2026-27",
@@ -15509,7 +15509,7 @@
       "transfers_out": [],
       "bank": 9,
       "team_value": 1050,
-      "timestamp": 1796256569044
+      "timestamp": 1796257084643
     },
     {
       "season": "2026-27",
@@ -15588,7 +15588,7 @@
       ],
       "bank": 16,
       "team_value": 1040,
-      "timestamp": 1796256568961
+      "timestamp": 1796257084646
     },
     {
       "season": "2026-27",
@@ -15663,7 +15663,7 @@
       "transfers_out": [],
       "bank": 27,
       "team_value": 1039,
-      "timestamp": 1796256569091
+      "timestamp": 1796257084663
     },
     {
       "season": "2026-27",
@@ -15744,7 +15744,7 @@
       ],
       "bank": 0,
       "team_value": 1037,
-      "timestamp": 1796256569521
+      "timestamp": 1796257084923
     },
     {
       "season": "2026-27",
@@ -15823,7 +15823,7 @@
       ],
       "bank": 14,
       "team_value": 1056,
-      "timestamp": 1796256569525
+      "timestamp": 1796257084913
     },
     {
       "season": "2026-27",
@@ -15896,7 +15896,7 @@
       ],
       "bank": 9,
       "team_value": 1046,
-      "timestamp": 1796256569506
+      "timestamp": 1796257084913
     },
     {
       "season": "2026-27",
@@ -15977,7 +15977,7 @@
       ],
       "bank": 19,
       "team_value": 1025,
-      "timestamp": 1796256569511
+      "timestamp": 1796257084924
     },
     {
       "season": "2026-27",
@@ -16058,7 +16058,7 @@
       ],
       "bank": 40,
       "team_value": 1027,
-      "timestamp": 1796256569507
+      "timestamp": 1796257084917
     },
     {
       "season": "2026-27",
@@ -16127,7 +16127,7 @@
       ],
       "bank": 39,
       "team_value": 1033,
-      "timestamp": 1796256569511
+      "timestamp": 1796257084922
     },
     {
       "season": "2026-27",
@@ -16200,7 +16200,7 @@
       ],
       "bank": 12,
       "team_value": 1035,
-      "timestamp": 1796256569500
+      "timestamp": 1796257084923
     },
     {
       "season": "2026-27",
@@ -16267,7 +16267,7 @@
       ],
       "bank": 0,
       "team_value": 1037,
-      "timestamp": 1796256569559
+      "timestamp": 1796257084926
     },
     {
       "season": "2026-27",
@@ -16342,7 +16342,7 @@
       ],
       "bank": 7,
       "team_value": 1046,
-      "timestamp": 1796256569505
+      "timestamp": 1796257084917
     },
     {
       "season": "2026-27",
@@ -16411,7 +16411,7 @@
       "transfers_out": [],
       "bank": 21,
       "team_value": 1031,
-      "timestamp": 1796256569511
+      "timestamp": 1796257084920
     },
     {
       "season": "2026-27",
@@ -16486,7 +16486,7 @@
       ],
       "bank": 29,
       "team_value": 1049,
-      "timestamp": 1796256569825
+      "timestamp": 1796257085182
     },
     {
       "season": "2026-27",
@@ -16555,7 +16555,7 @@
       "transfers_out": [],
       "bank": 9,
       "team_value": 1042,
-      "timestamp": 1796256569728
+      "timestamp": 1796257085179
     },
     {
       "season": "2026-27",
@@ -16630,7 +16630,7 @@
       ],
       "bank": 5,
       "team_value": 1033,
-      "timestamp": 1796256569813
+      "timestamp": 1796257085182
     },
     {
       "season": "2026-27",
@@ -16711,7 +16711,7 @@
       ],
       "bank": 37,
       "team_value": 1040,
-      "timestamp": 1796256569846
+      "timestamp": 1796257085184
     },
     {
       "season": "2026-27",
@@ -16778,7 +16778,7 @@
       ],
       "bank": 1,
       "team_value": 1041,
-      "timestamp": 1796256569836
+      "timestamp": 1796257085188
     },
     {
       "season": "2026-27",
@@ -16859,7 +16859,7 @@
       ],
       "bank": 8,
       "team_value": 1039,
-      "timestamp": 1796256569836
+      "timestamp": 1796257085186
     },
     {
       "season": "2026-27",
@@ -16932,7 +16932,7 @@
       ],
       "bank": 7,
       "team_value": 1044,
-      "timestamp": 1796256569819
+      "timestamp": 1796257085189
     },
     {
       "season": "2026-27",
@@ -17005,7 +17005,7 @@
       ],
       "bank": 6,
       "team_value": 1040,
-      "timestamp": 1796256569735
+      "timestamp": 1796257085095
     },
     {
       "season": "2026-27",
@@ -17084,7 +17084,7 @@
       ],
       "bank": 14,
       "team_value": 1043,
-      "timestamp": 1796256569799
+      "timestamp": 1796257085179
     },
     {
       "season": "2026-27",
@@ -17157,7 +17157,7 @@
       ],
       "bank": 27,
       "team_value": 1024,
-      "timestamp": 1796256569815
+      "timestamp": 1796257085179
     },
     {
       "season": "2026-27",
@@ -17236,7 +17236,7 @@
       ],
       "bank": 3,
       "team_value": 1049,
-      "timestamp": 1796256570108
+      "timestamp": 1796257085444
     },
     {
       "season": "2026-27",
@@ -17317,7 +17317,7 @@
       ],
       "bank": 22,
       "team_value": 1035,
-      "timestamp": 1796256570290
+      "timestamp": 1796257085444
     },
     {
       "season": "2026-27",
@@ -17396,7 +17396,7 @@
       ],
       "bank": 11,
       "team_value": 1023,
-      "timestamp": 1796256570115
+      "timestamp": 1796257085444
     },
     {
       "season": "2026-27",
@@ -17471,7 +17471,7 @@
       ],
       "bank": 9,
       "team_value": 1036,
-      "timestamp": 1796256570109
+      "timestamp": 1796257085438
     },
     {
       "season": "2026-27",
@@ -17538,7 +17538,7 @@
       ],
       "bank": 23,
       "team_value": 1051,
-      "timestamp": 1796256570116
+      "timestamp": 1796257085447
     },
     {
       "season": "2026-27",
@@ -17611,7 +17611,7 @@
       ],
       "bank": 8,
       "team_value": 1028,
-      "timestamp": 1796256570099
+      "timestamp": 1796257085443
     },
     {
       "season": "2026-27",
@@ -17686,7 +17686,7 @@
       ],
       "bank": 8,
       "team_value": 1037,
-      "timestamp": 1796256570084
+      "timestamp": 1796257085356
     },
     {
       "season": "2026-27",
@@ -17763,7 +17763,7 @@
       ],
       "bank": 14,
       "team_value": 1046,
-      "timestamp": 1796256570087
+      "timestamp": 1796257085356
     },
     {
       "season": "2026-27",
@@ -17840,7 +17840,7 @@
       ],
       "bank": 0,
       "team_value": 1041,
-      "timestamp": 1796256570095
+      "timestamp": 1796257085437
     },
     {
       "season": "2026-27",
@@ -17915,7 +17915,7 @@
       ],
       "bank": 2,
       "team_value": 1028,
-      "timestamp": 1796256570106
+      "timestamp": 1796257085444
     },
     {
       "season": "2026-27",
@@ -17988,7 +17988,7 @@
       ],
       "bank": 6,
       "team_value": 1070,
-      "timestamp": 1796256570571
+      "timestamp": 1796257085707
     },
     {
       "season": "2026-27",
@@ -18067,7 +18067,7 @@
       ],
       "bank": 0,
       "team_value": 1029,
-      "timestamp": 1796256570560
+      "timestamp": 1796257085707
     },
     {
       "season": "2026-27",
@@ -18162,7 +18162,7 @@
       ],
       "bank": 61,
       "team_value": 1030,
-      "timestamp": 1796256570554
+      "timestamp": 1796257085704
     },
     {
       "season": "2026-27",
@@ -18235,7 +18235,7 @@
       ],
       "bank": 8,
       "team_value": 1045,
-      "timestamp": 1796256570563
+      "timestamp": 1796257085707
     },
     {
       "season": "2026-27",
@@ -18308,7 +18308,7 @@
       ],
       "bank": 35,
       "team_value": 1050,
-      "timestamp": 1796256570537
+      "timestamp": 1796257085706
     },
     {
       "season": "2026-27",
@@ -18383,7 +18383,7 @@
       ],
       "bank": 9,
       "team_value": 1062,
-      "timestamp": 1796256570531
+      "timestamp": 1796257085705
     },
     {
       "season": "2026-27",
@@ -18464,7 +18464,7 @@
       ],
       "bank": 7,
       "team_value": 1036,
-      "timestamp": 1796256570557
+      "timestamp": 1796257085720
     },
     {
       "season": "2026-27",
@@ -18537,7 +18537,7 @@
       ],
       "bank": 14,
       "team_value": 1054,
-      "timestamp": 1796256570569
+      "timestamp": 1796257085703
     },
     {
       "season": "2026-27",
@@ -18612,7 +18612,7 @@
       ],
       "bank": 31,
       "team_value": 1049,
-      "timestamp": 1796256570551
+      "timestamp": 1796257085702
     },
     {
       "season": "2026-27",
@@ -18685,7 +18685,7 @@
       ],
       "bank": 17,
       "team_value": 1046,
-      "timestamp": 1796256570561
+      "timestamp": 1796257085703
     },
     {
       "season": "2026-27",
@@ -18760,7 +18760,7 @@
       "transfers_out": [],
       "bank": 0,
       "team_value": 1043,
-      "timestamp": 1796256570833
+      "timestamp": 1796257085975
     },
     {
       "season": "2026-27",
@@ -18841,7 +18841,7 @@
       ],
       "bank": 18,
       "team_value": 1042,
-      "timestamp": 1796256570828
+      "timestamp": 1796257086152
     },
     {
       "season": "2026-27",
@@ -18932,7 +18932,7 @@
       ],
       "bank": 19,
       "team_value": 1044,
-      "timestamp": 1796256570840
+      "timestamp": 1796257085976
     },
     {
       "season": "2026-27",
@@ -19009,7 +19009,7 @@
       ],
       "bank": 0,
       "team_value": 1051,
-      "timestamp": 1796256570832
+      "timestamp": 1796257085984
     },
     {
       "season": "2026-27",
@@ -19084,7 +19084,7 @@
       "transfers_out": [],
       "bank": 15,
       "team_value": 1045,
-      "timestamp": 1796256570882
+      "timestamp": 1796257085986
     },
     {
       "season": "2026-27",
@@ -19165,7 +19165,7 @@
       ],
       "bank": 10,
       "team_value": 1009,
-      "timestamp": 1796256570837
+      "timestamp": 1796257085975
     },
     {
       "season": "2026-27",
@@ -19244,7 +19244,7 @@
       ],
       "bank": 12,
       "team_value": 1043,
-      "timestamp": 1796256570813
+      "timestamp": 1796257085885
     },
     {
       "season": "2026-27",
@@ -19323,7 +19323,7 @@
       ],
       "bank": 19,
       "team_value": 1033,
-      "timestamp": 1796256570841
+      "timestamp": 1796257085980
     },
     {
       "season": "2026-27",
@@ -19396,7 +19396,7 @@
       ],
       "bank": 2,
       "team_value": 1037,
-      "timestamp": 1796256570833
+      "timestamp": 1796257085974
     },
     {
       "season": "2026-27",
@@ -19469,7 +19469,7 @@
       ],
       "bank": 8,
       "team_value": 1024,
-      "timestamp": 1796256570833
+      "timestamp": 1796257085983
     },
     {
       "season": "2026-27",
@@ -19534,7 +19534,7 @@
       ],
       "bank": 109,
       "team_value": 1046,
-      "timestamp": 1796256571143
+      "timestamp": 1796257086412
     },
     {
       "season": "2026-27",
@@ -19590,7 +19590,7 @@
       ],
       "bank": 27,
       "team_value": 1041,
-      "timestamp": 1796256571158
+      "timestamp": 1796257086403
     },
     {
       "season": "2026-27",
@@ -19653,7 +19653,7 @@
       "transfers_out": [],
       "bank": 1,
       "team_value": 1039,
-      "timestamp": 1796256571149
+      "timestamp": 1796257086411
     },
     {
       "season": "2026-27",
@@ -19661,7 +19661,7 @@
       "manager_id": 4148445,
       "manager_name": "Abhishek Raj",
       "team_name": "Gunnerball",
-      "overall_rank": 4582710,
+      "overall_rank": 4582708,
       "gw_rank": 10976402,
       "total_points": 689,
       "gw_points": 23,
@@ -19703,7 +19703,7 @@
       "transfers_out": [],
       "bank": 44,
       "team_value": 1006,
-      "timestamp": 1796256571154
+      "timestamp": 1796257086430
     }
   ]
 }
