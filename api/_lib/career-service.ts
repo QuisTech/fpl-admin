@@ -1284,6 +1284,7 @@ export class CareerService {
       const gws = lockedSyncedGameweeks.slice(0, effectiveEndGw);
       let runningTotal = 0;
       let runningAlpha = 0;
+      let runningHumanTotal = 0;
 
       for (const g of gws) {
         if (g.expectedPoints === undefined || g.startingXI[0]?.xP === undefined) {
@@ -1368,6 +1369,8 @@ export class CareerService {
             existingHuman
           );
           runningAlpha = humanComparison.cumulativeAlphaDelta;
+          runningHumanTotal += humanComparison.netPoints;
+          humanComparison.cumulativePoints = runningHumanTotal;
           g.humanComparison = humanComparison;
 
           const humanNet = humanComparison.netPoints;
@@ -1407,7 +1410,7 @@ export class CareerService {
         finalBank: lastGw ? lastGw.bankDisplay : '£0.0m',
         finalTeamValue: lastGw ? lastGw.teamValueDisplay : '£100.0m',
         humanSummary: {
-          totalPoints: lastGw?.humanComparison?.cumulativePoints || lastGwRecord?.total_points || 0,
+          totalPoints: runningHumanTotal || lastGw?.humanComparison?.cumulativePoints || lastGwRecord?.total_points || 0,
           totalHitsCost: userHistoryEvents.reduce((acc: number, e: any) => acc + (e.event_transfers_cost || 0), 0),
           totalTransfersMade: userHistoryEvents.reduce((acc: number, e: any) => acc + (e.event_transfers || 0), 0),
           currentOverallRank: lastGwRecord?.overall_rank || 0,
@@ -1738,6 +1741,13 @@ export class CareerService {
     }
 
     const lastGwRecord = userHistoryEvents[userHistoryEvents.length - 1];
+    let runningHumanTotal = 0;
+    for (const g of gameweeks) {
+      if (g.humanComparison) {
+        runningHumanTotal += g.humanComparison.netPoints;
+        g.humanComparison.cumulativePoints = runningHumanTotal;
+      }
+    }
 
     return {
       mode: 'synced',
@@ -1757,7 +1767,7 @@ export class CareerService {
       finalBank: `£${(state.bank / 10).toFixed(1)}m`,
       finalTeamValue: `£${((gameweeks[gameweeks.length - 1]?.teamValue || 1000) / 10).toFixed(1)}m`,
       humanSummary: {
-        totalPoints: gameweeks[gameweeks.length - 1]?.humanComparison?.cumulativePoints || lastGwRecord?.total_points || 0,
+        totalPoints: runningHumanTotal || gameweeks[gameweeks.length - 1]?.humanComparison?.cumulativePoints || lastGwRecord?.total_points || 0,
         totalHitsCost: userHistoryEvents.reduce((acc, e) => acc + (e.event_transfers_cost || 0), 0),
         totalTransfersMade: userHistoryEvents.reduce((acc, e) => acc + (e.event_transfers || 0), 0),
         currentOverallRank: lastGwRecord?.overall_rank || 0,

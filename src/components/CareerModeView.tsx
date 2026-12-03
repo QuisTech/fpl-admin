@@ -276,26 +276,23 @@ export const CareerModeView = ({
 
           const prevGross = latestGw.humanComparison.grossPoints || 0;
           if (humanGross > prevGross || prevGross <= 2) {
-            const diff = humanGross - prevGross;
             latestGw.humanComparison.grossPoints = humanGross;
             latestGw.humanComparison.netPoints = humanGross - (latestGw.humanComparison.transfersCost || 0);
-            if (typeof latestGw.humanComparison.cumulativePoints === 'number') {
-              latestGw.humanComparison.cumulativePoints += diff;
-            }
-            if (cloned.humanSummary && typeof cloned.humanSummary.totalPoints === 'number') {
-              cloned.humanSummary.totalPoints += diff;
-            }
           }
         }
 
         latestGw.humanComparison.alphaDelta = latestGw.netPoints - latestGw.humanComparison.netPoints;
         let cumAlpha = 0;
+        let cumHuman = 0;
         cloned.gameweeks.forEach(g => {
           if (g.humanComparison) {
+            cumHuman += g.humanComparison.netPoints;
+            g.humanComparison.cumulativePoints = cumHuman;
             cumAlpha += g.humanComparison.alphaDelta;
             g.humanComparison.cumulativeAlphaDelta = cumAlpha;
           }
         });
+        cloned.humanSummary.totalPoints = cumHuman;
         cloned.humanSummary.netAlphaVsHuman = cumAlpha;
       }
 
