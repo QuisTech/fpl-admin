@@ -152,11 +152,12 @@ export const CareerModeView = ({
       const elements = Array.isArray(liveRes.data) ? liveRes.data : (liveRes.data?.elements || []);
       if (!Array.isArray(elements) || elements.length === 0) return payload;
 
-      const liveMap: Record<number, { points: number; minutes: number }> = {};
+      const liveMap: Record<number, { points: number; minutes: number; canAutoSubOut?: boolean }> = {};
       elements.forEach((el: any) => {
         liveMap[el.id] = {
           points: Number(el.stats?.total_points ?? 0),
-          minutes: Number(el.stats?.minutes ?? 0)
+          minutes: Number(el.stats?.minutes ?? 0),
+          canAutoSubOut: typeof el.stats?.can_auto_sub_out === 'boolean' ? el.stats.can_auto_sub_out : undefined
         };
       });
 
@@ -236,8 +237,8 @@ export const CareerModeView = ({
           const isHumanBB = humanChipNorm === 'bboost' || humanChipNorm === 'bb';
           const isHumanTC = humanChipNorm === '3xc' || humanChipNorm === 'tc';
 
-          // Active captain promotion for human
-          if (latestGw.humanComparison.captain && latestGw.humanComparison.captain.minutes === 0 &&
+          // Active captain promotion for human (only once captain's fixture has finished with 0 mins)
+          if (latestGw.humanComparison.captain && liveMap[latestGw.humanComparison.captain.id]?.canAutoSubOut === true &&
               latestGw.humanComparison.viceCaptain && (liveMap[latestGw.humanComparison.viceCaptain.id]?.minutes || 0) > 0) {
             const capStarter = latestGw.humanComparison.startingXI.find(p => p.id === latestGw.humanComparison?.captain?.id);
             const vcStarter = latestGw.humanComparison.startingXI.find(p => p.id === latestGw.humanComparison?.viceCaptain?.id);
@@ -247,7 +248,7 @@ export const CareerModeView = ({
 
           let humanGross = latestGw.humanComparison.startingXI.reduce((sum, p) => sum + (p.points || 0) * (p.multiplier || 1), 0);
 
-          // Bench Boost vs Auto-subs check
+          // Bench Boost vs Auto-subs check (auto-subs only trigger when starter's fixture is finished via canAutoSubOut)
           if (isHumanBB && latestGw.humanComparison.bench && latestGw.humanComparison.bench.length > 0) {
             latestGw.humanComparison.bench.forEach(b => {
               b.multiplier = 1;
@@ -256,7 +257,7 @@ export const CareerModeView = ({
           } else if (latestGw.humanComparison.bench && latestGw.humanComparison.bench.length > 0) {
             const usedSubIds = new Set<number>();
             latestGw.humanComparison.startingXI.forEach(starter => {
-              if (starter.minutes === 0) {
+              if (liveMap[starter.id]?.canAutoSubOut === true) {
                 const sPos = starter.position;
                 const subIdx = latestGw.humanComparison!.bench!.findIndex(b => {
                   if (usedSubIds.has(b.id)) return false;

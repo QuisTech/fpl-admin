@@ -113,13 +113,35 @@ export class CareerService {
   private static FPL_BASE = 'https://fantasy.premierleague.com/api';
   private static autonomousCache: Map<string, { payload: CareerSeasonPayload; timestamp: number }> = new Map();
   private static CACHE_TTL = 60 * 1000; // 1 minute
-  private static liveStatsCache: Map<number, { stats: Record<number, { points: number; minutes: number }>; timestamp: number }> = new Map();
+  private static liveStatsCache: Map<number, { stats: Record<number, { points: number; minutes: number; canAutoSubOut?: boolean }>; timestamp: number }> = new Map();
   private static LIVE_CACHE_TTL = 45 * 1000; // 45 seconds for live matchday updates
+
+  private static isEligibleForAutoSub(
+    playerId: number,
+    gw: number,
+    baseData: any,
+    stats: Record<number, { points: number; minutes: number; canAutoSubOut?: boolean }>
+  ): boolean {
+    const st = stats[playerId];
+    if (st && (st.minutes || 0) > 0) return false;
+    if (st && typeof st.canAutoSubOut === 'boolean') {
+      return st.canAutoSubOut;
+    }
+    const currentEventId = baseData?.currentEventId || 1;
+    if (gw < currentEventId) {
+      return true;
+    }
+    const pl = baseData?.players?.find((p: any) => p.id === playerId);
+    if (!pl?.team || !Array.isArray(baseData?.fixtures)) return false;
+    const teamFixtures = baseData.fixtures.filter((f: any) => f.event === gw && (f.team_h === pl.team || f.team_a === pl.team));
+    if (teamFixtures.length === 0) return true;
+    return teamFixtures.every((f: any) => Boolean(f.finished || f.finished_provisional));
+  }
 
   private static async getLiveOrStoredPlayerStats(
     gw: number,
     currentEventId?: number
-  ): Promise<Record<number, { points: number; minutes: number }>> {
+  ): Promise<Record<number, { points: number; minutes: number; canAutoSubOut?: boolean }>> {
     const diskStats = this.getPlayerStats(gw);
     const hasNonZeroDiskStats = Object.values(diskStats).some(s => s.points !== 0 || s.minutes > 0);
 
@@ -137,12 +159,13 @@ export class CareerService {
         });
         const elements = res.data?.elements || [];
         if (Array.isArray(elements) && elements.length > 0) {
-          const liveStats: Record<number, { points: number; minutes: number }> = {};
+          const liveStats: Record<number, { points: number; minutes: number; canAutoSubOut?: boolean }> = {};
           const pointsMap: Record<number, number> = {};
           for (const el of elements) {
             const pts = Number(el.stats?.total_points ?? 0);
             const mins = Number(el.stats?.minutes ?? 0);
-            liveStats[el.id] = { points: pts, minutes: mins };
+            const canAutoSubOut = typeof el.stats?.can_auto_sub_out === 'boolean' ? el.stats.can_auto_sub_out : undefined;
+            liveStats[el.id] = { points: pts, minutes: mins, canAutoSubOut };
             pointsMap[el.id] = pts;
           }
 
@@ -680,9 +703,8 @@ export class CareerService {
       const usedBench = new Set<number>();
 
       finalStarters.forEach((sid, idx) => {
-        const sStats = playerStats[sid] ?? { points: 0, minutes: 0 };
-        // Auto-sub only triggers if starter played 0 minutes (did not feature)
-        if (sStats.minutes === 0) {
+        // Auto-sub only triggers if starter played 0 minutes AND their GW fixture has finished
+        if (this.isEligibleForAutoSub(sid, gw, baseData, playerStats)) {
           const sPos = oracle.getPosition(sid);
           const subIdx = finalBench.findIndex(bid => {
             if (usedBench.has(bid)) return false;
@@ -713,9 +735,8 @@ export class CareerService {
 
       // Active captain check: if captain played 0 minutes, pass to vice-captain if vice-captain played > 0 minutes
       let activeCapId = captain;
-      const capStats = playerStats[captain] ?? { points: 0, minutes: 0 };
       const vcStats = playerStats[viceCaptain] ?? { points: 0, minutes: 0 };
-      if (capStats.minutes === 0 && vcStats.minutes > 0) {
+      if (this.isEligibleForAutoSub(captain, gw, baseData, playerStats) && vcStats.minutes > 0) {
         activeCapId = viceCaptain;
       }
 
@@ -1068,8 +1089,8 @@ export class CareerService {
       }
     }
 
-    // Captaincy promotion: If captain featured with 0 mins and vice-captain featured with > 0 mins
-    if (captain && captain.minutes === 0 && viceCaptain && (actualStats[viceCaptain.id]?.minutes || 0) > 0) {
+    // Captaincy promotion: Only if captain played 0 mins after their fixture finished and vice-captain played > 0 mins
+    if (captain && this.isEligibleForAutoSub(captain.id, gw, baseData, actualStats) && viceCaptain && (actualStats[viceCaptain.id]?.minutes || 0) > 0) {
       if (startingXI && startingXI.length > 0) {
         const cStarter = startingXI.find((p: any) => p.id === captain.id);
         const vcStarter = startingXI.find((p: any) => p.id === viceCaptain.id);
@@ -1090,7 +1111,7 @@ export class CareerService {
     } else if (startingXI && startingXI.length > 0 && bench && bench.length > 0) {
       const usedSubIds = new Set<number>();
       startingXI.forEach((starter: any) => {
-        if (starter.minutes === 0) {
+        if (this.isEligibleForAutoSub(starter.id, gw, baseData, actualStats)) {
           const sPos = starter.position;
           const subIdx = bench.findIndex((b: any) => {
             if (usedSubIds.has(b.id)) return false;
@@ -1587,8 +1608,7 @@ export class CareerService {
       const usedBench = new Set<number>();
 
       finalStarters.forEach((sid, idx) => {
-        const sStats = playerStats[sid] ?? { points: 0, minutes: 0 };
-        if (sStats.minutes === 0) {
+        if (this.isEligibleForAutoSub(sid, gw, baseData, playerStats)) {
           const sPos = oracle.getPosition(sid);
           const subIdx = finalBench.findIndex(bid => {
             if (usedBench.has(bid)) return false;
@@ -1617,9 +1637,8 @@ export class CareerService {
       });
 
       let activeCapId = captain;
-      const capStats = playerStats[captain] ?? { points: 0, minutes: 0 };
       const vcStats = playerStats[viceCaptain] ?? { points: 0, minutes: 0 };
-      if (capStats.minutes === 0 && vcStats.minutes > 0) {
+      if (this.isEligibleForAutoSub(captain, gw, baseData, playerStats) && vcStats.minutes > 0) {
         activeCapId = viceCaptain;
       }
 
@@ -1741,11 +1760,18 @@ export class CareerService {
     }
 
     const lastGwRecord = userHistoryEvents[userHistoryEvents.length - 1];
+    let runningAiTotal = 0;
     let runningHumanTotal = 0;
+    let runningAlphaTotal = 0;
     for (const g of gameweeks) {
+      runningAiTotal += g.netPoints;
+      g.cumulativePoints = runningAiTotal;
       if (g.humanComparison) {
         runningHumanTotal += g.humanComparison.netPoints;
         g.humanComparison.cumulativePoints = runningHumanTotal;
+        g.humanComparison.alphaDelta = g.netPoints - g.humanComparison.netPoints;
+        runningAlphaTotal += g.humanComparison.alphaDelta;
+        g.humanComparison.cumulativeAlphaDelta = runningAlphaTotal;
       }
     }
 
@@ -1760,7 +1786,7 @@ export class CareerService {
       syncedSource: bypassFreeze ? 'dynamic' : 'frozen',
       startGw: 1,
       endGw: maxGw,
-      totalPoints: state.accumulatedScore,
+      totalPoints: runningAiTotal,
       totalHitsCost,
       totalTransfersMade,
       totalTransfersRolled,
@@ -1771,7 +1797,7 @@ export class CareerService {
         totalHitsCost: userHistoryEvents.reduce((acc, e) => acc + (e.event_transfers_cost || 0), 0),
         totalTransfersMade: userHistoryEvents.reduce((acc, e) => acc + (e.event_transfers || 0), 0),
         currentOverallRank: lastGwRecord?.overall_rank || 0,
-        netAlphaVsHuman: cumulativeAlpha
+        netAlphaVsHuman: runningAlphaTotal
       },
       gameweeks
     };
