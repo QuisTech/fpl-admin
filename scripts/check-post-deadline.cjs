@@ -38,10 +38,19 @@ const FPL_BASE_URL = 'https://fantasy.premierleague.com/api/bootstrap-static/';
 
     const currentGw = currentEvent.id;
     const snapshotPath = path.resolve(process.cwd(), 'data', 'snapshots', `gw_${currentGw}`, 'manager_decisions.json');
-    const snapshotExists = fs.existsSync(snapshotPath);
+    const syncedPath = path.resolve(process.cwd(), 'data', 'snapshots', 'synced_career_history.json');
+    let careerFrozenForGw = false;
+    if (fs.existsSync(syncedPath)) {
+      try {
+        const synced = JSON.parse(fs.readFileSync(syncedPath, 'utf8'));
+        const sample = synced['532002_fplform_safe_template'] || synced['532002_native_safe_template'] || [];
+        careerFrozenForGw = Array.isArray(sample) && sample.some(g => Number(g.gameweek) === currentGw);
+      } catch {}
+    }
+    const snapshotExists = fs.existsSync(snapshotPath) && careerFrozenForGw;
 
     if (snapshotExists && !isForced) {
-      console.log(`[Post-Deadline Check] Snapshot for GW${currentGw} already exists at ${snapshotPath}. Skipping.`);
+      console.log(`[Post-Deadline Check] Snapshot & Frozen Career for GW${currentGw} already exist. Skipping.`);
       if (process.env.GITHUB_OUTPUT) {
         fs.appendFileSync(process.env.GITHUB_OUTPUT, 'should_run=false\n');
       }
@@ -62,8 +71,8 @@ const FPL_BASE_URL = 'https://fantasy.premierleague.com/api/bootstrap-static/';
     console.log(`[Post-Deadline Check] GW${currentGw} deadline was at ${currentEvent.deadline_time}.`);
     console.log(`[Post-Deadline Check] Hours since deadline: ${hoursSinceDeadline.toFixed(2)}h.`);
 
-    // Trigger window: 15 minutes (0.25h) to 4 hours after deadline
-    if (hoursSinceDeadline >= 0.25 && hoursSinceDeadline <= 4.0) {
+    // Trigger window: 10 minutes (0.15h) to 6 hours after deadline
+    if (hoursSinceDeadline >= 0.15 && hoursSinceDeadline <= 6.0) {
       console.log(`✅ [Post-Deadline Check] POST-DEADLINE WINDOW ACTIVE for GW${currentGw}! Ready to archive top manager picks.`);
       if (process.env.GITHUB_OUTPUT) {
         fs.appendFileSync(process.env.GITHUB_OUTPUT, `should_run=true\ngw=${currentGw}\n`);

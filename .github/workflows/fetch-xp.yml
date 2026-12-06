@@ -33,6 +33,29 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install chromium
 
+      - name: Preserve Pre-Deadline Snapshot Before Overwriting Root CSVs
+        run: |
+          node -e "
+            const fs = require('fs');
+            const path = require('path');
+            if (!fs.existsSync('data/fplform.csv')) process.exit(0);
+            const firstLine = fs.readFileSync('data/fplform.csv', 'utf8').split('\n')[0] || '';
+            const m = firstLine.match(/\"GW(\d+)\"/i);
+            if (!m) process.exit(0);
+            const csvGw = Number(m[1]);
+            const snapDir = path.join('data/snapshots', 'gw_' + csvGw);
+            const snapForm = path.join(snapDir, 'fplform.csv');
+            const snapNat = path.join(snapDir, 'fpl_native.csv');
+            fetch('https://fantasy.premierleague.com/api/bootstrap-static/').then(r => r.json()).then(bs => {
+              const ev = (bs.events || []).find(e => e.id === csvGw);
+              if (ev && new Date(ev.deadline_time).getTime() <= Date.now()) {
+                fs.mkdirSync(snapDir, { recursive: true });
+                if (!fs.existsSync(snapForm)) { fs.copyFileSync('data/fplform.csv', snapForm); console.log('Archived pre-deadline', snapForm); }
+                if (!fs.existsSync(snapNat) && fs.existsSync('data/fpl_native.csv')) { fs.copyFileSync('data/fpl_native.csv', snapNat); console.log('Archived pre-deadline', snapNat); }
+              }
+            }).catch(() => {});
+          "
+
       - name: Fetch FPL XP Data
         run: npx tsx scripts/fetch-xp.ts
 
@@ -40,6 +63,7 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add data/fplform.csv data/fpl_native.csv
+          git add data/fplform.csv data/fpl_native.csv data/snapshots/
           git diff --staged --quiet || git commit -m "Update FPL XP data [skip ci]"
+          git pull --rebase origin main
           git push

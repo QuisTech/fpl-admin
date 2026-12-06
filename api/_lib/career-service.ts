@@ -52,6 +52,7 @@ export interface CareerGameweek {
   teamValue: number;
   teamValueDisplay: string;
   chipActive?: string;
+  isFrozen?: boolean;
   decisionLog: string;
   averageScore?: number;
   humanComparison?: {
@@ -249,7 +250,8 @@ export class CareerService {
    */
   private static buildPointInTimePlayers(baseData: any, targetGw: number): any[] {
     const currentEventId = baseData.currentEventId || 1;
-    if (targetGw >= currentEventId || !Array.isArray(baseData.players)) {
+    const hasStartedCurGw = Array.isArray(baseData?.fixtures) && baseData.fixtures.some((f: any) => f.event === currentEventId && Boolean(f.started || f.finished));
+    if (targetGw > currentEventId || (targetGw === currentEventId && !hasStartedCurGw) || !Array.isArray(baseData.players)) {
       return baseData.players || [];
     }
 
@@ -464,6 +466,7 @@ export class CareerService {
 
       // Update actual match points and pre-deadline expected points
       for (const g of gws) {
+        g.isFrozen = true;
         if (g.expectedPoints === undefined || g.startingXI[0]?.xP === undefined) {
           let oracle: XPOracle | null = null;
           try {
@@ -1334,6 +1337,7 @@ export class CareerService {
       let runningHumanTotal = 0;
 
       for (const g of gws) {
+        g.isFrozen = true;
         if (g.expectedPoints === undefined || g.startingXI[0]?.xP === undefined) {
           let oracle: XPOracle | null = null;
           try {
@@ -1486,6 +1490,7 @@ export class CareerService {
     let startGw = 1;
 
     if (lockedSyncedGameweeks.length > 0) {
+      lockedSyncedGameweeks.forEach(g => { g.isFrozen = true; });
       gameweeks.push(...lockedSyncedGameweeks);
       startGw = lockedSyncedGameweeks.length + 1;
       const lastLocked = lockedSyncedGameweeks[lockedSyncedGameweeks.length - 1];
@@ -1764,6 +1769,7 @@ export class CareerService {
         squadValue,
         teamValue,
         teamValueDisplay: `£${(teamValue / 10).toFixed(1)}m`,
+        isFrozen: false,
         decisionLog: log,
         averageScore: 50,
         humanComparison: (() => {

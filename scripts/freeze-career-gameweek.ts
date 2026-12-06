@@ -94,6 +94,7 @@ export async function freezeCareer(targetGw: number, teamId: string = '532002'):
           );
 
           if (replay && Array.isArray(replay.gameweeks) && replay.gameweeks.length > 0) {
+            replay.gameweeks.forEach(g => { g.isFrozen = true; });
             syncedStore[teamKey] = replay.gameweeks;
             syncedStore[fallbackKey] = replay.gameweeks;
             const lastGw = replay.gameweeks[replay.gameweeks.length - 1];
@@ -122,6 +123,7 @@ export async function freezeCareer(targetGw: number, teamId: string = '532002'):
           );
 
           if (autoCareer && Array.isArray(autoCareer.gameweeks) && autoCareer.gameweeks.length > 0) {
+            autoCareer.gameweeks.forEach(g => { g.isFrozen = true; });
             autoStore[autoKey] = autoCareer.gameweeks;
             const lastGw = autoCareer.gameweeks[autoCareer.gameweeks.length - 1];
             console.log(`  ✓ Auto   [${autoKey}]: GW${lastGw.gameweek} locked (${lastGw.cumulativePoints} pts)`);

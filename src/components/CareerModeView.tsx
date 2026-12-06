@@ -51,6 +51,7 @@ export interface CareerGameweek {
   teamValueDisplay: string;
   decisionLog: string;
   chipActive?: string;
+  isFrozen?: boolean;
   averageScore?: number;
   humanComparison?: {
     gameweek: number;
@@ -911,7 +912,7 @@ export const CareerModeView = ({
                           ? (teamId === '532002' ? "Your Real Decision" : "Real Manager Decision") 
                           : isDynamicView 
                           ? "Dynamic AI Decision" 
-                          : (teamId === '532002' ? "Frozen AI Decision" : "Manager Decision")}
+                          : (teamId === '532002' ? (activeGwData.isFrozen === false ? "Unfrozen Live AI Decision" : "Frozen AI Decision") : "Manager Decision")}
                       </h3>
                     </div>
                     <div className="flex items-center gap-2.5">
@@ -972,7 +973,7 @@ export const CareerModeView = ({
                           ? (teamId === '532002' ? "Your Real Transfer Execution" : "Real Transfer Execution") 
                           : isDynamicView 
                           ? "Dynamic AI Transfer Execution" 
-                          : (teamId === '532002' ? "Frozen AI Transfer Execution" : "Transfer Execution")}
+                          : (teamId === '532002' ? (activeGwData.isFrozen === false ? "Unfrozen Live Transfer Execution" : "Frozen AI Transfer Execution") : "Transfer Execution")}
                       </span>
                       {mode === 'synced' && activeGwData.humanComparison?.startingXI && (
                         <button
