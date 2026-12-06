@@ -1,5 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import axios from 'axios';
+import fs from 'fs';
+import path from 'path';
 import { getFirestore } from '../lib/firestore.js';
 import { initializeApp, getApps, cert } from 'firebase-admin/app';
 
@@ -474,57 +476,174 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         { email: 'inspirenovaenterprises@gmail.com', teamId: 903827, mode: 'fpl-horizon-r-m', label: 'FPL Horizon (Risky Mode)', group: 'Horizon Flagship' },
       ];
 
-      const results = await Promise.allSettled(
-        trackedAccounts.map(async (acc) => {
-          try {
-            const fplRes = await axios.get(`https://fantasy.premierleague.com/api/entry/${acc.teamId}/`, {
-              headers: {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-              },
-              timeout: 6000
-            });
-            const data = fplRes.data;
-            return {
-              ...acc,
-              teamName: data.name || 'Unknown Squad',
-              managerName: `${data.player_first_name || ''} ${data.player_last_name || ''}`.trim(),
-              overallPoints: data.summary_overall_points ?? 0,
-              overallRank: data.summary_overall_rank ?? null,
-              gwPoints: data.summary_event_points ?? 0,
-              gwRank: data.summary_event_rank ?? null,
-              lastGw: data.current_event ?? null,
-              status: 'active'
-            };
-          } catch (err: any) {
-            return {
-              ...acc,
-              teamName: 'Unavailable',
-              managerName: 'Unknown',
-              overallPoints: 0,
-              overallRank: null,
-              gwPoints: 0,
-              gwRank: null,
-              lastGw: null,
-              status: 'error',
-              error: err.message
-            };
+      const fplHeaders = {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        'Accept': 'application/json, text/plain, */*',
+        'Accept-Language': 'en-GB,en-US;q=0.9,en;q=0.8',
+        'Referer': 'https://fantasy.premierleague.com/',
+        'Origin': 'https://fantasy.premierleague.com'
+      };
+
+      // Load fallback cache from Firestore AND disk snapshot (preferring whichever is newer per account)
+      const fallbackMap = new Map<number, any>();
+      const ingestFallbackList = (list: any[], fallbackTs?: number) => {
+        if (!Array.isArray(list)) return;
+        for (const item of list) {
+          if (!item?.teamId || item.status === 'error' || item.teamName === 'Unavailable') continue;
+          const itemTs = Number(item.updatedAt || fallbackTs || 0);
+          const existing = fallbackMap.get(Number(item.teamId));
+          if (!existing || itemTs >= Number(existing.updatedAt || 0)) {
+            fallbackMap.set(Number(item.teamId), { ...item, updatedAt: itemTs });
           }
-        })
-      );
+        }
+      };
 
-      const accountsData = results.map((r, i) => r.status === 'fulfilled' ? r.value : {
-        ...trackedAccounts[i],
-        teamName: 'Error',
-        managerName: 'Unknown',
-        overallPoints: 0,
-        overallRank: null,
-        gwPoints: 0,
-        gwRank: null,
-        lastGw: null,
-        status: 'error'
-      });
+      try {
+        const snapPath = path.resolve(process.cwd(), 'data/fpl_tracker_snapshot.json');
+        if (fs.existsSync(snapPath)) {
+          const diskSnap = JSON.parse(fs.readFileSync(snapPath, 'utf8'));
+          ingestFallbackList(diskSnap?.trackedAccounts, diskSnap?.timestamp);
+        }
+      } catch {}
 
-      return res.json({ trackedAccounts: accountsData, timestamp: Date.now() });
+      try {
+        const cacheDoc = await db.collection('system_cache').doc('fpl_tracker').get();
+        if (cacheDoc.exists) {
+          const cacheData = cacheDoc.data();
+          ingestFallbackList(cacheData?.trackedAccounts, cacheData?.timestamp);
+        }
+      } catch {}
+
+      const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
+      const fetchEntryResilient = async (teamId: number) => {
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            return await axios.get(`https://fantasy.premierleague.com/api/entry/${teamId}/`, {
+              headers: fplHeaders,
+              timeout: 7000
+            });
+          } catch (err: any) {
+            const status = err?.response?.status;
+            // Don't waste time retrying a hard 403 WAF block twice for all 14 accounts
+            if (status === 403 || attempt === 1) throw err;
+            await sleep(450);
+          }
+        }
+        throw new Error('FPL API fetch failed');
+      };
+
+      const now = Date.now();
+      const accountsData: any[] = [];
+      let liveSuccessCount = 0;
+      let wafBlocked = false;
+      const batchSize = 4;
+
+      for (let i = 0; i < trackedAccounts.length; i += batchSize) {
+        const batch = trackedAccounts.slice(i, i + batchSize);
+        const batchResults = await Promise.all(
+          batch.map(async (acc) => {
+            if (!wafBlocked) {
+              try {
+                const fplRes = await fetchEntryResilient(acc.teamId);
+                const data = fplRes.data;
+                liveSuccessCount++;
+                return {
+                  ...acc,
+                  teamName: data.name || 'Unknown Squad',
+                  managerName: `${data.player_first_name || ''} ${data.player_last_name || ''}`.trim(),
+                  overallPoints: data.summary_overall_points ?? 0,
+                  overallRank: data.summary_overall_rank ?? null,
+                  gwPoints: data.summary_event_points ?? 0,
+                  gwRank: data.summary_event_rank ?? null,
+                  lastGw: data.current_event ?? null,
+                  updatedAt: now,
+                  status: 'active' as const
+                };
+              } catch (err: any) {
+                const status = err?.response?.status;
+                if (status === 403) wafBlocked = true;
+                const errLabel = status ? `HTTP ${status}` : (err?.code || err?.message || 'Network error');
+                const cached = fallbackMap.get(acc.teamId);
+                if (cached) {
+                  return {
+                    ...acc,
+                    teamName: cached.teamName,
+                    managerName: cached.managerName,
+                    overallPoints: cached.overallPoints ?? 0,
+                    overallRank: cached.overallRank ?? null,
+                    gwPoints: cached.gwPoints ?? 0,
+                    gwRank: cached.gwRank ?? null,
+                    lastGw: cached.lastGw ?? null,
+                    cachedAt: cached.updatedAt || null,
+                    status: 'cached' as const,
+                    error: `Live FPL API blocked (${errLabel}) — showing cached snapshot`
+                  };
+                }
+                return {
+                  ...acc,
+                  teamName: 'Unavailable',
+                  managerName: 'Unknown',
+                  overallPoints: 0,
+                  overallRank: null,
+                  gwPoints: 0,
+                  gwRank: null,
+                  lastGw: null,
+                  status: 'error' as const,
+                  error: errLabel
+                };
+              }
+            } else {
+              const cached = fallbackMap.get(acc.teamId);
+              if (cached) {
+                return {
+                  ...acc,
+                  teamName: cached.teamName,
+                  managerName: cached.managerName,
+                  overallPoints: cached.overallPoints ?? 0,
+                  overallRank: cached.overallRank ?? null,
+                  gwPoints: cached.gwPoints ?? 0,
+                  gwRank: cached.gwRank ?? null,
+                  lastGw: cached.lastGw ?? null,
+                  cachedAt: cached.updatedAt || null,
+                  status: 'cached' as const,
+                  error: 'Live FPL API blocked (HTTP 403) — showing cached snapshot'
+                };
+              }
+              return {
+                ...acc,
+                teamName: 'Unavailable',
+                managerName: 'Unknown',
+                overallPoints: 0,
+                overallRank: null,
+                gwPoints: 0,
+                gwRank: null,
+                lastGw: null,
+                status: 'error' as const,
+                error: 'HTTP 403'
+              };
+            }
+          })
+        );
+        accountsData.push(...batchResults);
+        if (!wafBlocked && i + batchSize < trackedAccounts.length) {
+          await sleep(200);
+        }
+      }
+
+      // Persist healthy live results to Firestore cache for future resilience
+      if (liveSuccessCount > 0) {
+        try {
+          const mergedCache = accountsData.map(a =>
+            a.status === 'active' ? a : (fallbackMap.get(a.teamId) || a)
+          );
+          await db.collection('system_cache').doc('fpl_tracker').set({
+            timestamp: now,
+            trackedAccounts: mergedCache
+          });
+        } catch {}
+      }
+
+      return res.json({ trackedAccounts: accountsData, timestamp: now });
     }
 
     return res.status(404).json({ error: "Admin route not found" });

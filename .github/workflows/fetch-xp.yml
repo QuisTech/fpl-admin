@@ -59,11 +59,15 @@ jobs:
       - name: Fetch FPL XP Data
         run: npx tsx scripts/fetch-xp.ts
 
+      - name: Refresh 14 Benchmark Accounts Tracker Snapshot
+        continue-on-error: true
+        run: npx tsx scripts/fetch-tracker-snapshot.ts
+
       - name: Commit and Push Data
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add data/fplform.csv data/fpl_native.csv data/snapshots/
+          git add data/fplform.csv data/fpl_native.csv data/fpl_tracker_snapshot.json data/snapshots/
           git diff --staged --quiet || git commit -m "Update FPL XP data [skip ci]"
           git pull --rebase origin main
           git push

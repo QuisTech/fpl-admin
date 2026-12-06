@@ -28,7 +28,8 @@ interface TrackedAccount {
   gwPoints: number;
   gwRank: number | null;
   lastGw: number | null;
-  status: 'active' | 'error';
+  status: 'active' | 'cached' | 'error';
+  cachedAt?: number | null;
   error?: string;
 }
 
@@ -110,6 +111,7 @@ export function FPLTrackerPage() {
 
   // Calculations for KPI Cards
   const activeCount = accounts.filter(a => a.status === 'active').length;
+  const cachedCount = accounts.filter(a => a.status === 'cached').length;
   const topScoringAccount = accounts.length > 0 ? [...accounts].sort((a, b) => b.overallPoints - a.overallPoints)[0] : null;
   const bestRankAccount = accounts.filter(a => a.overallRank).sort((a, b) => (a.overallRank || Infinity) - (b.overallRank || Infinity))[0];
   const avgPoints = accounts.length > 0 
@@ -199,7 +201,15 @@ export function FPLTrackerPage() {
           <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Total Tracked Accounts</div>
           <div className="text-2xl font-black text-white flex items-baseline gap-2">
             {accounts.length}
-            <span className="text-xs font-bold text-emerald-400">({activeCount} Live)</span>
+            {activeCount > 0 ? (
+              <span className="text-xs font-bold text-emerald-400">
+                ({activeCount} Live{cachedCount > 0 ? ` · ${cachedCount} Cached` : ''})
+              </span>
+            ) : cachedCount > 0 ? (
+              <span className="text-xs font-bold text-amber-400">({cachedCount} Cached)</span>
+            ) : (
+              <span className="text-xs font-bold text-rose-400">(0 Live)</span>
+            )}
           </div>
           <div className="text-[10px] text-slate-500 mt-1">14 Benchmarked Models</div>
         </div>
@@ -330,7 +340,25 @@ export function FPLTrackerPage() {
                       {/* Team Name & Manager */}
                       <td className="py-3.5 px-4">
                         <div className="flex flex-col">
-                          <span className="font-bold text-white">{acc.teamName}</span>
+                          <div className="flex items-center gap-1.5">
+                            <span className="font-bold text-white">{acc.teamName}</span>
+                            {acc.status === 'cached' && (
+                              <span
+                                className="text-[8.5px] font-mono font-bold uppercase px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30"
+                                title={acc.error || 'Served from cached snapshot'}
+                              >
+                                Cached
+                              </span>
+                            )}
+                            {acc.status === 'error' && acc.error && (
+                              <span
+                                className="text-[8.5px] font-mono font-bold uppercase px-1.5 py-0.2 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30"
+                                title={acc.error}
+                              >
+                                {acc.error}
+                              </span>
+                            )}
+                          </div>
                           <span className="text-[10px] text-slate-400">{acc.managerName || '—'}</span>
                         </div>
                       </td>
