@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796528508785,
+  "timestamp": 1796539008142,
   "trackedAccounts": [
     {
       "email": "michquis@gmail.com",
@@ -10,11 +10,11 @@
       "teamName": "fplhorizon",
       "managerName": "Michael Marquis",
       "overallPoints": 770,
-      "overallRank": 2806234,
+      "overallRank": 2806236,
       "gwPoints": 32,
-      "gwRank": 6792564,
+      "gwRank": 6792561,
       "lastGw": 14,
-      "updatedAt": 1796528508785,
+      "updatedAt": 1796539008142,
       "status": "active"
     },
     {
@@ -26,11 +26,11 @@
       "teamName": "fplform-risky-mode",
       "managerName": "Michael Marquis",
       "overallPoints": 701,
-      "overallRank": 5896718,
+      "overallRank": 5896716,
       "gwPoints": 43,
-      "gwRank": 2881609,
+      "gwRank": 2881611,
       "lastGw": 14,
-      "updatedAt": 1796528508785,
+      "updatedAt": 1796539008142,
       "status": "active"
     },
     {
@@ -42,11 +42,11 @@
       "teamName": "fplform-value-mode",
       "managerName": "Michael Marquis",
       "overallPoints": 708,
-      "overallRank": 5591964,
+      "overallRank": 5591962,
       "gwPoints": 26,
-      "gwRank": 8815021,
+      "gwRank": 8815014,
       "lastGw": 14,
-      "updatedAt": 1796528508785,
+      "updatedAt": 1796539008142,
       "status": "active"
     },
     {
@@ -58,11 +58,11 @@
       "teamName": "eye-test-risky-mode",
       "managerName": "Michael Marquis",
       "overallPoints": 820,
-      "overallRank": 1047924,
+      "overallRank": 1047926,
       "gwPoints": 42,
-      "gwRank": 3136403,
+      "gwRank": 3136404,
       "lastGw": 14,
-      "updatedAt": 1796528508785,
+      "updatedAt": 1796539008142,
       "status": "active"
     },
     {
@@ -74,11 +74,11 @@
       "teamName": "eye-test-value-mode",
       "managerName": "Michael Marquis",
       "overallPoints": 705,
-      "overallRank": 5730795,
+      "overallRank": 5730792,
       "gwPoints": 45,
-      "gwRank": 2430227,
+      "gwRank": 2430229,
       "lastGw": 14,
-      "updatedAt": 1796528508785,
+      "updatedAt": 1796539008142,
       "status": "active"
     },
     {
@@ -92,9 +92,9 @@
       "overallPoints": 736,
       "overallRank": 4323766,
       "gwPoints": 42,
-      "gwRank": 3136403,
+      "gwRank": 3136404,
       "lastGw": 14,
-      "updatedAt": 1796528508785,
+      "updatedAt": 1796539008142,
       "status": "active"
     },
     {
@@ -106,11 +106,11 @@
       "teamName": "native-risky-mode",
       "managerName": "Michael Marquis",
       "overallPoints": 703,
-      "overallRank": 5805458,
+      "overallRank": 5805455,
       "gwPoints": 37,
       "gwRank": 4694880,
       "lastGw": 14,
-      "updatedAt": 1796528508785,
+      "updatedAt": 1796539008142,
       "status": "active"
     },
     {
@@ -122,11 +122,11 @@
       "teamName": "native-safe-mode",
       "managerName": "Michael Marquis",
       "overallPoints": 708,
-      "overallRank": 5591964,
+      "overallRank": 5591962,
       "gwPoints": 38,
-      "gwRank": 4352031,
+      "gwRank": 4352032,
       "lastGw": 14,
-      "updatedAt": 1796528508785,
+      "updatedAt": 1796539008142,
       "status": "active"
     },
     {
@@ -138,11 +138,11 @@
       "teamName": "native-value-mode",
       "managerName": "Micheal Marquis",
       "overallPoints": 646,
-      "overallRank": 7934391,
+      "overallRank": 7934387,
       "gwPoints": 30,
-      "gwRank": 7317237,
+      "gwRank": 7317233,
       "lastGw": 14,
-      "updatedAt": 1796528508785,
+      "updatedAt": 1796539008142,
       "status": "active"
     },
     {
@@ -154,11 +154,11 @@
       "teamName": "fpl-strategist-s-m",
       "managerName": "Bruce Lancaster",
       "overallPoints": 751,
-      "overallRank": 3628459,
+      "overallRank": 3628460,
       "gwPoints": 57,
-      "gwRank": 682428,
+      "gwRank": 682430,
       "lastGw": 14,
-      "updatedAt": 1796528508785,
+      "updatedAt": 1796539008142,
       "status": "active"
     },
     {
@@ -170,11 +170,11 @@
       "teamName": "fpl-optimizer-s-m",
       "managerName": "Michael Marquis",
       "overallPoints": 778,
-      "overallRank": 2451830,
+      "overallRank": 2451833,
       "gwPoints": 56,
-      "gwRank": 768841,
+      "gwRank": 768843,
       "lastGw": 14,
-      "updatedAt": 1796528508785,
+      "updatedAt": 1796539008142,
       "status": "active"
     },
     {
@@ -186,11 +186,11 @@
       "teamName": "fpl-optimizer-r-m",
       "managerName": "Michael Marquis",
       "overallPoints": 773,
-      "overallRank": 2656803,
+      "overallRank": 2656805,
       "gwPoints": 33,
-      "gwRank": 6142939,
+      "gwRank": 6142937,
       "lastGw": 14,
-      "updatedAt": 1796528508785,
+      "updatedAt": 1796539008142,
       "status": "active"
     },
     {
@@ -202,11 +202,11 @@
       "teamName": "fpl-horizon-s-m",
       "managerName": "Michael Marquis",
       "overallPoints": 812,
-      "overallRank": 1279161,
+      "overallRank": 1279162,
       "gwPoints": 41,
       "gwRank": 3412262,
       "lastGw": 14,
-      "updatedAt": 1796528508785,
+      "updatedAt": 1796539008142,
       "status": "active"
     },
     {
@@ -218,11 +218,11 @@
       "teamName": "fpl-horizon-r-m",
       "managerName": "Michael Marquis",
       "overallPoints": 758,
-      "overallRank": 3312367,
+      "overallRank": 3312368,
       "gwPoints": 31,
-      "gwRank": 6919668,
+      "gwRank": 6919665,
       "lastGw": 14,
-      "updatedAt": 1796528508785,
+      "updatedAt": 1796539008142,
       "status": "active"
     }
   ]
