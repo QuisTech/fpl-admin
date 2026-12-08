@@ -432,12 +432,13 @@ export class CareerService {
     fuel: string = 'fplform',
     riskMode: string = 'safe',
     endGw?: number,
-    scenario: 'quant' | 'template' = 'quant'
+    scenario: 'quant' | 'template' = 'quant',
+    bypassFreeze: boolean = false
   ): Promise<CareerSeasonPayload> {
     const baseData = await FPLService.getBaseData();
     const effectiveEndGw = (endGw !== undefined && !isNaN(endGw)) ? endGw : (baseData.currentEventId || 9);
     const cacheKey = `auto_${fuel}_${riskMode}_${scenario}_${effectiveEndGw}`;
-    const cached = this.autonomousCache.get(cacheKey);
+    const cached = !bypassFreeze ? this.autonomousCache.get(cacheKey) : undefined;
     if (cached && Date.now() - cached.timestamp < this.CACHE_TTL) {
       return cached.payload;
     }
@@ -445,7 +446,7 @@ export class CareerService {
     // 1. Check for locked historical decisions to ensure permanent historical immutability
     const historyFile = path.join(process.cwd(), 'data/snapshots/autonomous_career_history.json');
     let lockedGameweeks: CareerGameweek[] = [];
-    if (fs.existsSync(historyFile)) {
+    if (!bypassFreeze && fs.existsSync(historyFile)) {
       try {
         const histData = JSON.parse(fs.readFileSync(historyFile, 'utf8'));
         const normFuel = fuel === 'eye-test' ? 'eye_test' : fuel;
@@ -1815,7 +1816,7 @@ export class CareerService {
       fuel,
       riskMode,
       scenario,
-      syncedSource: bypassFreeze ? 'dynamic' : 'frozen',
+      syncedSource: (!bypassFreeze && lockedSyncedGameweeks.length > 0) ? 'frozen' : 'dynamic',
       startGw: 1,
       endGw: maxGw,
       totalPoints: runningAiTotal,

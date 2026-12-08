@@ -51,16 +51,20 @@ function detectTeamId(): string {
   return '532002';
 }
 
-export async function freezeCareer(targetGw: number, teamId: string = '532002'): Promise<void> {
+function detectRebuildFlag(): boolean {
+  return process.argv.slice(2).includes('--rebuild');
+}
+
+export async function freezeCareer(targetGw: number, teamId: string = '532002', rebuild: boolean = false): Promise<void> {
   console.log(`\n======================================================`);
-  console.log(`🔒 [Career Freezing Engine] Locking Decisions up to GW${targetGw}`);
-  console.log(`   Target Team ID: ${teamId}`);
+  console.log(`🔒 [Career Freezing Engine] ${rebuild ? 'CLEAN REBUILD' : 'Locking Decisions'} up to GW${targetGw}`);
+  console.log(`   Target Team ID: ${teamId} | Rebuild: ${rebuild}`);
   console.log(`======================================================\n`);
 
   let syncedStore: Record<string, CareerGameweek[]> = {};
   let autoStore: Record<string, CareerGameweek[]> = {};
 
-  if (fs.existsSync(SYNCED_FILE)) {
+  if (!rebuild && fs.existsSync(SYNCED_FILE)) {
     try {
       syncedStore = JSON.parse(fs.readFileSync(SYNCED_FILE, 'utf8'));
     } catch (e: any) {
@@ -68,7 +72,7 @@ export async function freezeCareer(targetGw: number, teamId: string = '532002'):
     }
   }
 
-  if (fs.existsSync(AUTONOMOUS_FILE)) {
+  if (!rebuild && fs.existsSync(AUTONOMOUS_FILE)) {
     try {
       autoStore = JSON.parse(fs.readFileSync(AUTONOMOUS_FILE, 'utf8'));
     } catch (e: any) {
@@ -90,7 +94,8 @@ export async function freezeCareer(targetGw: number, teamId: string = '532002'):
             fuel === 'eye_test' ? 'eye-test' : fuel,
             riskMode,
             targetGw,
-            scenario
+            scenario,
+            rebuild
           );
 
           if (replay && Array.isArray(replay.gameweeks) && replay.gameweeks.length > 0) {
@@ -119,7 +124,8 @@ export async function freezeCareer(targetGw: number, teamId: string = '532002'):
             fuel === 'eye_test' ? 'eye-test' : fuel,
             riskMode,
             targetGw,
-            scenario
+            scenario,
+            rebuild
           );
 
           if (autoCareer && Array.isArray(autoCareer.gameweeks) && autoCareer.gameweeks.length > 0) {
@@ -151,6 +157,7 @@ export async function freezeCareer(targetGw: number, teamId: string = '532002'):
   if (process.argv[1] && (process.argv[1].includes('freeze-career-gameweek') || import.meta.url.includes('freeze-career-gameweek'))) {
     const targetGw = await detectTargetGameweek();
     const teamId = detectTeamId();
-    await freezeCareer(targetGw, teamId);
+    const rebuild = detectRebuildFlag();
+    await freezeCareer(targetGw, teamId, rebuild);
   }
 })();
