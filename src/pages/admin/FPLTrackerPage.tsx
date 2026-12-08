@@ -10,7 +10,9 @@ import {
   Coins, 
   Eye, 
   TrendingUp, 
-  Layers 
+  Layers,
+  Copy,
+  Check
 } from 'lucide-react';
 import { auth } from '../../lib/firebase';
 import { cn } from '../../lib/utils';
@@ -41,6 +43,13 @@ export function FPLTrackerPage() {
   const [selectedGroup, setSelectedGroup] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'points' | 'rank' | 'gwPoints' | 'teamId'>('points');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<number | null>(null);
+
+  const handleCopyId = (teamId: number) => {
+    navigator.clipboard?.writeText(String(teamId));
+    setCopiedId(teamId);
+    setTimeout(() => setCopiedId((prev) => (prev === teamId ? null : prev)), 1500);
+  };
 
   const fetchTrackerData = async (isManualRefresh = false) => {
     if (isManualRefresh) setRefreshing(true);
@@ -304,7 +313,8 @@ export function FPLTrackerPage() {
               <thead>
                 <tr className="bg-slate-900/80 border-b border-slate-800 text-[10px] font-black uppercase text-slate-400 tracking-wider">
                   <th className="py-3.5 px-4">#</th>
-                  <th className="py-3.5 px-4">Account Email & ID</th>
+                  <th className="py-3.5 px-4">Account Email</th>
+                  <th className="py-3.5 px-4">FPL ID</th>
                   <th className="py-3.5 px-4">FPL Team Name & Manager</th>
                   <th className="py-3.5 px-4">Fuel & Strategy Mode</th>
                   <th className="py-3.5 px-4 text-right">Latest GW Points</th>
@@ -329,11 +339,31 @@ export function FPLTrackerPage() {
                         {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : index + 1}
                       </td>
 
-                      {/* Account Email & Team ID */}
+                      {/* Account Email */}
                       <td className="py-3.5 px-4">
-                        <div className="flex flex-col">
-                          <span className="font-bold text-slate-200 group-hover:text-fpl-green transition-colors">{acc.email}</span>
-                          <span className="text-[10px] font-mono text-slate-500">ID: {acc.teamId}</span>
+                        <span className="font-bold text-slate-200 group-hover:text-fpl-green transition-colors">
+                          {acc.email}
+                        </span>
+                      </td>
+
+                      {/* Dedicated FPL ID Column */}
+                      <td className="py-3.5 px-4 whitespace-nowrap">
+                        <div className="inline-flex items-center gap-1.5 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-1">
+                          <span className="font-mono font-bold text-cyan-300 text-[11px] select-all">
+                            {acc.teamId}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleCopyId(acc.teamId)}
+                            className="text-slate-500 hover:text-fpl-green transition-colors"
+                            title="Copy FPL ID"
+                          >
+                            {copiedId === acc.teamId ? (
+                              <Check className="w-3 h-3 text-emerald-400" />
+                            ) : (
+                              <Copy className="w-3 h-3" />
+                            )}
+                          </button>
                         </div>
                       </td>
 
