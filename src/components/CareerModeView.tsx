@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { cn } from '../lib/utils';
 import axios from 'axios';
+import { CareerTrajectoryChart } from './CareerTrajectoryChart';
 
 export interface CareerPlayer {
   id: number;
@@ -803,6 +804,20 @@ export const CareerModeView = ({
               </div>
             );
           })()}
+
+          {/* Interactive GW-by-GW Performance & Variance Trajectory Chart */}
+          <CareerTrajectoryChart
+            mode={mode}
+            gameweeks={data.gameweeks}
+            dynamicGameweeks={mode === 'synced' ? dynamicData?.gameweeks : null}
+            selectedGw={activeGwData?.gameweek ?? data.gameweeks[selectedGwIndex]?.gameweek ?? 1}
+            onSelectGw={(gw) => {
+              const idx = data.gameweeks.findIndex((g) => g.gameweek === gw);
+              if (idx !== -1) setSelectedGwIndex(idx);
+            }}
+            basePoints={data.basePoints || 0}
+            isViewingDynamic={lineupSource === 'dynamic' || data.syncedSource === 'dynamic'}
+          />
 
           {/* Gameweek Step Timeline */}
           <div className="bg-slate-950 border border-fpl-border rounded-2xl p-3">

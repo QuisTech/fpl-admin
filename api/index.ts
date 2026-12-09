@@ -255,7 +255,7 @@ export class FPLService {
                         staticRes.data.events.find((e: any) => new Date(e.deadline_time) > new Date()) || 
                         { id: (currentEvent?.id || 1) + 1 };
       
-      const result = { players, teams, fixtures, nextEventId: nextEvent.id, currentEventId: currentEvent.id };
+      const result = { players, teams, fixtures, events: staticRes.data.events || [], nextEventId: nextEvent.id, currentEventId: currentEvent.id };
       this.cache = { data: result, timestamp: Date.now() };
       return result;
     } catch (err: any) {
@@ -273,6 +273,7 @@ export class FPLService {
         players: [],
         teams: [],
         fixtures: [],
+        events: [],
         nextEventId: 1,
         currentEventId: 1
       };

@@ -440,6 +440,15 @@ export class CareerService {
     return oracle;
   }
 
+  private static getOfficialAverageScore(baseData: any, gw: number, fallback: number = 50): number {
+    if (Array.isArray(baseData?.events)) {
+      const ev = baseData.events.find((e: any) => Number(e?.id) === gw);
+      const avg = Number(ev?.average_entry_score || 0);
+      if (avg > 0) return avg;
+    }
+    return fallback;
+  }
+
   private static getDisambiguatedName(player: any, allPlayers: any[] = []): string {
     if (!player) return 'Player';
     const dupes = allPlayers.filter((p: any) => p.web_name === player.web_name);
@@ -614,6 +623,7 @@ export class CareerService {
       gws.forEach(g => {
         runningTotal += g.netPoints;
         g.cumulativePoints = runningTotal;
+        g.averageScore = this.getOfficialAverageScore(baseData, g.gameweek, g.averageScore ?? 50);
       });
 
       const lastGw = gws[gws.length - 1];
@@ -914,7 +924,7 @@ export class CareerService {
         teamValue,
         teamValueDisplay: `£${(teamValue / 10).toFixed(1)}m`,
         decisionLog: log,
-        averageScore: avgScore
+        averageScore: this.getOfficialAverageScore(baseData, gw, avgScore)
       });
     }
 
@@ -1475,6 +1485,7 @@ export class CareerService {
 
         runningTotal += g.netPoints;
         g.cumulativePoints = runningTotal;
+        g.averageScore = this.getOfficialAverageScore(baseData, g.gameweek, g.averageScore ?? 50);
 
         const userGwRecord = userHistoryEvents.find((e: any) => e.event === g.gameweek);
         if (userGwRecord || userRealHistory?.picksByGw?.[String(g.gameweek)] || userRealHistory?.picksByGw?.[g.gameweek]) {
@@ -1843,7 +1854,7 @@ export class CareerService {
         teamValueDisplay: `£${(teamValue / 10).toFixed(1)}m`,
         isFrozen: false,
         decisionLog: log,
-        averageScore: 50,
+        averageScore: this.getOfficialAverageScore(baseData, gw, 50),
         humanComparison: (() => {
           const comp = this.buildHumanComparison(
             gw,
