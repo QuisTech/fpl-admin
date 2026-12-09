@@ -513,7 +513,8 @@ export class FplformOracle extends BaseOracle {
     riskMode: string = 'safe',
     fixtures: any[] = [],
     teams: any[] = [],
-    nextEventId: number = 1
+    nextEventId: number = 1,
+    useHistoricalCsvPrices: boolean = false
   ) {
     super(players, nextEventId, riskMode);
 
@@ -638,11 +639,16 @@ export class FplformOracle extends BaseOracle {
           // Override position and team from CSV if they were defaults
           this.playerPositions[fplId] = pos;
           this.playerTeams[fplId] = teamName.toUpperCase();
-          this.playerCosts[fplId] = matchedPlayer.now_cost ?? csvCost;
+          const parsedCsvCost = !isNaN(csvCost) && csvCost > 0 ? Math.round(csvCost) : undefined;
+          const finalCost = useHistoricalCsvPrices
+            ? (parsedCsvCost ?? matchedPlayer.now_cost ?? 50)
+            : (matchedPlayer.now_cost ?? parsedCsvCost ?? 50);
+          this.playerCosts[fplId] = finalCost;
 
           // Override probability-dependent features from CSV if available
           const features = this.featuresMatrix[fplId];
           if (features) {
+            features.price = finalCost / 10;
             features.chanceOfPlayingThisRound = probPlay * 100;
             features.predictedMinutes = probPlay * 90;
             features.minutesLast4 = probPlay * 90 * 4;
@@ -836,7 +842,8 @@ export class OracleFactory {
     teams: any[] = [],
     nextEventId: number = 1,
     riskMode: string = 'safe',
-    fixturesFilePath?: string
+    fixturesFilePath?: string,
+    useHistoricalCsvPrices: boolean = false
   ): XPOracle {
     console.log(`[OracleFactory] Creating ${fuel} oracle...`);
     if (fuel === 'native') {
@@ -845,7 +852,7 @@ export class OracleFactory {
     if (fuel === 'eye-test' || fuel === 'eyetest') {
       return new EyeTestOracle(csvFilePath, players, riskMode, fixtures, teams, nextEventId, fixturesFilePath);
     }
-    return new FplformOracle(csvFilePath, players, riskMode, fixtures, teams, nextEventId);
+    return new FplformOracle(csvFilePath, players, riskMode, fixtures, teams, nextEventId, useHistoricalCsvPrices);
   }
 }
 

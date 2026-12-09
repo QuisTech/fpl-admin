@@ -284,6 +284,70 @@ export class CareerService {
 
     const completedGws = Math.max(0, targetGw - 1);
 
+    // Load historical point-in-time prices from archived gw_N/fpl_native.csv (<= targetGw)
+    // so overnight live GW15+ price changes never leak backwards into historical replays.
+    const historicalCostMap: Record<number, number> = {};
+    const teamShortById: Record<number, string> = {};
+    if (Array.isArray(baseData.teams)) {
+      for (const t of baseData.teams) {
+        if (t?.id && t?.short_name) teamShortById[t.id] = String(t.short_name).toUpperCase();
+      }
+    }
+    const posCodeByType: Record<number, string> = { 1: 'GKP', 2: 'DEF', 3: 'MID', 4: 'FWD' };
+    let nativeCsvPath = '';
+    for (let g = targetGw; g >= 1; g--) {
+      const candidate = path.join(process.cwd(), `data/snapshots/gw_${g}/fpl_native.csv`);
+      if (fs.existsSync(candidate)) {
+        nativeCsvPath = candidate;
+        break;
+      }
+    }
+    if (nativeCsvPath) {
+      try {
+        const rawBuf = fs.readFileSync(nativeCsvPath);
+        const csvText = (rawBuf.length >= 2 && rawBuf[0] === 0xFF && rawBuf[1] === 0xFE)
+          ? rawBuf.toString('utf16le')
+          : rawBuf.toString('utf8').replace(/^\uFEFF/, '');
+        const csvLines = csvText.split(/\r?\n/);
+        const lookup = new Map<string, number>();
+        const posNameCounts = new Map<string, number>();
+        const posNameCost = new Map<string, number>();
+        for (const rawLine of csvLines) {
+          const line = rawLine.trim();
+          if (!line) continue;
+          const cols = line.split(',').map(c => c.trim().replace(/^"|"$/g, ''));
+          if (cols.length < 6 || !cols[1] || !cols[3]) continue;
+          const costFloat = parseFloat(cols[5]);
+          if (isNaN(costFloat) || costFloat <= 0) continue;
+          const posStr = cols[4] === 'GK' ? 'GKP' : cols[4].toUpperCase();
+          const nameLow = cols[1].toLowerCase();
+          const costInt = Math.round(costFloat * 10);
+          lookup.set(`${cols[3].toUpperCase()}|${posStr}|${nameLow}`, costInt);
+          const pnKey = `${posStr}|${nameLow}`;
+          posNameCounts.set(pnKey, (posNameCounts.get(pnKey) || 0) + 1);
+          posNameCost.set(pnKey, costInt);
+        }
+        for (const p of baseData.players) {
+          const tShort = teamShortById[p.team] || '';
+          const pPos = posCodeByType[p.element_type] || '';
+          const wLow = (p.web_name || '').toLowerCase();
+          const sLow = (p.second_name || '').toLowerCase();
+          let matchedCost = lookup.get(`${tShort}|${pPos}|${wLow}`) ?? lookup.get(`${tShort}|${pPos}|${sLow}`);
+          // Fallback for players who transferred clubs mid-August (e.g. Ndiaye EVE -> MCI) if (pos, name) is unique
+          if (matchedCost === undefined) {
+            if (posNameCounts.get(`${pPos}|${wLow}`) === 1) {
+              matchedCost = posNameCost.get(`${pPos}|${wLow}`);
+            } else if (posNameCounts.get(`${pPos}|${sLow}`) === 1) {
+              matchedCost = posNameCost.get(`${pPos}|${sLow}`);
+            }
+          }
+          if (matchedCost !== undefined) {
+            historicalCostMap[p.id] = matchedCost;
+          }
+        }
+      } catch { }
+    }
+
     return baseData.players.map((p: any) => {
       const pid = p.id;
       const pitMins = completedGws > 0 ? (cumMins[pid] || 0) : 0;
@@ -312,6 +376,7 @@ export class CareerService {
 
       return {
         ...p,
+        now_cost: historicalCostMap[pid] ?? p.now_cost,
         minutes: pitMins,
         starts: pitStarts,
         total_points: pitTotalPts,
@@ -354,6 +419,10 @@ export class CareerService {
       }
     }
 
+    const currentEventId = baseData.currentEventId || 1;
+    const hasStartedCurGw = Array.isArray(baseData?.fixtures) && baseData.fixtures.some((f: any) => f.event === currentEventId && Boolean(f.started || f.finished));
+    const isHistoricalGw = gw < currentEventId || (gw === currentEventId && hasStartedCurGw);
+
     const pointInTimePlayers = this.buildPointInTimePlayers(baseData, gw);
 
     const oracle = OracleFactory.create(
@@ -363,7 +432,9 @@ export class CareerService {
       baseData.fixtures,
       baseData.teams,
       gw,
-      riskMode
+      riskMode,
+      undefined,
+      isHistoricalGw
     );
     this.oracleCache.set(cacheKey, oracle);
     return oracle;
