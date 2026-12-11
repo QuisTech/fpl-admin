@@ -89,7 +89,7 @@ export function FPLTrackerPage() {
     fetchTrackerData();
   }, []);
 
-  const groups = ['all', 'FPLForm', 'Eye-Test', 'Native FPL', 'Strategist', 'Optimizer', 'Horizon Flagship'];
+  const groups = ['all', 'FPLForm', 'Eye-Test', 'Native FPL', 'Strategist', 'Optimizer', 'Horizon Flagship', 'Autonomous AI'];
 
   // Filtering
   const filteredAccounts = accounts.filter(acc => {
@@ -123,8 +123,9 @@ export function FPLTrackerPage() {
   const cachedCount = accounts.filter(a => a.status === 'cached').length;
   const topScoringAccount = accounts.length > 0 ? [...accounts].sort((a, b) => b.overallPoints - a.overallPoints)[0] : null;
   const bestRankAccount = accounts.filter(a => a.overallRank).sort((a, b) => (a.overallRank || Infinity) - (b.overallRank || Infinity))[0];
-  const avgPoints = accounts.length > 0 
-    ? Math.round(accounts.reduce((sum, a) => sum + (a.overallPoints || 0), 0) / accounts.length) 
+  const scoringAccounts = accounts.filter(a => (a.overallPoints || 0) > 0);
+  const avgPoints = scoringAccounts.length > 0 
+    ? Math.round(scoringAccounts.reduce((sum, a) => sum + (a.overallPoints || 0), 0) / scoringAccounts.length) 
     : 0;
 
   const getModeBadge = (mode: string) => {
@@ -163,7 +164,8 @@ export function FPLTrackerPage() {
       'Native FPL': 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
       'Strategist': 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30',
       'Optimizer': 'bg-pink-500/10 text-pink-400 border-pink-500/30',
-      'Horizon Flagship': 'bg-fpl-green/10 text-fpl-green border-fpl-green/30 font-black'
+      'Horizon Flagship': 'bg-fpl-green/10 text-fpl-green border-fpl-green/30 font-black',
+      'Autonomous AI': 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30 font-black'
     };
     return (
       <span className={cn("text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border", groupStyles[group] || "bg-slate-800 text-slate-400 border-slate-700")}>
@@ -184,7 +186,7 @@ export function FPLTrackerPage() {
             </h1>
           </div>
           <p className="text-xs text-slate-400 max-w-2xl leading-relaxed">
-            Live Gameweek and Overall Points monitor for all 14 official FPLHorizon engine benchmark accounts.
+            Live Gameweek and Overall Points monitor for all {accounts.length || 15} official FPLHorizon engine benchmark accounts.
           </p>
         </div>
 
@@ -220,7 +222,7 @@ export function FPLTrackerPage() {
               <span className="text-xs font-bold text-rose-400">(0 Live)</span>
             )}
           </div>
-          <div className="text-[10px] text-slate-500 mt-1">14 Benchmarked Models</div>
+          <div className="text-[10px] text-slate-500 mt-1">{accounts.length || 15} Benchmarked Models</div>
         </div>
 
         <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 relative overflow-hidden">
@@ -265,7 +267,7 @@ export function FPLTrackerPage() {
                   : "bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800"
               )}
             >
-              {group === 'all' ? 'All Accounts (14)' : group}
+              {group === 'all' ? `All Accounts (${accounts.length || 15})` : group}
             </button>
           ))}
         </div>
@@ -301,7 +303,7 @@ export function FPLTrackerPage() {
         {loading ? (
           <div className="flex flex-col items-center justify-center py-20 text-slate-500 space-y-3">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-fpl-green"></div>
-            <p className="text-xs font-bold">Querying Official FPL API for all 14 benchmark accounts...</p>
+            <p className="text-xs font-bold">Querying Official FPL API for all 15 benchmark accounts...</p>
           </div>
         ) : sortedAccounts.length === 0 ? (
           <div className="py-12 text-center text-slate-500 text-xs font-semibold">

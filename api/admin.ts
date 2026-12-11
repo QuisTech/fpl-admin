@@ -474,6 +474,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
         { email: 'inspirenovaent@gmail.com', teamId: 903137, mode: 'fpl-horizon-s-m', label: 'FPL Horizon (Safe Mode)', group: 'Horizon Flagship' },
         { email: 'inspirenovaenterprises@gmail.com', teamId: 903827, mode: 'fpl-horizon-r-m', label: 'FPL Horizon (Risky Mode)', group: 'Horizon Flagship' },
+
+        { email: 'loanfinancingllc@gmail.com', teamId: 11400035, mode: 'autonomous-ai-s-m', label: 'Autonomous AI (Safe Mode · GW15)', group: 'Autonomous AI' },
       ];
 
       const fplHeaders = {
