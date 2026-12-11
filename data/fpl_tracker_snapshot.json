@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796978464958,
+  "timestamp": 1796979635116,
   "trackedAccounts": [
     {
       "email": "michquis@gmail.com",
@@ -10,11 +10,11 @@
       "teamName": "fplhorizon",
       "managerName": "Michael Marquis",
       "overallPoints": 778,
-      "overallRank": 2916974,
+      "overallRank": 2916952,
       "gwPoints": 40,
-      "gwRank": 8317978,
+      "gwRank": 8317577,
       "lastGw": 14,
-      "updatedAt": 1796978464958,
+      "updatedAt": 1796979635116,
       "status": "active"
     },
     {
@@ -30,7 +30,7 @@
       "gwPoints": 48,
       "gwRank": 5079427,
       "lastGw": 14,
-      "updatedAt": 1796978464958,
+      "updatedAt": 1796979635116,
       "status": "active"
     },
     {
@@ -46,7 +46,7 @@
       "gwPoints": 51,
       "gwRank": 4085856,
       "lastGw": 14,
-      "updatedAt": 1796978464958,
+      "updatedAt": 1796979635116,
       "status": "active"
     },
     {
@@ -62,7 +62,7 @@
       "gwPoints": 54,
       "gwRank": 3206780,
       "lastGw": 14,
-      "updatedAt": 1796978464958,
+      "updatedAt": 1796979635116,
       "status": "active"
     },
     {
@@ -78,7 +78,7 @@
       "gwPoints": 58,
       "gwRank": 2202722,
       "lastGw": 14,
-      "updatedAt": 1796978464958,
+      "updatedAt": 1796979635116,
       "status": "active"
     },
     {
@@ -94,7 +94,7 @@
       "gwPoints": 47,
       "gwRank": 5425627,
       "lastGw": 14,
-      "updatedAt": 1796978464958,
+      "updatedAt": 1796979635116,
       "status": "active"
     },
     {
@@ -110,7 +110,7 @@
       "gwPoints": 51,
       "gwRank": 4085856,
       "lastGw": 14,
-      "updatedAt": 1796978464958,
+      "updatedAt": 1796979635116,
       "status": "active"
     },
     {
@@ -126,7 +126,7 @@
       "gwPoints": 45,
       "gwRank": 6153473,
       "lastGw": 14,
-      "updatedAt": 1796978464958,
+      "updatedAt": 1796979635116,
       "status": "active"
     },
     {
@@ -142,7 +142,7 @@
       "gwPoints": 39,
       "gwRank": 8433607,
       "lastGw": 14,
-      "updatedAt": 1796978464958,
+      "updatedAt": 1796979635116,
       "status": "active"
     },
     {
@@ -158,7 +158,7 @@
       "gwPoints": 71,
       "gwRank": 466846,
       "lastGw": 14,
-      "updatedAt": 1796978464958,
+      "updatedAt": 1796979635116,
       "status": "active"
     },
     {
@@ -174,7 +174,7 @@
       "gwPoints": 68,
       "gwRank": 699035,
       "lastGw": 14,
-      "updatedAt": 1796978464958,
+      "updatedAt": 1796979635116,
       "status": "active"
     },
     {
@@ -190,7 +190,7 @@
       "gwPoints": 43,
       "gwRank": 6940975,
       "lastGw": 14,
-      "updatedAt": 1796978464958,
+      "updatedAt": 1796979635116,
       "status": "active"
     },
     {
@@ -206,7 +206,7 @@
       "gwPoints": 43,
       "gwRank": 6940975,
       "lastGw": 14,
-      "updatedAt": 1796978464958,
+      "updatedAt": 1796979635116,
       "status": "active"
     },
     {
@@ -222,7 +222,7 @@
       "gwPoints": 53,
       "gwRank": 3485351,
       "lastGw": 14,
-      "updatedAt": 1796978464958,
+      "updatedAt": 1796979635116,
       "status": "active"
     },
     {
@@ -236,9 +236,9 @@
       "overallPoints": 0,
       "overallRank": 0,
       "gwPoints": 0,
-      "gwRank": 11323635,
+      "gwRank": 11323633,
       "lastGw": 14,
-      "updatedAt": 1796978464958,
+      "updatedAt": 1796979635116,
       "status": "active"
     }
   ]
