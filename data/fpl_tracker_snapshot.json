@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797112133756,
+  "timestamp": 1797164849346,
   "trackedAccounts": [
     {
       "email": "michquis@gmail.com",
@@ -10,11 +10,11 @@
       "teamName": "fplhorizon",
       "managerName": "Michael Marquis",
       "overallPoints": 795,
-      "overallRank": 3282891,
+      "overallRank": 3282214,
       "gwPoints": 17,
-      "gwRank": 8648683,
+      "gwRank": 8645883,
       "lastGw": 15,
-      "updatedAt": 1797112133756,
+      "updatedAt": 1797164849346,
       "status": "active"
     },
     {
@@ -26,11 +26,11 @@
       "teamName": "fplform-risky-mode",
       "managerName": "Michael Marquis",
       "overallPoints": 720,
-      "overallRank": 6622352,
+      "overallRank": 6622939,
       "gwPoints": 14,
-      "gwRank": 9776248,
+      "gwRank": 9778474,
       "lastGw": 15,
-      "updatedAt": 1797112133756,
+      "updatedAt": 1797164849346,
       "status": "active"
     },
     {
@@ -42,11 +42,11 @@
       "teamName": "fplform-value-mode",
       "managerName": "Michael Marquis",
       "overallPoints": 758,
-      "overallRank": 4986774,
+      "overallRank": 4986457,
       "gwPoints": 25,
-      "gwRank": 4989009,
+      "gwRank": 4993251,
       "lastGw": 15,
-      "updatedAt": 1797112133756,
+      "updatedAt": 1797164849346,
       "status": "active"
     },
     {
@@ -58,11 +58,11 @@
       "teamName": "eye-test-risky-mode",
       "managerName": "Michael Marquis",
       "overallPoints": 844,
-      "overallRank": 1336320,
+      "overallRank": 1335944,
       "gwPoints": 12,
-      "gwRank": 10095075,
+      "gwRank": 10098341,
       "lastGw": 15,
-      "updatedAt": 1797112133756,
+      "updatedAt": 1797164849346,
       "status": "active"
     },
     {
@@ -74,11 +74,11 @@
       "teamName": "eye-test-value-mode",
       "managerName": "Michael Marquis",
       "overallPoints": 733,
-      "overallRank": 6102974,
+      "overallRank": 6103313,
       "gwPoints": 15,
-      "gwRank": 9492958,
+      "gwRank": 9492900,
       "lastGw": 15,
-      "updatedAt": 1797112133756,
+      "updatedAt": 1797164849346,
       "status": "active"
     },
     {
@@ -90,11 +90,11 @@
       "teamName": "eye-test-safe-mode",
       "managerName": "Abimbola Marquis",
       "overallPoints": 762,
-      "overallRank": 4809902,
+      "overallRank": 4809455,
       "gwPoints": 21,
-      "gwRank": 6818467,
+      "gwRank": 6826643,
       "lastGw": 15,
-      "updatedAt": 1797112133756,
+      "updatedAt": 1797164849346,
       "status": "active"
     },
     {
@@ -106,11 +106,11 @@
       "teamName": "native-risky-mode",
       "managerName": "Michael Marquis",
       "overallPoints": 734,
-      "overallRank": 6047492,
+      "overallRank": 6047861,
       "gwPoints": 17,
-      "gwRank": 8648683,
+      "gwRank": 8645883,
       "lastGw": 15,
-      "updatedAt": 1797112133756,
+      "updatedAt": 1797164849346,
       "status": "active"
     },
     {
@@ -122,11 +122,11 @@
       "teamName": "native-safe-mode",
       "managerName": "Michael Marquis",
       "overallPoints": 742,
-      "overallRank": 5706934,
+      "overallRank": 5707219,
       "gwPoints": 27,
-      "gwRank": 4009908,
+      "gwRank": 4003416,
       "lastGw": 15,
-      "updatedAt": 1797112133756,
+      "updatedAt": 1797164849346,
       "status": "active"
     },
     {
@@ -138,11 +138,11 @@
       "teamName": "native-value-mode",
       "managerName": "Micheal Marquis",
       "overallPoints": 676,
-      "overallRank": 8103545,
+      "overallRank": 8104379,
       "gwPoints": 21,
-      "gwRank": 6818467,
+      "gwRank": 6826643,
       "lastGw": 15,
-      "updatedAt": 1797112133756,
+      "updatedAt": 1797164849346,
       "status": "active"
     },
     {
@@ -154,11 +154,11 @@
       "teamName": "fpl-strategist-s-m",
       "managerName": "Bruce Lancaster",
       "overallPoints": 784,
-      "overallRank": 3768762,
+      "overallRank": 3768177,
       "gwPoints": 19,
-      "gwRank": 7464676,
+      "gwRank": 7475349,
       "lastGw": 15,
-      "updatedAt": 1797112133756,
+      "updatedAt": 1797164849346,
       "status": "active"
     },
     {
@@ -170,11 +170,11 @@
       "teamName": "fpl-optimizer-s-m",
       "managerName": "Michael Marquis",
       "overallPoints": 826,
-      "overallRank": 1956663,
+      "overallRank": 1956252,
       "gwPoints": 36,
-      "gwRank": 1142647,
+      "gwRank": 1139250,
       "lastGw": 15,
-      "updatedAt": 1797112133756,
+      "updatedAt": 1797164849346,
       "status": "active"
     },
     {
@@ -186,11 +186,11 @@
       "teamName": "fpl-optimizer-r-m",
       "managerName": "Michael Marquis",
       "overallPoints": 819,
-      "overallRank": 2227291,
+      "overallRank": 2226701,
       "gwPoints": 36,
-      "gwRank": 1142647,
+      "gwRank": 1139250,
       "lastGw": 15,
-      "updatedAt": 1797112133756,
+      "updatedAt": 1797164849346,
       "status": "active"
     },
     {
@@ -202,11 +202,11 @@
       "teamName": "fpl-horizon-s-m",
       "managerName": "Michael Marquis",
       "overallPoints": 826,
-      "overallRank": 1963123,
+      "overallRank": 1962721,
       "gwPoints": 12,
-      "gwRank": 10095075,
+      "gwRank": 10098342,
       "lastGw": 15,
-      "updatedAt": 1797112133756,
+      "updatedAt": 1797164849346,
       "status": "active"
     },
     {
@@ -218,11 +218,11 @@
       "teamName": "fpl-horizon-r-m",
       "managerName": "Michael Marquis",
       "overallPoints": 795,
-      "overallRank": 3260124,
+      "overallRank": 3259414,
       "gwPoints": 15,
-      "gwRank": 9135985,
+      "gwRank": 9134434,
       "lastGw": 15,
-      "updatedAt": 1797112133756,
+      "updatedAt": 1797164849346,
       "status": "active"
     },
     {
@@ -234,11 +234,11 @@
       "teamName": "Autonomous AI",
       "managerName": "Michael Marquis",
       "overallPoints": 17,
-      "overallRank": 11342536,
+      "overallRank": 11342694,
       "gwPoints": 17,
-      "gwRank": 8330016,
+      "gwRank": 8324572,
       "lastGw": 15,
-      "updatedAt": 1797112133756,
+      "updatedAt": 1797164849346,
       "status": "active"
     }
   ]
