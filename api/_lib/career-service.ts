@@ -159,86 +159,33 @@ export class CareerService {
     const finalStarters = [...xiIds];
     const finalBench = [...benchIds];
     const autoSubs: { outPlayer: string; inPlayer: string; points: number }[] = [];
-    const usedBench = new Set<number>();
 
     const eligibleFlags = finalStarters.map(sid => this.isEligibleForAutoSub(sid, gw, baseData, playerStats));
-    const activeCounts: Record<string, number> = { GKP: 0, DEF: 0, MID: 0, FWD: 0 };
-    let remainingOutfieldDnps = 0;
+    if (!eligibleFlags.some(Boolean)) {
+      return { finalStarters, finalBench, autoSubs };
+    }
 
-    finalStarters.forEach((sid, idx) => {
+    // Track total formation across all 11 XI slots (un-substituted 0-min starters remain on pitch
+    // and still count toward the official FPL min formation: 1 GKP, >= 3 DEF, >= 2 MID, >= 1 FWD).
+    const xiCounts: Record<string, number> = { GKP: 0, DEF: 0, MID: 0, FWD: 0 };
+    finalStarters.forEach(sid => {
       const pos = getPos(sid);
-      if (!eligibleFlags[idx]) {
-        if (activeCounts[pos] !== undefined) activeCounts[pos]++;
-      } else if (pos !== 'GKP') {
-        remainingOutfieldDnps++;
-      }
+      if (xiCounts[pos] !== undefined) xiCounts[pos]++;
     });
 
-    finalStarters.forEach((sid, idx) => {
-      if (!eligibleFlags[idx]) return;
-      const sPos = getPos(sid);
+    const minPos: Record<string, number> = { GKP: 1, DEF: 3, MID: 2, FWD: 1 };
+    const filledDnpIndices = new Set<number>();
 
-      if (sPos === 'GKP') {
-        const subIdx = finalBench.findIndex(bid => {
-          if (usedBench.has(bid)) return false;
-          if (getPos(bid) !== 'GKP') return false;
-          return (playerStats[bid]?.minutes || 0) > 0;
-        });
-        if (subIdx !== -1) {
-          const sub = finalBench[subIdx];
-          usedBench.add(sub);
-          finalStarters[idx] = sub;
-          finalBench[subIdx] = sid;
-          activeCounts.GKP++;
-          const pOut = baseData.players.find((p: any) => p.id === sid);
-          const pIn = baseData.players.find((p: any) => p.id === sub);
-          autoSubs.push({
-            outPlayer: pOut ? pOut.web_name : `Player ${sid}`,
-            inPlayer: pIn ? pIn.web_name : `Player ${sub}`,
-            points: playerStats[sub]?.points || 0
-          });
-        }
-        return;
-      }
-
-      const slotsLeftAfter = Math.max(0, remainingOutfieldDnps - 1);
-      const subIdx = finalBench.findIndex(bid => {
-        if (usedBench.has(bid)) return false;
-        const bPos = getPos(bid);
-        if (bPos === 'GKP') return false;
-        if ((playerStats[bid]?.minutes || 0) <= 0) return false;
-
-        const nextDef = activeCounts.DEF + (bPos === 'DEF' ? 1 : 0);
-        const nextMid = activeCounts.MID + (bPos === 'MID' ? 1 : 0);
-        const nextFwd = activeCounts.FWD + (bPos === 'FWD' ? 1 : 0);
-
-        const needDef = Math.max(0, 3 - nextDef);
-        const needMid = Math.max(0, 2 - nextMid);
-        const needFwd = Math.max(0, 1 - nextFwd);
-        if (needDef + needMid + needFwd > slotsLeftAfter) return false;
-
-        // Also ensure enough playing bench players of required positions remain for later DNPs
-        let remDef = 0, remMid = 0, remFwd = 0;
-        for (const otherId of finalBench) {
-          if (otherId === bid || usedBench.has(otherId)) continue;
-          if ((playerStats[otherId]?.minutes || 0) <= 0) continue;
-          const oPos = getPos(otherId);
-          if (oPos === 'DEF') remDef++;
-          else if (oPos === 'MID') remMid++;
-          else if (oPos === 'FWD') remFwd++;
-        }
-        return remDef >= needDef && remMid >= needMid && remFwd >= needFwd;
-      });
-
-      remainingOutfieldDnps = Math.max(0, remainingOutfieldDnps - 1);
-
-      if (subIdx !== -1) {
-        const sub = finalBench[subIdx];
-        const bPos = getPos(sub);
-        usedBench.add(sub);
-        finalStarters[idx] = sub;
-        finalBench[subIdx] = sid;
-        if (activeCounts[bPos] !== undefined) activeCounts[bPos]++;
+    // 1. Goalkeeper auto-sub first
+    const gkpDnpIdx = finalStarters.findIndex((sid, idx) => eligibleFlags[idx] && getPos(sid) === 'GKP');
+    if (gkpDnpIdx !== -1) {
+      const gkpBenchIdx = finalBench.findIndex(bid => getPos(bid) === 'GKP' && (playerStats[bid]?.minutes || 0) > 0);
+      if (gkpBenchIdx !== -1) {
+        const sid = finalStarters[gkpDnpIdx];
+        const sub = finalBench[gkpBenchIdx];
+        finalStarters[gkpDnpIdx] = sub;
+        finalBench[gkpBenchIdx] = sid;
+        filledDnpIndices.add(gkpDnpIdx);
         const pOut = baseData.players.find((p: any) => p.id === sid);
         const pIn = baseData.players.find((p: any) => p.id === sub);
         autoSubs.push({
@@ -247,7 +194,46 @@ export class CareerService {
           points: playerStats[sub]?.points || 0
         });
       }
-    });
+    }
+
+    // 2. Outfield auto-subs in strict bench priority order (Sub 1 -> Sub 2 -> Sub 3)
+    for (let bIdx = 0; bIdx < finalBench.length; bIdx++) {
+      const bid = finalBench[bIdx];
+      const bPos = getPos(bid);
+      if (bPos === 'GKP') continue;
+      if ((playerStats[bid]?.minutes || 0) <= 0) continue;
+
+      // Prefer replacing an unfilled DNP starter of the same position first (preserves exact formation),
+      // otherwise replace the first unfilled outfield DNP starter whose removal keeps DEF>=3, MID>=2, FWD>=1.
+      let targetIdx = finalStarters.findIndex((sid, idx) =>
+        eligibleFlags[idx] && !filledDnpIndices.has(idx) && getPos(sid) === bPos
+      );
+      if (targetIdx === -1) {
+        targetIdx = finalStarters.findIndex((sid, idx) => {
+          if (!eligibleFlags[idx] || filledDnpIndices.has(idx)) return false;
+          const sPos = getPos(sid);
+          if (sPos === 'GKP') return false;
+          return (xiCounts[sPos] - 1) >= (minPos[sPos] || 0);
+        });
+      }
+
+      if (targetIdx !== -1) {
+        const sid = finalStarters[targetIdx];
+        const sPos = getPos(sid);
+        finalStarters[targetIdx] = bid;
+        finalBench[bIdx] = sid;
+        filledDnpIndices.add(targetIdx);
+        xiCounts[sPos]--;
+        xiCounts[bPos]++;
+        const pOut = baseData.players.find((p: any) => p.id === sid);
+        const pIn = baseData.players.find((p: any) => p.id === bid);
+        autoSubs.push({
+          outPlayer: pOut ? pOut.web_name : `Player ${sid}`,
+          inPlayer: pIn ? pIn.web_name : `Player ${bid}`,
+          points: playerStats[bid]?.points || 0
+        });
+      }
+    }
 
     return { finalStarters, finalBench, autoSubs };
   }
@@ -284,77 +270,57 @@ export class CareerService {
     const eligibleFlags = g.startingXI.map(p => this.isEligibleForAutoSub(p.id, g.gameweek, baseData, stats));
     if (!eligibleFlags.some(Boolean)) return;
 
-    const activeCounts: Record<string, number> = { GKP: 0, DEF: 0, MID: 0, FWD: 0 };
-    let remainingOutfieldDnps = 0;
-    g.startingXI.forEach((p, idx) => {
-      if (!eligibleFlags[idx]) {
-        if (activeCounts[p.position] !== undefined) activeCounts[p.position]++;
-      } else if (p.position !== 'GKP') {
-        remainingOutfieldDnps++;
-      }
+    // Track total formation across all 11 XI slots (un-substituted 0-min starters remain on pitch)
+    const xiCounts: Record<string, number> = { GKP: 0, DEF: 0, MID: 0, FWD: 0 };
+    g.startingXI.forEach(p => {
+      if (xiCounts[p.position] !== undefined) xiCounts[p.position]++;
     });
 
-    const usedBenchIds = new Set<number>();
+    const minPos: Record<string, number> = { GKP: 1, DEF: 3, MID: 2, FWD: 1 };
+    const filledDnpIndices = new Set<number>();
     if (!Array.isArray(g.autoSubs)) g.autoSubs = [];
 
-    g.startingXI.forEach((starter, idx) => {
-      if (!eligibleFlags[idx]) return;
-      const sPos = starter.position;
-
-      if (sPos === 'GKP') {
-        const subIdx = g.bench.findIndex(b => !usedBenchIds.has(b.id) && b.position === 'GKP' && (stats[b.id]?.minutes || 0) > 0);
-        if (subIdx !== -1) {
-          const sub = g.bench[subIdx];
-          usedBenchIds.add(sub.id);
-          const subIn: CareerPlayer = { ...sub, isAutoSubIn: true, isAutoSubOut: false, multiplier: 1 };
-          const subOut: CareerPlayer = { ...starter, isAutoSubOut: true, isAutoSubIn: false, multiplier: 0 };
-          g.startingXI[idx] = subIn;
-          g.bench[subIdx] = subOut;
-          activeCounts.GKP++;
-          g.autoSubs.push({ outPlayer: starter.web_name, inPlayer: sub.web_name, points: sub.points || 0 });
-        }
-        return;
-      }
-
-      const slotsLeftAfter = Math.max(0, remainingOutfieldDnps - 1);
-      const subIdx = g.bench.findIndex(b => {
-        if (usedBenchIds.has(b.id)) return false;
-        if (b.position === 'GKP') return false;
-        if ((stats[b.id]?.minutes || 0) <= 0) return false;
-
-        const nextDef = activeCounts.DEF + (b.position === 'DEF' ? 1 : 0);
-        const nextMid = activeCounts.MID + (b.position === 'MID' ? 1 : 0);
-        const nextFwd = activeCounts.FWD + (b.position === 'FWD' ? 1 : 0);
-
-        const needDef = Math.max(0, 3 - nextDef);
-        const needMid = Math.max(0, 2 - nextMid);
-        const needFwd = Math.max(0, 1 - nextFwd);
-        if (needDef + needMid + needFwd > slotsLeftAfter) return false;
-
-        let remDef = 0, remMid = 0, remFwd = 0;
-        for (const ob of g.bench) {
-          if (ob.id === b.id || usedBenchIds.has(ob.id)) continue;
-          if ((stats[ob.id]?.minutes || 0) <= 0) continue;
-          if (ob.position === 'DEF') remDef++;
-          else if (ob.position === 'MID') remMid++;
-          else if (ob.position === 'FWD') remFwd++;
-        }
-        return remDef >= needDef && remMid >= needMid && remFwd >= needFwd;
-      });
-
-      remainingOutfieldDnps = Math.max(0, remainingOutfieldDnps - 1);
-
-      if (subIdx !== -1) {
-        const sub = g.bench[subIdx];
-        usedBenchIds.add(sub.id);
-        const subIn: CareerPlayer = { ...sub, isAutoSubIn: true, isAutoSubOut: false, multiplier: 1 };
-        const subOut: CareerPlayer = { ...starter, isAutoSubOut: true, isAutoSubIn: false, multiplier: 0 };
-        g.startingXI[idx] = subIn;
-        g.bench[subIdx] = subOut;
-        if (activeCounts[sub.position] !== undefined) activeCounts[sub.position]++;
+    // Goalkeeper auto-sub first
+    const gkpDnpIdx = g.startingXI.findIndex((p, idx) => eligibleFlags[idx] && p.position === 'GKP');
+    if (gkpDnpIdx !== -1) {
+      const gkpBenchIdx = g.bench.findIndex(b => b.position === 'GKP' && (stats[b.id]?.minutes || 0) > 0);
+      if (gkpBenchIdx !== -1) {
+        const starter = g.startingXI[gkpDnpIdx];
+        const sub = g.bench[gkpBenchIdx];
+        g.startingXI[gkpDnpIdx] = { ...sub, isAutoSubIn: true, isAutoSubOut: false, multiplier: 1 };
+        g.bench[gkpBenchIdx] = { ...starter, isAutoSubOut: true, isAutoSubIn: false, multiplier: 0 };
+        filledDnpIndices.add(gkpDnpIdx);
         g.autoSubs.push({ outPlayer: starter.web_name, inPlayer: sub.web_name, points: sub.points || 0 });
       }
-    });
+    }
+
+    // Outfield auto-subs in strict bench priority order (Sub 1 -> Sub 2 -> Sub 3)
+    for (let bIdx = 0; bIdx < g.bench.length; bIdx++) {
+      const sub = g.bench[bIdx];
+      if (sub.position === 'GKP' || sub.isAutoSubOut) continue;
+      if ((stats[sub.id]?.minutes || 0) <= 0) continue;
+
+      let targetIdx = g.startingXI.findIndex((p, idx) =>
+        eligibleFlags[idx] && !filledDnpIndices.has(idx) && p.position === sub.position
+      );
+      if (targetIdx === -1) {
+        targetIdx = g.startingXI.findIndex((p, idx) => {
+          if (!eligibleFlags[idx] || filledDnpIndices.has(idx)) return false;
+          if (p.position === 'GKP') return false;
+          return (xiCounts[p.position] - 1) >= (minPos[p.position] || 0);
+        });
+      }
+
+      if (targetIdx !== -1) {
+        const starter = g.startingXI[targetIdx];
+        g.startingXI[targetIdx] = { ...sub, isAutoSubIn: true, isAutoSubOut: false, multiplier: 1 };
+        g.bench[bIdx] = { ...starter, isAutoSubOut: true, isAutoSubIn: false, multiplier: 0 };
+        filledDnpIndices.add(targetIdx);
+        xiCounts[starter.position]--;
+        xiCounts[sub.position]++;
+        g.autoSubs.push({ outPlayer: starter.web_name, inPlayer: sub.web_name, points: sub.points || 0 });
+      }
+    }
   }
 
   private static async getLiveOrStoredPlayerStats(
@@ -1386,57 +1352,82 @@ export class CareerService {
         b.multiplier = 1;
         benchBoostPts += b.points || 0;
       });
-    } else if (startingXI && startingXI.length > 0 && bench && bench.length > 0) {
-      const usedSubIds = new Set<number>();
-      // Track active playing formation to respect official FPL min 3 DEF & min 1 FWD rules
-      const activeCounts = { GKP: 0, DEF: 0, MID: 0, FWD: 0 };
-      startingXI.forEach((p: any) => {
-        if (!this.isEligibleForAutoSub(p.id, gw, baseData, actualStats)) {
-          const pos = p.position as 'GKP' | 'DEF' | 'MID' | 'FWD';
-          if (activeCounts[pos] !== undefined) activeCounts[pos]++;
-        }
-      });
+    } else if (startingXI && startingXI.length > 0 && bench && bench.length > 0 && !startingXI.some((p: any) => p.isAutoSubIn)) {
+      const eligibleFlags = startingXI.map((p: any) => this.isEligibleForAutoSub(p.id, gw, baseData, actualStats));
+      if (eligibleFlags.some(Boolean)) {
+        // Track total formation across all 11 XI slots (un-substituted 0-min starters remain on pitch
+        // and still satisfy official FPL min formation: 1 GKP, >= 3 DEF, >= 2 MID, >= 1 FWD).
+        const xiCounts: Record<string, number> = { GKP: 0, DEF: 0, MID: 0, FWD: 0 };
+        startingXI.forEach((p: any) => {
+          if (xiCounts[p.position] !== undefined) xiCounts[p.position]++;
+        });
 
-      startingXI.forEach((starter: any) => {
-        if (this.isEligibleForAutoSub(starter.id, gw, baseData, actualStats)) {
-          const sPos = starter.position;
-          const needDef = activeCounts.DEF < 3;
-          const needFwd = activeCounts.FWD < 1;
-          const subIdx = bench.findIndex((b: any) => {
-            if (usedSubIds.has(b.id) || (b.minutes || 0) <= 0) return false;
-            if (sPos === 'GKP') return b.position === 'GKP';
-            if (b.position === 'GKP') return false;
-            if (sPos === 'DEF' && needDef) return b.position === 'DEF';
-            if (sPos === 'FWD' && needFwd) return b.position === 'FWD';
-            return true;
-          });
-          if (subIdx !== -1) {
-            const candidate = bench[subIdx];
-            usedSubIds.add(candidate.id);
-            const cPos = candidate.position as 'GKP' | 'DEF' | 'MID' | 'FWD';
-            if (activeCounts[cPos] !== undefined) activeCounts[cPos]++;
+        const minPos: Record<string, number> = { GKP: 1, DEF: 3, MID: 2, FWD: 1 };
+        const filledDnpIndices = new Set<number>();
+
+        // 1. Goalkeeper auto-sub first
+        const gkpDnpIdx = startingXI.findIndex((p: any, idx: number) => eligibleFlags[idx] && p.position === 'GKP');
+        if (gkpDnpIdx !== -1) {
+          const gkpBenchIdx = bench.findIndex((b: any) => b.position === 'GKP' && (b.minutes || 0) > 0);
+          if (gkpBenchIdx !== -1) {
+            const starter = startingXI[gkpDnpIdx];
+            const sub = bench[gkpBenchIdx];
+            startingXI[gkpDnpIdx] = { ...sub, isAutoSubIn: true, isAutoSubOut: false, multiplier: 1 };
+            bench[gkpBenchIdx] = { ...starter, isAutoSubOut: true, isAutoSubIn: false, multiplier: 0 };
+            filledDnpIndices.add(gkpDnpIdx);
             autoSubs.push({
               outPlayer: starter.name || starter.web_name,
-              inPlayer: candidate.name || candidate.web_name,
-              points: candidate.points || 0
+              inPlayer: sub.name || sub.web_name,
+              points: sub.points || 0
             });
           }
         }
-      });
+
+        // 2. Outfield auto-subs in strict bench priority order (Sub 1 -> Sub 2 -> Sub 3)
+        for (let bIdx = 0; bIdx < bench.length; bIdx++) {
+          const sub = bench[bIdx];
+          if (sub.position === 'GKP' || sub.isAutoSubOut) continue;
+          if ((sub.minutes || 0) <= 0) continue;
+
+          let targetIdx = startingXI.findIndex((p: any, idx: number) =>
+            eligibleFlags[idx] && !filledDnpIndices.has(idx) && p.position === sub.position
+          );
+          if (targetIdx === -1) {
+            targetIdx = startingXI.findIndex((p: any, idx: number) => {
+              if (!eligibleFlags[idx] || filledDnpIndices.has(idx)) return false;
+              if (p.position === 'GKP') return false;
+              return (xiCounts[p.position] - 1) >= (minPos[p.position] || 0);
+            });
+          }
+
+          if (targetIdx !== -1) {
+            const starter = startingXI[targetIdx];
+            startingXI[targetIdx] = { ...sub, isAutoSubIn: true, isAutoSubOut: false, multiplier: 1 };
+            bench[bIdx] = { ...starter, isAutoSubOut: true, isAutoSubIn: false, multiplier: 0 };
+            filledDnpIndices.add(targetIdx);
+            xiCounts[starter.position]--;
+            xiCounts[sub.position]++;
+            autoSubs.push({
+              outPlayer: starter.name || starter.web_name,
+              inPlayer: sub.name || sub.web_name,
+              points: sub.points || 0
+            });
+          }
+        }
+      }
     }
 
-    const gwFixtures = Array.isArray(baseData?.fixtures)
-      ? baseData.fixtures.filter((f: any) => f.event === gw)
-      : [];
+    const gwEvent = Array.isArray(baseData?.events)
+      ? baseData.events.find((e: any) => e.id === gw)
+      : null;
     const isGwFinalized =
       gw < (baseData?.currentEventId || 1) ||
-      (gwFixtures.length > 0 && gwFixtures.every((f: any) => Boolean(f.finished)));
+      Boolean(gwEvent?.finished && gwEvent?.data_checked);
 
     const starterPointsSum = startingXI && startingXI.length > 0
       ? startingXI.reduce((sum: number, p: any) => sum + (p.points || 0) * (p.multiplier || 1), 0)
       : 0;
-    const autoSubPts = autoSubs.reduce((sum, a) => sum + a.points, 0);
-    const liveStartersGross = starterPointsSum + (isBenchBoost ? benchBoostPts : autoSubPts);
+    const liveStartersGross = starterPointsSum + (isBenchBoost ? benchBoostPts : 0);
 
     let humanGross = userGwRecord ? (typeof userGwRecord.points === 'number' ? userGwRecord.points : aiNetPoints) : aiNetPoints;
     if (isGwFinalized && userGwRecord && typeof userGwRecord.points === 'number') {

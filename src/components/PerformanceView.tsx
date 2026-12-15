@@ -83,60 +83,65 @@ export const PerformanceView = ({ history, fetchLivePoints, reconcileUserSquad, 
     }
 
     const benchPlayers = snapshot.benchPlayers || [];
-    const usedBenchIds = new Set<number>();
+    const minPos: Record<string, number> = { GKP: 1, DEF: 3, MID: 2, FWD: 1 };
+    const xiCounts: Record<string, number> = { GKP: 0, DEF: 0, MID: 0, FWD: 0 };
 
-    // Track active (playing) formation counts to strictly enforce official FPL min 3 DEF, 2 MID, 1 FWD rules
-    const activeCounts: Record<string, number> = { GKP: 0, DEF: 0, MID: 0, FWD: 0 };
+    const getPos = (id: number) => players.find((p: any) => p.id === id)?.position || 'MID';
     const isDnp = (id: number) => {
       const pd = actualScores[gwId][id];
       return Boolean(pd && pd.finished && pd.minutes === 0);
     };
-    let remOutfieldDnps = 0;
-    playerIds.forEach((id: number) => {
-      const orig = players.find((p: any) => p.id === id);
-      const pos = orig?.position || 'MID';
-      if (!isDnp(id)) {
-        if (activeCounts[pos] !== undefined) activeCounts[pos]++;
-      } else if (pos !== 'GKP') {
-        remOutfieldDnps++;
-      }
+
+    const effectiveIds = [...playerIds];
+    const eligibleFlags = effectiveIds.map(id => isDnp(id));
+    effectiveIds.forEach(id => {
+      const pos = getPos(id);
+      if (xiCounts[pos] !== undefined) xiCounts[pos]++;
     });
 
-    playerIds.forEach((id: number) => {
-      const pData = actualScores[gwId][id];
-      if (pData !== undefined) {
-        // Official FPL Auto-sub Rule:
-        // Only substitute out if fixture has FINISHED and minutes === 0, while keeping >= 3 DEF, >= 2 MID, >= 1 FWD
-        if (pData.finished && pData.minutes === 0 && benchPlayers.length > 0) {
-          const originalPlayer = players.find((p: any) => p.id === id);
-          const sPos = originalPlayer?.position || 'MID';
-          const slotsLeftAfter = sPos === 'GKP' ? 0 : Math.max(0, remOutfieldDnps - 1);
-          const sub = benchPlayers.find((b: any) => {
-            if (usedBenchIds.has(b.id)) return false;
-            const bStats = actualScores[gwId][b.id];
-            if (!bStats || bStats.minutes <= 0) return false;
-            if (sPos === 'GKP') return b.position === 'GKP';
-            if (b.position === 'GKP') return false;
-            const nextDef = activeCounts.DEF + (b.position === 'DEF' ? 1 : 0);
-            const nextMid = activeCounts.MID + (b.position === 'MID' ? 1 : 0);
-            const nextFwd = activeCounts.FWD + (b.position === 'FWD' ? 1 : 0);
-            const needDef = Math.max(0, 3 - nextDef);
-            const needMid = Math.max(0, 2 - nextMid);
-            const needFwd = Math.max(0, 1 - nextFwd);
-            return needDef + needMid + needFwd <= slotsLeftAfter;
-          });
-          if (sPos !== 'GKP') remOutfieldDnps = Math.max(0, remOutfieldDnps - 1);
+    if (eligibleFlags.some(Boolean) && benchPlayers.length > 0) {
+      const filledDnpIndices = new Set<number>();
 
-          if (sub && actualScores[gwId][sub.id] && actualScores[gwId][sub.id].minutes > 0) {
-            usedBenchIds.add(sub.id);
-            if (activeCounts[sub.position] !== undefined) activeCounts[sub.position]++;
-            const subData = actualScores[gwId][sub.id];
-            total += subData.points;
-            if (id === activeCaptainId) total += subData.points;
-            return;
-          }
+      // 1. GKP auto-sub first
+      const gkpDnpIdx = effectiveIds.findIndex((id, idx) => eligibleFlags[idx] && getPos(id) === 'GKP');
+      if (gkpDnpIdx !== -1) {
+        const gkpSub = benchPlayers.find((b: any) => b.position === 'GKP' && (actualScores[gwId][b.id]?.minutes || 0) > 0);
+        if (gkpSub) {
+          effectiveIds[gkpDnpIdx] = gkpSub.id;
+          filledDnpIndices.add(gkpDnpIdx);
+        }
+      }
+
+      // 2. Outfield auto-subs in strict bench priority order (Sub 1 -> Sub 2 -> Sub 3)
+      for (const b of benchPlayers) {
+        if (b.position === 'GKP') continue;
+        if ((actualScores[gwId][b.id]?.minutes || 0) <= 0) continue;
+
+        let targetIdx = effectiveIds.findIndex((id, idx) =>
+          eligibleFlags[idx] && !filledDnpIndices.has(idx) && getPos(id) === b.position
+        );
+        if (targetIdx === -1) {
+          targetIdx = effectiveIds.findIndex((id, idx) => {
+            if (!eligibleFlags[idx] || filledDnpIndices.has(idx)) return false;
+            const sPos = getPos(id);
+            if (sPos === 'GKP') return false;
+            return (xiCounts[sPos] - 1) >= (minPos[sPos] || 0);
+          });
         }
 
+        if (targetIdx !== -1) {
+          const sPos = getPos(effectiveIds[targetIdx]);
+          effectiveIds[targetIdx] = b.id;
+          filledDnpIndices.add(targetIdx);
+          xiCounts[sPos]--;
+          xiCounts[b.position]++;
+        }
+      }
+    }
+
+    effectiveIds.forEach((id: number) => {
+      const pData = actualScores[gwId][id];
+      if (pData !== undefined) {
         total += pData.points;
         if (id === activeCaptainId) total += pData.points; // Active Captain gets double
       }
