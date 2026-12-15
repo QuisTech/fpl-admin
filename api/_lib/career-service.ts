@@ -140,6 +140,223 @@ export class CareerService {
     return teamFixtures.every((f: any) => Boolean(f.finished || f.finished_provisional));
   }
 
+  /**
+   * Official FPL formation-legal auto-substitution resolver (ID-based).
+   * Strictly enforces: 1 GKP, >= 3 DEF, >= 2 MID, >= 1 FWD, and only swaps in bench players with minutes > 0.
+   */
+  private static resolveOfficialAutoSubs(
+    xiIds: number[],
+    benchIds: number[],
+    getPos: (id: number) => string,
+    gw: number,
+    baseData: any,
+    playerStats: Record<number, { points: number; minutes: number; canAutoSubOut?: boolean }>
+  ): {
+    finalStarters: number[];
+    finalBench: number[];
+    autoSubs: { outPlayer: string; inPlayer: string; points: number }[];
+  } {
+    const finalStarters = [...xiIds];
+    const finalBench = [...benchIds];
+    const autoSubs: { outPlayer: string; inPlayer: string; points: number }[] = [];
+    const usedBench = new Set<number>();
+
+    const eligibleFlags = finalStarters.map(sid => this.isEligibleForAutoSub(sid, gw, baseData, playerStats));
+    const activeCounts: Record<string, number> = { GKP: 0, DEF: 0, MID: 0, FWD: 0 };
+    let remainingOutfieldDnps = 0;
+
+    finalStarters.forEach((sid, idx) => {
+      const pos = getPos(sid);
+      if (!eligibleFlags[idx]) {
+        if (activeCounts[pos] !== undefined) activeCounts[pos]++;
+      } else if (pos !== 'GKP') {
+        remainingOutfieldDnps++;
+      }
+    });
+
+    finalStarters.forEach((sid, idx) => {
+      if (!eligibleFlags[idx]) return;
+      const sPos = getPos(sid);
+
+      if (sPos === 'GKP') {
+        const subIdx = finalBench.findIndex(bid => {
+          if (usedBench.has(bid)) return false;
+          if (getPos(bid) !== 'GKP') return false;
+          return (playerStats[bid]?.minutes || 0) > 0;
+        });
+        if (subIdx !== -1) {
+          const sub = finalBench[subIdx];
+          usedBench.add(sub);
+          finalStarters[idx] = sub;
+          finalBench[subIdx] = sid;
+          activeCounts.GKP++;
+          const pOut = baseData.players.find((p: any) => p.id === sid);
+          const pIn = baseData.players.find((p: any) => p.id === sub);
+          autoSubs.push({
+            outPlayer: pOut ? pOut.web_name : `Player ${sid}`,
+            inPlayer: pIn ? pIn.web_name : `Player ${sub}`,
+            points: playerStats[sub]?.points || 0
+          });
+        }
+        return;
+      }
+
+      const slotsLeftAfter = Math.max(0, remainingOutfieldDnps - 1);
+      const subIdx = finalBench.findIndex(bid => {
+        if (usedBench.has(bid)) return false;
+        const bPos = getPos(bid);
+        if (bPos === 'GKP') return false;
+        if ((playerStats[bid]?.minutes || 0) <= 0) return false;
+
+        const nextDef = activeCounts.DEF + (bPos === 'DEF' ? 1 : 0);
+        const nextMid = activeCounts.MID + (bPos === 'MID' ? 1 : 0);
+        const nextFwd = activeCounts.FWD + (bPos === 'FWD' ? 1 : 0);
+
+        const needDef = Math.max(0, 3 - nextDef);
+        const needMid = Math.max(0, 2 - nextMid);
+        const needFwd = Math.max(0, 1 - nextFwd);
+        if (needDef + needMid + needFwd > slotsLeftAfter) return false;
+
+        // Also ensure enough playing bench players of required positions remain for later DNPs
+        let remDef = 0, remMid = 0, remFwd = 0;
+        for (const otherId of finalBench) {
+          if (otherId === bid || usedBench.has(otherId)) continue;
+          if ((playerStats[otherId]?.minutes || 0) <= 0) continue;
+          const oPos = getPos(otherId);
+          if (oPos === 'DEF') remDef++;
+          else if (oPos === 'MID') remMid++;
+          else if (oPos === 'FWD') remFwd++;
+        }
+        return remDef >= needDef && remMid >= needMid && remFwd >= needFwd;
+      });
+
+      remainingOutfieldDnps = Math.max(0, remainingOutfieldDnps - 1);
+
+      if (subIdx !== -1) {
+        const sub = finalBench[subIdx];
+        const bPos = getPos(sub);
+        usedBench.add(sub);
+        finalStarters[idx] = sub;
+        finalBench[subIdx] = sid;
+        if (activeCounts[bPos] !== undefined) activeCounts[bPos]++;
+        const pOut = baseData.players.find((p: any) => p.id === sid);
+        const pIn = baseData.players.find((p: any) => p.id === sub);
+        autoSubs.push({
+          outPlayer: pOut ? pOut.web_name : `Player ${sid}`,
+          inPlayer: pIn ? pIn.web_name : `Player ${sub}`,
+          points: playerStats[sub]?.points || 0
+        });
+      }
+    });
+
+    return { finalStarters, finalBench, autoSubs };
+  }
+
+  /**
+   * Applies official FPL formation-legal auto-subs and VC promotion to a locked Frozen CareerGameweek
+   * once matchday fixtures finish (strictly enforcing 1 GKP, >= 3 DEF, >= 2 MID, >= 1 FWD).
+   */
+  private static applyOfficialAutoSubsToFrozenGw(
+    g: CareerGameweek,
+    baseData: any,
+    stats: Record<number, { points: number; minutes: number; canAutoSubOut?: boolean }>
+  ): void {
+    if (!g.startingXI || g.startingXI.length === 0 || !g.bench || g.bench.length === 0) return;
+
+    // 1. Vice-captain promotion if captain finished with 0 mins and VC featured
+    if (
+      g.captain &&
+      g.viceCaptain &&
+      this.isEligibleForAutoSub(g.captain.id, g.gameweek, baseData, stats) &&
+      (stats[g.viceCaptain.id]?.minutes || 0) > 0
+    ) {
+      const capSlot = g.startingXI.find(p => p.id === g.captain.id);
+      const vcSlot = g.startingXI.find(p => p.id === g.viceCaptain.id);
+      if (capSlot && vcSlot && vcSlot.multiplier < 2) {
+        const capMult = capSlot.multiplier || 2;
+        capSlot.multiplier = 1;
+        vcSlot.multiplier = capMult;
+        g.activeCaptain = { ...vcSlot, isCaptain: true, multiplier: capMult };
+      }
+    }
+
+    // 2. Check if any starter is eligible for auto-sub out
+    const eligibleFlags = g.startingXI.map(p => this.isEligibleForAutoSub(p.id, g.gameweek, baseData, stats));
+    if (!eligibleFlags.some(Boolean)) return;
+
+    const activeCounts: Record<string, number> = { GKP: 0, DEF: 0, MID: 0, FWD: 0 };
+    let remainingOutfieldDnps = 0;
+    g.startingXI.forEach((p, idx) => {
+      if (!eligibleFlags[idx]) {
+        if (activeCounts[p.position] !== undefined) activeCounts[p.position]++;
+      } else if (p.position !== 'GKP') {
+        remainingOutfieldDnps++;
+      }
+    });
+
+    const usedBenchIds = new Set<number>();
+    if (!Array.isArray(g.autoSubs)) g.autoSubs = [];
+
+    g.startingXI.forEach((starter, idx) => {
+      if (!eligibleFlags[idx]) return;
+      const sPos = starter.position;
+
+      if (sPos === 'GKP') {
+        const subIdx = g.bench.findIndex(b => !usedBenchIds.has(b.id) && b.position === 'GKP' && (stats[b.id]?.minutes || 0) > 0);
+        if (subIdx !== -1) {
+          const sub = g.bench[subIdx];
+          usedBenchIds.add(sub.id);
+          const subIn: CareerPlayer = { ...sub, isAutoSubIn: true, isAutoSubOut: false, multiplier: 1 };
+          const subOut: CareerPlayer = { ...starter, isAutoSubOut: true, isAutoSubIn: false, multiplier: 0 };
+          g.startingXI[idx] = subIn;
+          g.bench[subIdx] = subOut;
+          activeCounts.GKP++;
+          g.autoSubs.push({ outPlayer: starter.web_name, inPlayer: sub.web_name, points: sub.points || 0 });
+        }
+        return;
+      }
+
+      const slotsLeftAfter = Math.max(0, remainingOutfieldDnps - 1);
+      const subIdx = g.bench.findIndex(b => {
+        if (usedBenchIds.has(b.id)) return false;
+        if (b.position === 'GKP') return false;
+        if ((stats[b.id]?.minutes || 0) <= 0) return false;
+
+        const nextDef = activeCounts.DEF + (b.position === 'DEF' ? 1 : 0);
+        const nextMid = activeCounts.MID + (b.position === 'MID' ? 1 : 0);
+        const nextFwd = activeCounts.FWD + (b.position === 'FWD' ? 1 : 0);
+
+        const needDef = Math.max(0, 3 - nextDef);
+        const needMid = Math.max(0, 2 - nextMid);
+        const needFwd = Math.max(0, 1 - nextFwd);
+        if (needDef + needMid + needFwd > slotsLeftAfter) return false;
+
+        let remDef = 0, remMid = 0, remFwd = 0;
+        for (const ob of g.bench) {
+          if (ob.id === b.id || usedBenchIds.has(ob.id)) continue;
+          if ((stats[ob.id]?.minutes || 0) <= 0) continue;
+          if (ob.position === 'DEF') remDef++;
+          else if (ob.position === 'MID') remMid++;
+          else if (ob.position === 'FWD') remFwd++;
+        }
+        return remDef >= needDef && remMid >= needMid && remFwd >= needFwd;
+      });
+
+      remainingOutfieldDnps = Math.max(0, remainingOutfieldDnps - 1);
+
+      if (subIdx !== -1) {
+        const sub = g.bench[subIdx];
+        usedBenchIds.add(sub.id);
+        const subIn: CareerPlayer = { ...sub, isAutoSubIn: true, isAutoSubOut: false, multiplier: 1 };
+        const subOut: CareerPlayer = { ...starter, isAutoSubOut: true, isAutoSubIn: false, multiplier: 0 };
+        g.startingXI[idx] = subIn;
+        g.bench[subIdx] = subOut;
+        if (activeCounts[sub.position] !== undefined) activeCounts[sub.position]++;
+        g.autoSubs.push({ outPlayer: starter.web_name, inPlayer: sub.web_name, points: sub.points || 0 });
+      }
+    });
+  }
+
   private static async getLiveOrStoredPlayerStats(
     gw: number,
     currentEventId?: number
@@ -606,6 +823,8 @@ export class CareerService {
             g.activeCaptain.minutes = stats[g.activeCaptain.id].minutes;
           }
           if (hasStats) {
+            this.applyOfficialAutoSubsToFrozenGw(g, baseData, stats);
+            gross = g.startingXI.reduce((sum, p) => sum + (p.points || 0) * (p.multiplier || 1), 0);
             g.grossPoints = gross;
             g.netPoints = gross - (g.hitCostPoints || 0);
             if (g.decisionLog && g.activeCaptain) {
@@ -782,42 +1001,15 @@ export class CareerService {
 
       const { captain, viceCaptain } = solveCaptain(oracle, gw, xiIds, params);
 
-      // Auto-substitutions calculation: Under official FPL rules, auto-sub ONLY triggers if starter played 0 minutes
-      const autoSubs: { outPlayer: string; inPlayer: string; points: number }[] = [];
-      const finalStarters = [...xiIds];
-      const finalBench = [...benchIds];
-      const usedBench = new Set<number>();
-
-      finalStarters.forEach((sid, idx) => {
-        // Auto-sub only triggers if starter played 0 minutes AND their GW fixture has finished
-        if (this.isEligibleForAutoSub(sid, gw, baseData, playerStats)) {
-          const sPos = oracle.getPosition(sid);
-          const subIdx = finalBench.findIndex(bid => {
-            if (usedBench.has(bid)) return false;
-            const bPos = oracle.getPosition(bid);
-            if (sPos === 'GKP') return bPos === 'GKP';
-            return bPos !== 'GKP';
-          });
-
-          if (subIdx !== -1) {
-            const sub = finalBench[subIdx];
-            const subStats = playerStats[sub] ?? { points: 0, minutes: 0 };
-            // Bench sub must have featured (minutes > 0)
-            if (subStats.minutes > 0) {
-              usedBench.add(sub);
-              finalStarters[idx] = sub;
-              finalBench[subIdx] = sid; // Starter who sat out moves to bench!
-              const pOut = baseData.players.find((p: any) => p.id === sid);
-              const pIn = baseData.players.find((p: any) => p.id === sub);
-              autoSubs.push({
-                outPlayer: pOut ? pOut.web_name : `Player ${sid}`,
-                inPlayer: pIn ? pIn.web_name : `Player ${sub}`,
-                points: subStats.points
-              });
-            }
-          }
-        }
-      });
+      // Auto-substitutions calculation: Official FPL rules (min 3 DEF, min 2 MID, min 1 FWD, 1 GKP)
+      const { finalStarters, finalBench, autoSubs } = this.resolveOfficialAutoSubs(
+        xiIds,
+        benchIds,
+        (id) => oracle.getPosition(id),
+        gw,
+        baseData,
+        playerStats
+      );
 
       // Active captain check: if captain played 0 minutes, pass to vice-captain if vice-captain played > 0 minutes
       let activeCapId = captain;
@@ -1478,6 +1670,8 @@ export class CareerService {
             g.activeCaptain.minutes = stats[g.activeCaptain.id].minutes;
           }
           if (hasStats) {
+            this.applyOfficialAutoSubsToFrozenGw(g, baseData, stats);
+            gross = g.startingXI.reduce((sum, p) => sum + (p.points || 0) * (p.multiplier || 1), 0);
             g.grossPoints = gross;
             g.netPoints = gross - (g.hitCostPoints || 0);
           }
@@ -1715,40 +1909,15 @@ export class CareerService {
       const benchIds = this.orderBenchIds(rawBenchIds, oracle, gw);
       const { captain, viceCaptain } = solveCaptain(oracle, gw, xiIds, params);
 
-      // Auto-subs: Under official FPL rules, auto-sub ONLY triggers if starter played 0 minutes
-      const autoSubs: { outPlayer: string; inPlayer: string; points: number }[] = [];
-      const finalStarters = [...xiIds];
-      const finalBench = [...benchIds];
-      const usedBench = new Set<number>();
-
-      finalStarters.forEach((sid, idx) => {
-        if (this.isEligibleForAutoSub(sid, gw, baseData, playerStats)) {
-          const sPos = oracle.getPosition(sid);
-          const subIdx = finalBench.findIndex(bid => {
-            if (usedBench.has(bid)) return false;
-            const bPos = oracle.getPosition(bid);
-            if (sPos === 'GKP') return bPos === 'GKP';
-            return bPos !== 'GKP';
-          });
-
-          if (subIdx !== -1) {
-            const sub = finalBench[subIdx];
-            const subStats = playerStats[sub] ?? { points: 0, minutes: 0 };
-            if (subStats.minutes > 0) {
-              usedBench.add(sub);
-              finalStarters[idx] = sub;
-              finalBench[subIdx] = sid; // Starter who sat out moves to bench!
-              const pOut = baseData.players.find((p: any) => p.id === sid);
-              const pIn = baseData.players.find((p: any) => p.id === sub);
-              autoSubs.push({
-                outPlayer: pOut ? pOut.web_name : `Player ${sid}`,
-                inPlayer: pIn ? pIn.web_name : `Player ${sub}`,
-                points: subStats.points
-              });
-            }
-          }
-        }
-      });
+      // Auto-subs: Official FPL rules (min 3 DEF, min 2 MID, min 1 FWD, 1 GKP)
+      const { finalStarters, finalBench, autoSubs } = this.resolveOfficialAutoSubs(
+        xiIds,
+        benchIds,
+        (id) => oracle.getPosition(id),
+        gw,
+        baseData,
+        playerStats
+      );
 
       let activeCapId = captain;
       const vcStats = playerStats[viceCaptain] ?? { points: 0, minutes: 0 };
