@@ -8763,7 +8763,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 8,
         "cumulativeAlphaDelta": 20,
         "startingXI": [
@@ -9035,21 +9035,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -17817,7 +17806,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 8,
         "cumulativeAlphaDelta": 20,
         "startingXI": [
@@ -18089,21 +18078,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -26879,7 +26857,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 7,
         "cumulativeAlphaDelta": 2,
         "startingXI": [
@@ -27151,21 +27129,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -35941,7 +35908,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 7,
         "cumulativeAlphaDelta": 2,
         "startingXI": [
@@ -36213,21 +36180,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -45009,7 +44965,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": -8,
         "cumulativeAlphaDelta": -53,
         "startingXI": [
@@ -45281,21 +45237,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -54077,7 +54022,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": -8,
         "cumulativeAlphaDelta": -53,
         "startingXI": [
@@ -54349,21 +54294,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -63147,7 +63081,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": -8,
         "cumulativeAlphaDelta": -57,
         "startingXI": [
@@ -63419,21 +63353,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -72217,7 +72140,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": -8,
         "cumulativeAlphaDelta": -57,
         "startingXI": [
@@ -72489,21 +72412,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -81271,7 +81183,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 8,
         "cumulativeAlphaDelta": 20,
         "startingXI": [
@@ -81543,21 +81455,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -90325,7 +90226,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 8,
         "cumulativeAlphaDelta": 20,
         "startingXI": [
@@ -90597,21 +90498,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -99404,7 +99294,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 15,
         "cumulativeAlphaDelta": 18,
         "startingXI": [
@@ -99676,21 +99566,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -108483,7 +108362,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 15,
         "cumulativeAlphaDelta": 18,
         "startingXI": [
@@ -108755,21 +108634,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -117513,7 +117381,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 11,
         "cumulativeAlphaDelta": 110,
         "startingXI": [
@@ -117785,21 +117653,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -126543,7 +126400,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 11,
         "cumulativeAlphaDelta": 110,
         "startingXI": [
@@ -126815,21 +126672,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -135597,7 +135443,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 6,
         "cumulativeAlphaDelta": 90,
         "startingXI": [
@@ -135869,21 +135715,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -144651,7 +144486,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 6,
         "cumulativeAlphaDelta": 90,
         "startingXI": [
@@ -144923,21 +144758,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -153694,7 +153518,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 4,
         "cumulativeAlphaDelta": -16,
         "startingXI": [
@@ -153966,21 +153790,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -162737,7 +162550,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 4,
         "cumulativeAlphaDelta": -16,
         "startingXI": [
@@ -163009,21 +162822,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -171794,7 +171596,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": -1,
         "cumulativeAlphaDelta": -55,
         "startingXI": [
@@ -172066,21 +171868,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -180851,7 +180642,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": -1,
         "cumulativeAlphaDelta": -55,
         "startingXI": [
@@ -181123,21 +180914,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -189881,7 +189661,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 11,
         "cumulativeAlphaDelta": 110,
         "startingXI": [
@@ -190153,21 +189933,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -198911,7 +198680,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 11,
         "cumulativeAlphaDelta": 110,
         "startingXI": [
@@ -199183,21 +198952,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -207955,7 +207713,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 6,
         "cumulativeAlphaDelta": 10,
         "startingXI": [
@@ -208227,21 +207985,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -216999,7 +216746,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 6,
         "cumulativeAlphaDelta": 10,
         "startingXI": [
@@ -217271,21 +217018,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -226135,7 +225871,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 21,
         "cumulativeAlphaDelta": -30,
         "startingXI": [
@@ -226407,21 +226143,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -235271,7 +234996,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 21,
         "cumulativeAlphaDelta": -30,
         "startingXI": [
@@ -235543,21 +235268,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -244399,7 +244113,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 0,
         "cumulativeAlphaDelta": -71,
         "startingXI": [
@@ -244671,21 +244385,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -253527,7 +253230,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 0,
         "cumulativeAlphaDelta": -71,
         "startingXI": [
@@ -253799,21 +253502,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -262673,7 +262365,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 5,
         "cumulativeAlphaDelta": -48,
         "startingXI": [
@@ -262945,21 +262637,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -271819,7 +271500,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 5,
         "cumulativeAlphaDelta": -48,
         "startingXI": [
@@ -272091,21 +271772,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -280972,7 +280642,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 5,
         "cumulativeAlphaDelta": -46,
         "startingXI": [
@@ -281244,21 +280914,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -290125,7 +289784,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 5,
         "cumulativeAlphaDelta": -46,
         "startingXI": [
@@ -290397,21 +290056,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -299261,7 +298909,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 21,
         "cumulativeAlphaDelta": -30,
         "startingXI": [
@@ -299533,21 +299181,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -308397,7 +308034,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 21,
         "cumulativeAlphaDelta": -30,
         "startingXI": [
@@ -308669,21 +308306,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -317524,7 +317150,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 3,
         "cumulativeAlphaDelta": -46,
         "startingXI": [
@@ -317796,21 +317422,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ],
@@ -326651,7 +326266,7 @@
         "grossPoints": 53,
         "netPoints": 53,
         "cumulativePoints": 831,
-        "overallRank": 3609720,
+        "overallRank": 3264025,
         "alphaDelta": 3,
         "cumulativeAlphaDelta": -46,
         "startingXI": [
@@ -326923,21 +326538,10 @@
         "bankDisplay": "£0.0m",
         "squadValueDisplay": "£103.2m",
         "teamValueDisplay": "£103.2m",
-        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×). Auto-sub: Davis (+1 pts), Rogers (+10 pts).",
-        "autoSubs": [
-          {
-            "outPlayer": "Van Hecke",
-            "inPlayer": "Davis",
-            "points": 1
-          },
-          {
-            "outPlayer": "Ajer",
-            "inPlayer": "Rogers",
-            "points": 10
-          }
-        ],
+        "decisionLog": "Real Transfer: Konsa (DEF) → Virgil (DEF). Captain: Haaland (2×).",
+        "autoSubs": [],
         "activeChip": null,
-        "isFinalized": false
+        "isFinalized": true
       }
     }
   ]
