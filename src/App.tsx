@@ -14,6 +14,7 @@ import { PerformanceView } from './components/PerformanceView';
 import { BacktestDashboard } from './components/BacktestDashboard';
 import { CareerModeView } from './components/CareerModeView';
 import { FixtureList } from './components/FixtureList';
+import { CoreVariantsCard } from './components/CoreVariantsCard';
 import { OptimizerPositioning } from './components/OptimizerPositioning';
 import { AuthModal } from './components/AuthModal';
 import { AIAgentView } from './components/AIAgentView';
@@ -313,6 +314,8 @@ function FPLApp() {
             </div>
           </div>
           
+          <CoreVariantsCard data={data} syncedData={syncedData} />
+
           <FixtureList data={data} />
         </div>
       </div>

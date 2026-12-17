@@ -8,7 +8,7 @@ import {
   FPLPlayer, FPLTeam, FPLFixture, ScoredPlayer, 
   FPLPlayerSchema, FPLTeamSchema, FPLFixtureSchema,
   RecommendationResponse, TeamSyncResponse, TransferRecommendation, ChipAdvice, PlayerDistribution,
-  EntryHistory, ManagerInfo
+  EntryHistory, ManagerInfo, CoreVariantPlayer, CoreVariantsRadar
 } from './_lib/types.js';
 import { OracleFactory, XPOracle, CSVOracle } from './_lib/ingestion.js';
 import { getParamsForRiskMode } from './_lib/projection.js';
@@ -881,6 +881,82 @@ export class FPLService {
 
     const totalXpWithCaptain = Math.round((startingXI.reduce((sum, p) => sum + (p.xP || 0), 0) + (captain?.xP || 0)) * 10) / 10;
 
+    // Build live Core & Swappable Variants Radar (Shared Anchor + Top 1k Crowd + AI Forward xP + Early Next-Core <15% EO)
+    const xp5Ranked = scored
+      .map(p => {
+        let xp5 = 0;
+        for (let step = 0; step < 5; step++) {
+          xp5 += oracle.getXP(p.id, nextEventId + step);
+        }
+        return { p, xp5: Math.round(xp5 * 10) / 10 };
+      })
+      .sort((a, b) => b.xp5 - a.xp5);
+
+    const toCorePlayer = (entry: { p: ScoredPlayer; xp5: number }, rank: number): CoreVariantPlayer => ({
+      id: entry.p.id,
+      web_name: entry.p.web_name,
+      position: entry.p.position,
+      team_short_name: entry.p.team_short_name,
+      now_cost: entry.p.now_cost,
+      xP: Math.round((entry.p.xP || 0) * 10) / 10,
+      xp5: entry.xp5,
+      eo: Math.round((entry.p.eo || 0) * 10) / 10,
+      ownership: Math.round((parseFloat(entry.p.selected_by_percent || '0') || entry.p.ownership || 0) * 10) / 10,
+      overallXpRank: rank,
+      status: entry.p.status,
+      chance: entry.p.chance_of_playing_next_round
+    });
+
+    const rankedCoreList: CoreVariantPlayer[] = xp5Ranked.map((entry, idx) => toCorePlayer(entry, idx + 1));
+    const healthyCoreList = rankedCoreList.filter(p => p.status !== 'd' && (p.chance === null || p.chance === undefined || p.chance >= 85));
+
+    // 1. Shared Anchor (top 4 healthy high-EO outfielders in top 45 5-GW xP + top healthy high-EO GKP)
+    const sharedAnchor: CoreVariantPlayer[] = [];
+    const anchorOutfield = healthyCoreList
+      .filter(p => p.position !== 'GKP' && p.overallXpRank <= 45 && p.eo >= 40)
+      .sort((a, b) => b.eo - a.eo)
+      .slice(0, 4);
+    sharedAnchor.push(...anchorOutfield);
+    const anchorGkp = healthyCoreList
+      .filter(p => p.position === 'GKP' && p.overallXpRank <= 60 && p.eo >= 25)
+      .sort((a, b) => b.eo - a.eo)[0];
+    if (anchorGkp) sharedAnchor.push(anchorGkp);
+    // Fallback if Top 1k EO feed is unavailable (use overall ownership >= 25%)
+    if (sharedAnchor.length < 4) {
+      const fallbackAnchors = healthyCoreList
+        .filter(p => p.overallXpRank <= 40 && !sharedAnchor.some(a => a.id === p.id))
+        .sort((a, b) => b.ownership - a.ownership)
+        .slice(0, 5 - sharedAnchor.length);
+      sharedAnchor.push(...fallbackAnchors);
+    }
+    const anchorIds = new Set(sharedAnchor.map(a => a.id));
+
+    // 2. Top 1k Crowd Variant (non-anchor highest Top 1k EO healthy players)
+    const top1kCrowd = healthyCoreList
+      .filter(p => !anchorIds.has(p.id) && p.eo > 0)
+      .sort((a, b) => b.eo - a.eo)
+      .slice(0, 6);
+
+    // 3. AI Forward xP Variant (non-anchor highest 5-GW forward xP healthy players)
+    const aiForwardXp = healthyCoreList
+      .filter(p => !anchorIds.has(p.id))
+      .slice(0, 6);
+
+    // 4. Early Next-Core Weapons (Top 35 5-GW xP with low Top 1k EO < 15% — 2-3 weeks ahead of the funnel)
+    const earlyNextCore = healthyCoreList
+      .filter(p => !anchorIds.has(p.id) && p.overallXpRank <= 35 && p.eo < 15)
+      .slice(0, 6);
+
+    const coreVariants: CoreVariantsRadar = {
+      gameweek: nextEventId,
+      horizonGws: 5,
+      sharedAnchor,
+      top1kCrowd,
+      aiForwardXp,
+      earlyNextCore,
+      top40XpPool: rankedCoreList.slice(0, 40)
+    };
+
     const response: RecommendationResponse = { 
       squad, 
       startingXI, 
@@ -918,6 +994,7 @@ export class FPLService {
         mid: scored.filter(p => p.position === "MID").sort(sortByUtility).slice(0, 5),
         fwd: scored.filter(p => p.position === "FWD").sort(sortByUtility).slice(0, 5)
       },
+      coreVariants,
       topManagerInsight: await ManagerSnapshotService.getDynamicTopManagerInsight(players, nextEventId),
       nextEventId,
       lastUpdated: Date.now()

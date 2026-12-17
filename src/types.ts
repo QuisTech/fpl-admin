@@ -176,9 +176,35 @@ export interface RecommendationResponse {
     mid: ScoredPlayer[];
     fwd: ScoredPlayer[];
   };
+  coreVariants?: CoreVariantsRadar;
   topManagerInsight?: TopManagerInsight;
   nextEventId: number;
   lastUpdated: number;
+}
+
+export interface CoreVariantPlayer {
+  id: number;
+  web_name: string;
+  position: string;
+  team_short_name: string;
+  now_cost: number;
+  xP: number;
+  xp5: number;
+  eo: number;
+  ownership: number;
+  overallXpRank: number;
+  status?: string;
+  chance?: number | null;
+}
+
+export interface CoreVariantsRadar {
+  gameweek: number;
+  horizonGws: number;
+  sharedAnchor: CoreVariantPlayer[];
+  top1kCrowd: CoreVariantPlayer[];
+  aiForwardXp: CoreVariantPlayer[];
+  earlyNextCore: CoreVariantPlayer[];
+  top40XpPool: CoreVariantPlayer[];
 }
 
 export interface EliteIntelligenceConfig {
