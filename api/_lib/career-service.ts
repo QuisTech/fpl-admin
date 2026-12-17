@@ -1277,12 +1277,27 @@ export class CareerService {
         }
       }
 
-      // Squad diff fallback: If transfers endpoint is missing, delayed, or empty, diff current 15 picks against previous 15 picks
-      if (transfersIn.length === 0 && prevGwPickData?.picks && Array.isArray(prevGwPickData.picks) && gwPickData?.picks && Array.isArray(gwPickData.picks)) {
-        const prevIds = new Set<number>(prevGwPickData.picks.map((p: any) => p.element));
+      // Squad diff fallback: If transfers endpoint is missing, delayed, or empty (e.g. Wildcard / Free Hit),
+      // diff current 15 picks against the true baseline previous squad.
+      // CRITICAL: If GW-1 was a Free Hit, the squad automatically reverts to GW-2 at GW start,
+      // so diff against GW-2 (not the temporary Free Hit squad) and never invent ghost transfers when event_transfers === 0.
+      const prevChip = String(prevGwPickData?.active_chip || '').toLowerCase().trim();
+      const baselinePrevPickData = (prevChip === 'freehit' && gw > 2)
+        ? (userRealHistory?.picksByGw?.[String(gw - 2)] || userRealHistory?.picksByGw?.[gw - 2] || null)
+        : prevGwPickData;
+      const isChipSquadRewrite = normalizedChip === 'wildcard' || normalizedChip === 'freehit';
+      const hasOfficialZeroTransfers = userGwRecord && typeof userGwRecord.event_transfers === 'number' && userGwRecord.event_transfers === 0 && !isChipSquadRewrite;
+
+      if (transfersIn.length === 0 && !hasOfficialZeroTransfers && baselinePrevPickData?.picks && Array.isArray(baselinePrevPickData.picks) && gwPickData?.picks && Array.isArray(gwPickData.picks)) {
+        const prevIds = new Set<number>(baselinePrevPickData.picks.map((p: any) => p.element));
         const currIds = new Set<number>(gwPickData.picks.map((p: any) => p.element));
-        const diffIn = gwPickData.picks.filter((p: any) => !prevIds.has(p.element));
-        const diffOut = prevGwPickData.picks.filter((p: any) => !currIds.has(p.element));
+        const getElemType = (id: number) => baseData.players.find((pl: any) => pl.id === id)?.element_type || 99;
+        const diffIn = gwPickData.picks
+          .filter((p: any) => !prevIds.has(p.element))
+          .sort((a: any, b: any) => getElemType(a.element) - getElemType(b.element));
+        const diffOut = baselinePrevPickData.picks
+          .filter((p: any) => !currIds.has(p.element))
+          .sort((a: any, b: any) => getElemType(a.element) - getElemType(b.element));
 
         if (diffIn.length > 0 && diffOut.length > 0) {
           transfersIn = diffIn.map((p: any) => {
