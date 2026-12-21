@@ -560,22 +560,37 @@ export class FplformOracle extends BaseOracle {
       return cols.map(c => c.replace(/^"|"$/g, ''));
     };
 
-    // Dynamically map per-gameweek columns (e.g. PtsGW4, PtsGW5, ...) and Rest of Season
+    // Dynamically map ALL columns from FPLForm headers so schema additions (e.g. "YC" yellow cards column
+    // added in GW17 shifting Prob. of Appearing from col 8 -> col 9) NEVER corrupt xP or appearance probability.
     const gwColMap: Record<number, number> = {};
     let restOfSeasonCol = -1;
+    let playerCol = 1;
+    let teamCol = 3;
+    let posCol = 4;
+    let costCol = 5;
+    let meritCol = 6;
+    let probCol = -1;
+
     for (let h = 0; h < Math.min(5, lines.length); h++) {
       const headerCols = parseCsvLine(lines[h]);
       headerCols.forEach((col, idx) => {
-        const match = col.match(/^PtsGW(\d+)/i);
+        const clean = col.trim();
+        const match = clean.match(/^PtsGW(\d+)/i);
         if (match) {
           gwColMap[parseInt(match[1], 10)] = idx;
         }
-        if (/^PtsRest\s*OfSeason/i.test(col)) {
+        if (/^PtsRest\s*OfSeason/i.test(clean)) {
           restOfSeasonCol = idx;
         }
+        if (/^Player$/i.test(clean)) playerCol = idx;
+        if (/^Team$/i.test(clean)) teamCol = idx;
+        if (/^Pos(ition)?/i.test(clean)) posCol = idx;
+        if (/^Cost/i.test(clean)) costCol = idx;
+        if (/^Merit/i.test(clean)) meritCol = idx;
+        if (/Prob\.?\s*of\s*Appear/i.test(clean)) probCol = idx;
       });
-      if (Object.keys(gwColMap).length > 0) break;
     }
+    if (probCol === -1) probCol = 8; // Backward-compatible fallback for headerless test CSVs
 
     let parsedCount = 0;
     for (let i = 0; i < lines.length; i++) {
@@ -584,13 +599,13 @@ export class FplformOracle extends BaseOracle {
 
       const cols = parseCsvLine(line);
 
-      if (cols.length >= 7 && cols[3]) {
-        const playerName = cols[1];
-        const teamName = cols[3].toLowerCase();
-        const pos = cols[4] === 'GK' ? 'GKP' : cols[4];
+      if (cols.length >= 7 && cols[teamCol]) {
+        const playerName = cols[playerCol];
+        const teamName = cols[teamCol].toLowerCase();
+        const pos = cols[posCol] === 'GK' ? 'GKP' : cols[posCol];
         const expectedElementType = pos === 'GKP' ? 1 : pos === 'DEF' ? 2 : pos === 'MID' ? 3 : 4;
-        const csvCost = parseFloat(cols[5]) * 10;
-        const meritScore = parseFloat(cols[6]) || 0;
+        const csvCost = parseFloat(cols[costCol]) * 10;
+        const meritScore = parseFloat(cols[meritCol]) || 0;
 
         // Try to match CSV row to FPL API player
         const csvTeamId = teamShortMap[teamName] || 0;
@@ -609,8 +624,8 @@ export class FplformOracle extends BaseOracle {
         if (matchedPlayer) {
           const fplId = matchedPlayer.id;
 
-          // Probability of appearance (0.0 to 1.0)
-          let probPlay = parseFloat(cols[8]);
+          // Probability of appearance (0.0 to 1.0) — dynamically resolved via header
+          let probPlay = parseFloat(cols[probCol]);
           if (!isNaN(probPlay)) {
             if (probPlay > 1.0) {
               probPlay = probPlay / 100;
