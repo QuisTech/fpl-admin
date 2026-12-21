@@ -99,12 +99,17 @@ export abstract class BaseOracle implements XPOracle {
     let selectedParsed: any = null;
     let selectedGw = -1;
 
-    // 1. Search per-GW archived EO snapshots from this.nextEventId backwards to GW1
-    for (let gw = this.nextEventId; gw >= 1; gw--) {
+    // For GW15+ (where post-deadline-fetch.yml locks Frozen AI strictly BEFORE fetch-top-1k.ts writes
+    // gw_N/top_1000_eo.json), strictly cap EO at nextEventId - 1 so Dynamic replay sees the exact same
+    // pre-deadline EO that existed before the GW deadline (zero post-deadline EO lookahead).
+    const maxEoGw = this.nextEventId >= 15 ? this.nextEventId - 1 : this.nextEventId;
+
+    // 1. Search per-GW archived EO snapshots from maxEoGw backwards to GW1
+    for (let gw = maxEoGw; gw >= 1; gw--) {
       const snap = tryParseEo(`data/snapshots/gw_${gw}/top_1000_eo.json`);
       if (snap && snap.players) {
         const snapGw = Number(snap.gameweek || gw);
-        if (snapGw <= this.nextEventId && snapGw > selectedGw) {
+        if (snapGw <= maxEoGw && snapGw > selectedGw) {
           selectedParsed = snap;
           selectedGw = snapGw;
           break;
@@ -112,11 +117,11 @@ export abstract class BaseOracle implements XPOracle {
       }
     }
 
-    // 2. Check root data/top_1000_eo.json ONLY if its recorded gameweek <= this.nextEventId and newer than snapshot
+    // 2. Check root data/top_1000_eo.json ONLY if its recorded gameweek <= maxEoGw and newer than snapshot
     const rootEo = tryParseEo('data/top_1000_eo.json');
     if (rootEo && rootEo.players) {
       const rootGw = Number(rootEo.gameweek || 0);
-      if (rootGw > 0 && rootGw <= this.nextEventId && rootGw >= selectedGw) {
+      if (rootGw > 0 && rootGw <= maxEoGw && rootGw >= selectedGw) {
         selectedParsed = rootEo;
         selectedGw = rootGw;
       }
