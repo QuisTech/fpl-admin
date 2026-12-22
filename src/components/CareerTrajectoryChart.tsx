@@ -311,20 +311,20 @@ export function CareerTrajectoryChart({
 
       {!collapsed && (
         <>
-          {/* Live Interactive Readout Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-900/70 border border-slate-800/80 rounded-xl px-3 py-2 text-xs">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span className="font-mono font-black text-white bg-slate-800 px-2 py-0.5 rounded-md">
+          {/* Live Interactive Readout Bar (fixed 2-row height prevents vertical layout shift on hover) */}
+          <div className="flex flex-col gap-1.5 bg-slate-900/70 border border-slate-800/80 rounded-xl px-3 py-2 text-xs">
+            <div className="flex items-center gap-x-3 flex-nowrap overflow-x-auto custom-scrollbar min-h-[22px]">
+              <span className="font-mono font-black text-white bg-slate-800 px-2 py-0.5 rounded-md shrink-0">
                 GW{activePoint.gw}
               </span>
-              <span className="text-slate-300">
+              <span className="text-slate-300 shrink-0">
                 {aiLabel}:{' '}
                 <strong className="font-mono text-fpl-green">
                   {activeAiVal} {mode === 'forward' && isWeekly ? 'xP' : 'pts'}
                 </strong>
               </span>
               {hasHuman && activeYouVal !== null && (
-                <span className="text-slate-300">
+                <span className="text-slate-300 shrink-0">
                   You:{' '}
                   <strong className="font-mono text-cyan-400">{activeYouVal} pts</strong>
                   {isWeekly && activePoint.hit < 0 && (
@@ -335,20 +335,20 @@ export function CareerTrajectoryChart({
                 </span>
               )}
               {hasDynamicDiff && activeDynVal !== null && (
-                <span className="text-slate-300">
+                <span className="text-slate-300 shrink-0">
                   Dynamic:{' '}
                   <strong className="font-mono text-purple-400">{activeDynVal} pts</strong>
                 </span>
               )}
               {hasAvg && activeAvgVal !== null && (
-                <span className="text-slate-400">
+                <span className="text-slate-400 shrink-0">
                   Avg: <span className="font-mono text-slate-300">{activeAvgVal}</span>
                 </span>
               )}
               {activeDelta !== null && (
                 <span
                   className={cn(
-                    'font-mono font-bold px-1.5 py-0.5 rounded',
+                    'font-mono font-bold px-1.5 py-0.5 rounded shrink-0',
                     activeDelta >= 0
                       ? 'bg-emerald-500/15 text-emerald-400'
                       : 'bg-amber-500/15 text-amber-300'
@@ -358,18 +358,17 @@ export function CareerTrajectoryChart({
                 </span>
               )}
               {activePoint.chip && (
-                <span className="font-mono font-black text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40">
+                <span className="font-mono font-black text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40 shrink-0">
                   CHIP: {activePoint.chip}
                 </span>
               )}
             </div>
 
-            <div className="text-[11px] text-slate-400 flex flex-wrap items-center gap-2">
-              <span>
+            <div className="text-[11px] text-slate-400 flex items-center justify-between gap-3 min-h-[18px]">
+              <span className="min-w-0 truncate" title={activePoint.moveSummary}>
                 Move: <strong className="text-slate-200">{activePoint.moveSummary}</strong>
               </span>
-              <span className="text-slate-600">•</span>
-              <span>
+              <span className="shrink-0">
                 (C): <strong className="text-amber-300">{activePoint.captain}</strong>
               </span>
             </div>
@@ -608,12 +607,12 @@ export function CareerTrajectoryChart({
                       </text>
                     )}
 
-                    {/* Wide transparent hover/click column */}
+                    {/* Full-height transparent hover/click column (covers G1..G16 x-axis labels) */}
                     <rect
                       x={cx - colW / 2}
-                      y={pad.top}
+                      y={0}
                       width={colW}
-                      height={plotH + 22}
+                      height={svgH}
                       fill="transparent"
                       style={{ cursor: 'pointer' }}
                       onMouseEnter={() => setHoveredGw(p.gw)}
