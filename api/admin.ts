@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { getFirestore } from '../lib/firestore.js';
 import { initializeApp, getApps, cert } from 'firebase-admin/app';
+import { LiveDataCache } from './_lib/live-data-cache.js';
 
 let dodo: any = null;
 let getAuth: any = null;
@@ -501,9 +502,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       };
 
       try {
+        await LiveDataCache.warmLiveData(17, 18);
         const snapPath = path.resolve(process.cwd(), 'data/fpl_tracker_snapshot.json');
-        if (fs.existsSync(snapPath)) {
-          const diskSnap = JSON.parse(fs.readFileSync(snapPath, 'utf8'));
+        const rawSnap = LiveDataCache.readTextSync(snapPath);
+        if (rawSnap) {
+          const diskSnap = JSON.parse(rawSnap);
           ingestFallbackList(diskSnap?.trackedAccounts, diskSnap?.timestamp);
         }
       } catch {}

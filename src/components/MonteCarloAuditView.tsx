@@ -58,17 +58,25 @@ export const MonteCarloAuditView: React.FC<MonteCarloAuditViewProps> = ({ initia
     setError(null);
 
     const fuelSuffix = targetFuel === 'eye-test' ? 'eyetest' : targetFuel;
-    const url = `/data/monte_carlo_audit_${fuelSuffix}.json?t=${Date.now()}`;
+    const ts = Date.now();
+    const liveUrl = `https://raw.githubusercontent.com/QuisTech/fpl-planner/main/public/data/monte_carlo_audit_${fuelSuffix}.json?t=${ts}`;
+    const localUrl = `/data/monte_carlo_audit_${fuelSuffix}.json?t=${ts}`;
+    const historyFallbackUrl = `/data/monte_carlo_history.json?t=${ts}`;
 
-    fetch(url)
+    const fetchLocalFallback = async () => {
+      const localRes = await fetch(localUrl);
+      if (localRes.ok) return localRes.json();
+      const fallbackRes = await fetch(historyFallbackUrl);
+      if (!fallbackRes.ok) throw new Error(`Audit data for ${targetFuel.toUpperCase()} not found. Click "Run Audit" to generate.`);
+      return fallbackRes.json();
+    };
+
+    fetch(liveUrl)
       .then(async (res) => {
-        if (!res.ok) {
-          const fallbackRes = await fetch(`/data/monte_carlo_history.json?t=${Date.now()}`);
-          if (!fallbackRes.ok) throw new Error(`Audit data for ${targetFuel.toUpperCase()} not found. Click "Run Audit" to generate.`);
-          return fallbackRes.json();
-        }
-        return res.json();
+        if (res.ok) return res.json();
+        return fetchLocalFallback();
       })
+      .catch(() => fetchLocalFallback())
       .then((json: MonteCarloAuditDataset) => {
         if (isMounted) {
           setData(json);

@@ -141,7 +141,8 @@ export class LiveDataCache {
       'data/fixtures-2026-27.json',
       'data/snapshots/synced_career_history.json',
       'data/snapshots/autonomous_career_history.json',
-      'data/snapshots/chip_deductions_cache.json'
+      'data/snapshots/chip_deductions_cache.json',
+      'data/fpl_tracker_snapshot.json'
     ];
 
     for (const gw of gws) {

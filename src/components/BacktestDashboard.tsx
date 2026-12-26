@@ -151,10 +151,20 @@ export const BacktestDashboard = ({ initialFuel }: BacktestDashboardProps) => {
     if (activeTab === 'native') fileName = 'backtest_results_native.json';
     if (activeTab === 'eye-test') fileName = 'backtest_results_eyetest.json';
     
-    fetch(`/data/${fileName}?t=${Date.now()}`)
-      .then(res => {
-        if (!res.ok) throw new Error(`No ${activeTab.toUpperCase()} backtest results found. Run the backtest CLI first.`);
-        return res.json();
+    const liveUrl = `https://raw.githubusercontent.com/QuisTech/fpl-admin/main/public/data/${fileName}?t=${Date.now()}`;
+    const localUrl = `/data/${fileName}?t=${Date.now()}`;
+
+    fetch(liveUrl)
+      .then(async (res) => {
+        if (res.ok) return res.json();
+        const fallbackRes = await fetch(localUrl);
+        if (!fallbackRes.ok) throw new Error(`No ${activeTab.toUpperCase()} backtest results found. Run the backtest CLI first.`);
+        return fallbackRes.json();
+      })
+      .catch(async () => {
+        const fallbackRes = await fetch(localUrl);
+        if (!fallbackRes.ok) throw new Error(`No ${activeTab.toUpperCase()} backtest results found. Run the backtest CLI first.`);
+        return fallbackRes.json();
       })
       .then((d: BacktestData) => {
         setData(d);
