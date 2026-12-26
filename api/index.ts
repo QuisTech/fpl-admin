@@ -11,6 +11,7 @@ import {
   EntryHistory, ManagerInfo, CoreVariantPlayer, CoreVariantsRadar
 } from './_lib/types.js';
 import { OracleFactory, XPOracle, CSVOracle } from './_lib/ingestion.js';
+import { LiveDataCache } from './_lib/live-data-cache.js';
 import { getParamsForRiskMode } from './_lib/projection.js';
 import { loadWeights } from './_lib/weights-loader.js';
 const baseWeights = loadWeights('baseline');
@@ -224,8 +225,9 @@ export class FPLService {
   }
 
   static async getBaseData() {
-    // Return cached data if fresh
+    // Return cached data if fresh (and ensure live GitHub data files stay warm within 10-min TTL)
     if (this.cache && Date.now() - this.cache.timestamp < this.CACHE_TTL) {
+      await LiveDataCache.warmLiveData(this.cache.data.currentEventId, this.cache.data.nextEventId);
       return this.cache.data;
     }
 
@@ -257,6 +259,7 @@ export class FPLService {
       
       const result = { players, teams, fixtures, events: staticRes.data.events || [], nextEventId: nextEvent.id, currentEventId: currentEvent.id };
       this.cache = { data: result, timestamp: Date.now() };
+      await LiveDataCache.warmLiveData(result.currentEventId, result.nextEventId);
       return result;
     } catch (err: any) {
       console.error('[FPLService] Failed to fetch live FPL data:', err.message);
@@ -448,9 +451,8 @@ export class FPLService {
     
     // Fallback: if FPLFORM file is corrupted/empty, use NATIVE as backup temporarily
     if (fuel !== 'native' && fuel !== 'eye-test' && fuel !== 'eyetest') {
-      const fplformPath = path.resolve(process.cwd(), 'data', 'fplform.csv');
-      if (fs.existsSync(fplformPath)) {
-        const content = fs.readFileSync(fplformPath, 'utf8');
+      const content = LiveDataCache.readTextSync('data/fplform.csv');
+      if (content !== null) {
         if (content.includes('Arsenal, ARS') || content.split('\n').length < 100) {
           console.warn('[FPLService] FPLFORM data appears corrupted, temporarily using NATIVE fallback');
           csvFileName = 'fpl_native.csv';

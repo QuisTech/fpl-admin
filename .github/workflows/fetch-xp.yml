@@ -68,6 +68,6 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add data/fplform.csv data/fpl_native.csv data/fpl_tracker_snapshot.json data/snapshots/
-          git diff --staged --quiet || git commit -m "Update FPL XP data"
+          git diff --staged --quiet || git commit -m "Update FPL XP data [skip ci]"
           git pull --rebase origin main
           git push

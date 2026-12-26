@@ -7,6 +7,7 @@ import { solveOptimalSquad, solveStartingXI, solveCaptain, solveOptimalTransfers
 import { SquadState, getSellingPrice } from './simulator.js';
 import { getParamsForRiskMode } from './projection.js';
 import { loadWeights } from './weights-loader.js';
+import { LiveDataCache } from './live-data-cache.js';
 
 const DEFAULT_PARAMETERS = loadWeights('baseline');
 
@@ -369,9 +370,10 @@ export class CareerService {
 
   private static getPlayerPoints(gw: number): Record<number, number> {
     const pointsPath = path.join(process.cwd(), `data/snapshots/gw_${gw}/player_points.json`);
-    if (fs.existsSync(pointsPath)) {
+    const rawText = LiveDataCache.readTextSync(pointsPath);
+    if (rawText) {
       try {
-        const raw = JSON.parse(fs.readFileSync(pointsPath, 'utf8'));
+        const raw = JSON.parse(rawText);
         const result: Record<number, number> = {};
         for (const k in raw) {
           result[parseInt(k, 10)] = Number(raw[k]);
@@ -389,9 +391,10 @@ export class CareerService {
     const pointsMap = this.getPlayerPoints(gw);
     const result: Record<number, { points: number; minutes: number }> = {};
 
-    if (fs.existsSync(statsPath)) {
+    const rawText = LiveDataCache.readTextSync(statsPath);
+    if (rawText) {
       try {
-        const raw = JSON.parse(fs.readFileSync(statsPath, 'utf8'));
+        const raw = JSON.parse(rawText);
         for (const k in raw) {
           result[parseInt(k, 10)] = {
             points: Number(raw[k].points ?? 0),
@@ -446,9 +449,10 @@ export class CareerService {
 
     for (let g = 1; g < targetGw; g++) {
       const statsFile = path.join(process.cwd(), `data/snapshots/gw_${g}/player_stats.json`);
-      if (!fs.existsSync(statsFile)) continue;
+      const statsRaw = LiveDataCache.readTextSync(statsFile);
+      if (!statsRaw) continue;
       try {
-        const statsObj = JSON.parse(fs.readFileSync(statsFile, 'utf8'));
+        const statsObj = JSON.parse(statsRaw);
         for (const idStr of Object.keys(statsObj)) {
           const pid = Number(idStr);
           const st = statsObj[idStr];
@@ -480,14 +484,15 @@ export class CareerService {
     let nativeCsvPath = '';
     for (let g = targetGw; g >= 1; g--) {
       const candidate = path.join(process.cwd(), `data/snapshots/gw_${g}/fpl_native.csv`);
-      if (fs.existsSync(candidate)) {
+      if (LiveDataCache.existsSync(candidate)) {
         nativeCsvPath = candidate;
         break;
       }
     }
     if (nativeCsvPath) {
       try {
-        const rawBuf = fs.readFileSync(nativeCsvPath);
+        const rawBuf = LiveDataCache.readBufferSync(nativeCsvPath);
+        if (!rawBuf) throw new Error('Missing native CSV buffer');
         const csvText = (rawBuf.length >= 2 && rawBuf[0] === 0xFF && rawBuf[1] === 0xFE)
           ? rawBuf.toString('utf16le')
           : rawBuf.toString('utf8').replace(/^\uFEFF/, '');
@@ -576,7 +581,7 @@ export class CareerService {
   }
 
   private static getOracleForGw(gw: number, baseData: any, fuel: string, riskMode: string): XPOracle {
-    const cacheKey = `${gw}_${fuel}_${riskMode}`;
+    const cacheKey = `${gw}_${fuel}_${riskMode}_v${LiveDataCache.getVersion()}`;
     if (this.oracleCache.has(cacheKey)) {
       return this.oracleCache.get(cacheKey)!;
     }
@@ -586,12 +591,12 @@ export class CareerService {
       csvPath = path.join(process.cwd(), `data/snapshots/gw_${gw}/fpl_native.csv`);
     }
 
-    if (!fs.existsSync(csvPath)) {
+    if (!LiveDataCache.existsSync(csvPath)) {
       // Fallback backwards to closest snapshot or root CSV
       let found = false;
       for (let prev = gw - 1; prev >= 1; prev--) {
         const candidate = path.join(process.cwd(), `data/snapshots/gw_${prev}/${fuel === 'native' ? 'fpl_native.csv' : 'fplform.csv'}`);
-        if (fs.existsSync(candidate)) {
+        if (LiveDataCache.existsSync(candidate)) {
           csvPath = candidate;
           found = true;
           break;
@@ -700,7 +705,7 @@ export class CareerService {
   ): Promise<CareerSeasonPayload> {
     const baseData = await FPLService.getBaseData();
     const effectiveEndGw = (endGw !== undefined && !isNaN(endGw)) ? endGw : (baseData.currentEventId || 9);
-    const cacheKey = `auto_${fuel}_${riskMode}_${scenario}_${effectiveEndGw}`;
+    const cacheKey = `auto_${fuel}_${riskMode}_${scenario}_${effectiveEndGw}_v${LiveDataCache.getVersion()}`;
     const cached = !bypassFreeze ? this.autonomousCache.get(cacheKey) : undefined;
     if (cached && Date.now() - cached.timestamp < this.CACHE_TTL) {
       return cached.payload;
@@ -709,9 +714,10 @@ export class CareerService {
     // 1. Check for locked historical decisions to ensure permanent historical immutability
     const historyFile = path.join(process.cwd(), 'data/snapshots/autonomous_career_history.json');
     let lockedGameweeks: CareerGameweek[] = [];
-    if (!bypassFreeze && fs.existsSync(historyFile)) {
+    const autoHistRaw = !bypassFreeze ? LiveDataCache.readTextSync(historyFile) : null;
+    if (autoHistRaw) {
       try {
-        const histData = JSON.parse(fs.readFileSync(historyFile, 'utf8'));
+        const histData = JSON.parse(autoHistRaw);
         const normFuel = fuel === 'eye-test' ? 'eye_test' : fuel;
         const key = `${normFuel}_${riskMode}_${scenario}`;
         if (Array.isArray(histData[key])) {
@@ -1594,9 +1600,10 @@ export class CareerService {
     // Check for locked historical decisions in synced_career_history.json for permanent historical immutability
     const syncedHistoryFile = path.join(process.cwd(), 'data/snapshots/synced_career_history.json');
     let lockedSyncedGameweeks: CareerGameweek[] = [];
-    if (!bypassFreeze && fs.existsSync(syncedHistoryFile)) {
+    const syncedHistRaw = !bypassFreeze ? LiveDataCache.readTextSync(syncedHistoryFile) : null;
+    if (syncedHistRaw) {
       try {
-        const histData = JSON.parse(fs.readFileSync(syncedHistoryFile, 'utf8'));
+        const histData = JSON.parse(syncedHistRaw);
         const normFuel = fuel === 'eye-test' ? 'eye_test' : fuel;
         const teamKey = `${cleanId}_${normFuel}_${riskMode}_${scenario}`;
         const fallbackKey = `${normFuel}_${riskMode}_${scenario}`;

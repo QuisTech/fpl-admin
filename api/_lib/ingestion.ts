@@ -5,6 +5,7 @@ import { loadWeights } from './weights-loader.js';
 import { HistoricalPlayerFeatures, HistoricalFixture } from './providers/historical.js';
 import { FeatureStoreRepository } from './providers/feature-store.js';
 import { PlayerDistribution } from './types.js';
+import { LiveDataCache } from './live-data-cache.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // XPOracle Interface
@@ -29,6 +30,8 @@ export interface XPOracle {
 const fileCache: Record<string, { content: string; mtimeMs: number }> = {};
 function getCachedFile(filePath: string): string | null {
   try {
+    const live = LiveDataCache.getLiveTextIfCached(filePath);
+    if (live !== null) return live;
     const fullPath = path.resolve(process.cwd(), filePath);
     if (!fs.existsSync(fullPath)) return null;
     const stat = fs.statSync(fullPath);
@@ -825,10 +828,9 @@ export class EyeTestOracle extends BaseOracle {
 
     // For EyeTest 2026-27 fixtures override if custom path provided
     if (fixturesFilePath) {
-      const fixturesFullPath = path.resolve(process.cwd(), fixturesFilePath);
-      if (fs.existsSync(fixturesFullPath)) {
+      const fixturesContent = LiveDataCache.readTextSync(fixturesFilePath);
+      if (fixturesContent) {
         try {
-          const fixturesContent = fs.readFileSync(fixturesFullPath, 'utf-8');
           fixtures = JSON.parse(fixturesContent);
           nextEventId = 1;
           this.nextEventId = 1;
