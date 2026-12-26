@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import axios from 'axios';
 import { EliteIntelligenceConfig, EliteConsensusDetail, TopManagerInsight } from './types.js';
+import { LiveDataCache } from './live-data-cache.js';
 
 export const DEFAULT_INTELLIGENCE_CONFIG: EliteIntelligenceConfig = {
   startWeight: 1.0,
@@ -49,24 +50,28 @@ export interface EliteCohortArchive {
 
 export class ManagerSnapshotService {
   private static FPL_BASE_URL = "https://fantasy.premierleague.com/api";
-  private static playerPointsCache: Map<number, Map<number, number>> = new Map();
+  private static playerPointsCache: Map<string, Map<number, number>> = new Map();
   private static chipDeductionsCache: Record<string, number> | null = null;
+  private static chipDeductionsCacheVersion = -1;
 
   /**
    * Look up exact precomputed chip deduction from the global archive cache
    */
   public static getCachedChipDeduction(managerId: number, event: number, chipName: string): number | null {
-    if (this.chipDeductionsCache === null) {
+    const ver = LiveDataCache.getVersion();
+    if (this.chipDeductionsCache === null || this.chipDeductionsCacheVersion !== ver) {
       const cachePath = path.resolve(process.cwd(), 'data', 'snapshots', 'chip_deductions_cache.json');
-      if (fs.existsSync(cachePath)) {
+      const raw = LiveDataCache.readTextSync(cachePath);
+      if (raw) {
         try {
-          this.chipDeductionsCache = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
+          this.chipDeductionsCache = JSON.parse(raw);
         } catch {
           this.chipDeductionsCache = {};
         }
       } else {
         this.chipDeductionsCache = {};
       }
+      this.chipDeductionsCacheVersion = ver;
     }
     const key = `${managerId}:${event}:${chipName}`;
     return typeof this.chipDeductionsCache[key] === 'number' ? this.chipDeductionsCache[key] : null;
@@ -76,19 +81,20 @@ export class ManagerSnapshotService {
    * Load archived player points map for exact chip normalization per gameweek
    */
   public static loadPlayerPoints(gameweek: number): Map<number, number> | null {
-    if (this.playerPointsCache.has(gameweek)) {
-      return this.playerPointsCache.get(gameweek)!;
+    const cacheKey = `${gameweek}_v${LiveDataCache.getVersion()}`;
+    if (this.playerPointsCache.has(cacheKey)) {
+      return this.playerPointsCache.get(cacheKey)!;
     }
     const pointsPath = path.resolve(process.cwd(), 'data', 'snapshots', `gw_${gameweek}`, 'player_points.json');
-    if (fs.existsSync(pointsPath)) {
+    const raw = LiveDataCache.readTextSync(pointsPath);
+    if (raw) {
       try {
-        const raw = fs.readFileSync(pointsPath, 'utf-8');
         const obj = JSON.parse(raw);
         const map = new Map<number, number>();
         for (const [k, v] of Object.entries(obj)) {
           map.set(parseInt(k, 10), Number(v));
         }
-        this.playerPointsCache.set(gameweek, map);
+        this.playerPointsCache.set(cacheKey, map);
         return map;
       } catch (err) {
         return null;
@@ -137,13 +143,14 @@ export class ManagerSnapshotService {
    */
   public static loadSnapshot(gameweek: number): EliteCohortArchive | null {
     const archivePath = path.resolve(process.cwd(), 'data', 'snapshots', `gw_${gameweek}`, 'manager_decisions.json');
-    if (!fs.existsSync(archivePath)) {
+    const directRaw = LiveDataCache.readTextSync(archivePath);
+    if (!directRaw) {
       // Search backwards for the most recent archived gameweek (e.g. GW3 if GW4 is not yet played)
       for (let gw = gameweek - 1; gw >= 1; gw--) {
         const fallbackPath = path.resolve(process.cwd(), 'data', 'snapshots', `gw_${gw}`, 'manager_decisions.json');
-        if (fs.existsSync(fallbackPath)) {
+        const raw = LiveDataCache.readTextSync(fallbackPath);
+        if (raw) {
           try {
-            const raw = fs.readFileSync(fallbackPath, 'utf-8');
             return JSON.parse(raw);
           } catch (err: any) {
             // ignore fallback parse error
@@ -154,9 +161,9 @@ export class ManagerSnapshotService {
       // If backwards search did not find any (e.g. for GW1 or GW2), search forwards for nearest available snapshot
       for (let gw = gameweek + 1; gw <= 38; gw++) {
         const fallbackPath = path.resolve(process.cwd(), 'data', 'snapshots', `gw_${gw}`, 'manager_decisions.json');
-        if (fs.existsSync(fallbackPath)) {
+        const raw = LiveDataCache.readTextSync(fallbackPath);
+        if (raw) {
           try {
-            const raw = fs.readFileSync(fallbackPath, 'utf-8');
             return JSON.parse(raw);
           } catch (err: any) {
             // ignore fallback parse error
@@ -166,8 +173,7 @@ export class ManagerSnapshotService {
       return null;
     }
     try {
-      const raw = fs.readFileSync(archivePath, 'utf-8');
-      return JSON.parse(raw);
+      return JSON.parse(directRaw);
     } catch (err: any) {
       console.warn(`[ManagerSnapshotService] Failed to load snapshot for GW${gameweek}: ${err.message}`);
       return null;
@@ -382,6 +388,7 @@ export class ManagerSnapshotService {
       ...(configPartial || {})
     };
 
+    await LiveDataCache.warmLiveData(targetGw, targetGw + 1);
     let decisions: ManagerGWDecisionSnapshot[] = [];
     const archive = this.loadSnapshot(targetGw);
     if (archive && archive.decisions && archive.decisions.length > 0) {

@@ -140,7 +140,8 @@ export class LiveDataCache {
       'data/top_1000_eo.json',
       'data/fixtures-2026-27.json',
       'data/snapshots/synced_career_history.json',
-      'data/snapshots/autonomous_career_history.json'
+      'data/snapshots/autonomous_career_history.json',
+      'data/snapshots/chip_deductions_cache.json'
     ];
 
     for (const gw of gws) {
@@ -149,7 +150,8 @@ export class LiveDataCache {
         `data/snapshots/gw_${gw}/fpl_native.csv`,
         `data/snapshots/gw_${gw}/top_1000_eo.json`,
         `data/snapshots/gw_${gw}/player_stats.json`,
-        `data/snapshots/gw_${gw}/player_points.json`
+        `data/snapshots/gw_${gw}/player_points.json`,
+        `data/snapshots/gw_${gw}/manager_decisions.json`
       );
     }
 
