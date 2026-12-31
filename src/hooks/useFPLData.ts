@@ -55,6 +55,7 @@ export const useFPLData = (riskMode: 'safe' | 'aggressive' | 'value', fuel: 'fpl
   });
 
   const [profileLoaded, setProfileLoaded] = useState(false);
+  const snapshotsLoadedRef = useRef(false);
 
   useEffect(() => {
     if (teamId) {
@@ -120,6 +121,7 @@ export const useFPLData = (riskMode: 'safe' | 'aggressive' | 'value', fuel: 'fpl
   // Fetch backend performance snapshots once profile is loaded or teamId changes
   useEffect(() => {
     if (authInitialized && userId && profileLoaded) {
+      snapshotsLoadedRef.current = false;
       const cleanTeam = typeof teamId === 'string' ? teamId.trim() : (teamId ? String(teamId).trim() : '');
       const keyToFetch = cleanTeam ? `team_${cleanTeam}` : (userId || 'team_532002');
       axios.get(`/api/snapshots?userId=${keyToFetch}`)
@@ -130,8 +132,12 @@ export const useFPLData = (riskMode: 'safe' | 'aggressive' | 'value', fuel: 'fpl
             setHistory(sanitized);
             localStorage.setItem('fpl_optimizer_history', JSON.stringify(sanitized));
           }
+          snapshotsLoadedRef.current = true;
         })
-        .catch(err => console.warn("[Snapshots API] Backend fetch notice:", err));
+        .catch(err => {
+          console.warn("[Snapshots API] Backend fetch notice:", err);
+          snapshotsLoadedRef.current = true;
+        });
     }
   }, [userId, authInitialized, profileLoaded, teamId]);
 
@@ -368,11 +374,18 @@ export const useFPLData = (riskMode: 'safe' | 'aggressive' | 'value', fuel: 'fpl
     setHistory(sanitizedHistory);
     localStorage.setItem('fpl_optimizer_history', JSON.stringify(sanitizedHistory));
 
-    // Persist to backend Firestore endpoint for cross-device access
+    // Persist ONLY this GW patch to backend Firestore so stale tabs never clobber other GWs
     const cleanTeam = typeof teamId === 'string' ? teamId.trim() : (teamId ? String(teamId).trim() : '');
     const keyToSave = cleanTeam ? `team_${cleanTeam}` : userId;
     if (keyToSave) {
-      axios.post('/api/snapshots', { userId: keyToSave, history: sanitizedHistory, season: '2026/27' })
+      axios.post('/api/snapshots', { userId: keyToSave, gwId, history: { [gwId]: sanitizedHistory[gwId] }, season: '2026/27' })
+        .then(res => {
+          if (res.data?.history && typeof res.data.history === 'object') {
+            const merged = sanitizeHistory(res.data.history);
+            setHistory(merged);
+            localStorage.setItem('fpl_optimizer_history', JSON.stringify(merged));
+          }
+        })
         .catch(err => console.warn("[Snapshots API] Backend save notice:", err));
     }
 
@@ -391,6 +404,8 @@ export const useFPLData = (riskMode: 'safe' | 'aggressive' | 'value', fuel: 'fpl
   };
 
   const reconcileUserSquad = async (gwId: number): Promise<boolean> => {
+    // Wait until server snapshots have loaded so stale localStorage never overwrites Firestore
+    if (!snapshotsLoadedRef.current) return false;
     const cleanTeam = typeof teamId === 'string' ? teamId.trim() : (teamId ? String(teamId).trim() : '');
     if (!cleanTeam) return false;
 
@@ -469,7 +484,14 @@ export const useFPLData = (riskMode: 'safe' | 'aggressive' | 'value', fuel: 'fpl
 
       const keyToSave = cleanTeam ? `team_${cleanTeam}` : userId;
       if (keyToSave) {
-        axios.post('/api/snapshots', { userId: keyToSave, history: sanitized, season: '2026/27' })
+        axios.post('/api/snapshots', { userId: keyToSave, gwId, history: { [gwId]: sanitized[gwId] }, season: '2026/27' })
+          .then(res => {
+            if (res.data?.history && typeof res.data.history === 'object') {
+              const merged = sanitizeHistory(res.data.history);
+              setHistory(merged);
+              localStorage.setItem('fpl_optimizer_history', JSON.stringify(merged));
+            }
+          })
           .catch(err => console.warn("[Snapshots API] Reconcile save notice:", err));
       }
 
