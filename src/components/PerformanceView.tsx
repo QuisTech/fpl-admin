@@ -292,89 +292,91 @@ export const PerformanceView = ({ history, fetchLivePoints, reconcileUserSquad, 
   return (
     <div className="space-y-4 sm:space-y-5 w-full">
       {/* Gameweek Enveloped Chevron Navigator */}
-      <div className="bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 shadow-sm">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-fpl-green/10 border border-fpl-green/30 flex items-center justify-center text-fpl-green shadow-inner shrink-0">
-            <Award className="w-4 h-4" />
-          </div>
-          <div>
-            <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wider">
-              Performance Analysis
-            </h3>
-            <p className="text-[10px] sm:text-[11px] text-slate-400 font-mono">
-              {gws.length} Gameweek{gws.length > 1 ? 's' : ''} Tracked
-            </p>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2">
-          {/* User Requested Enveloped Chevron Bar */}
-          <div className="flex items-center gap-1 bg-slate-950 border border-slate-800 px-2 py-1 rounded-lg shadow-inner">
-            <button 
-              onClick={() => {
-                setViewAll(false);
-                setSelectedGwIndex(prev => Math.min(gws.length - 1, prev + 1));
-              }}
-              disabled={viewAll || activeGwIndex >= gws.length - 1}
-              className="p-1 rounded text-slate-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors" 
-              title="Previous Gameweek"
-            >
-              <ChevronLeft className="w-3.5 h-3.5" />
-            </button>
-
-            <span className="text-[9px] sm:text-[10px] font-mono text-emerald-400 font-bold px-2 select-none">
-              {viewAll ? `GWs ${gws[gws.length - 1]}–${gws[0]}` : `GW ${gws[activeGwIndex]}`}
-            </span>
-
-            <button 
-              onClick={() => {
-                setViewAll(false);
-                setSelectedGwIndex(prev => Math.max(0, prev - 1));
-              }}
-              disabled={viewAll || activeGwIndex <= 0}
-              className="p-1 rounded text-slate-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors" 
-              title="Next Gameweek"
-            >
-              <ChevronRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
-          {/* Gameweek Quick Pills */}
-          {gws.length > 1 && (
-            <div className="hidden md:flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800">
-              {gws.map((gw, idx) => (
-                <button
-                  key={gw}
-                  onClick={() => {
-                    setViewAll(false);
-                    setSelectedGwIndex(idx);
-                  }}
-                  className={cn(
-                    "px-2.5 py-0.5 rounded text-[9px] font-mono font-bold transition-all",
-                    !viewAll && activeGwIndex === idx 
-                      ? "bg-fpl-green text-slate-950 shadow-sm font-black" 
-                      : "text-slate-400 hover:text-white hover:bg-slate-900"
-                  )}
-                >
-                  GW{gw}
-                </button>
-              ))}
+      <div className="bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-4 flex flex-col gap-3 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-xl bg-fpl-green/10 border border-fpl-green/30 flex items-center justify-center text-fpl-green shadow-inner shrink-0">
+              <Award className="w-4 h-4" />
             </div>
-          )}
+            <div>
+              <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wider">
+                Performance Analysis
+              </h3>
+              <p className="text-[10px] sm:text-[11px] text-slate-400 font-mono">
+                {gws.length} Gameweek{gws.length > 1 ? 's' : ''} Tracked
+              </p>
+            </div>
+          </div>
 
-          {/* Toggle View All */}
-          {gws.length > 1 && (
-            <button
-              onClick={() => setViewAll(!viewAll)}
-              className={cn(
-                "text-[9px] sm:text-[10px] font-mono font-black px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg border transition-all uppercase tracking-wider shadow-sm",
-                viewAll ? "bg-fpl-purple/20 text-fpl-purple border-fpl-purple/40" : "bg-slate-900 text-slate-400 border-slate-800 hover:text-white"
-              )}
-            >
-              {viewAll ? "Single GW" : "View All"}
-            </button>
-          )}
+          <div className="flex items-center gap-2">
+            {/* User Requested Enveloped Chevron Bar */}
+            <div className="flex items-center gap-1 bg-slate-950 border border-slate-800 px-2 py-1 rounded-lg shadow-inner">
+              <button 
+                onClick={() => {
+                  setViewAll(false);
+                  setSelectedGwIndex(prev => Math.min(gws.length - 1, prev + 1));
+                }}
+                disabled={viewAll || activeGwIndex >= gws.length - 1}
+                className="p-1 rounded text-slate-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors" 
+                title="Previous Gameweek"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+              </button>
+
+              <span className="text-[9px] sm:text-[10px] font-mono text-emerald-400 font-bold px-2 select-none">
+                {viewAll ? `GWs ${gws[gws.length - 1]}–${gws[0]}` : `GW ${gws[activeGwIndex]}`}
+              </span>
+
+              <button 
+                onClick={() => {
+                  setViewAll(false);
+                  setSelectedGwIndex(prev => Math.max(0, prev - 1));
+                }}
+                disabled={viewAll || activeGwIndex <= 0}
+                className="p-1 rounded text-slate-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors" 
+                title="Next Gameweek"
+              >
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            {/* Toggle View All */}
+            {gws.length > 1 && (
+              <button
+                onClick={() => setViewAll(!viewAll)}
+                className={cn(
+                  "text-[9px] sm:text-[10px] font-mono font-black px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg border transition-all uppercase tracking-wider shadow-sm shrink-0",
+                  viewAll ? "bg-fpl-purple/20 text-fpl-purple border-fpl-purple/40" : "bg-slate-950 text-slate-400 border-slate-800 hover:text-white"
+                )}
+              >
+                {viewAll ? "Single GW" : "View All"}
+              </button>
+            )}
+          </div>
         </div>
+
+        {/* Full-Width Wrapping Gameweek Quick Pills (scales cleanly through GW38) */}
+        {gws.length > 1 && (
+          <div className="flex flex-wrap items-center gap-1.5 bg-slate-950/90 p-1.5 rounded-lg border border-slate-800">
+            {gws.map((gw, idx) => (
+              <button
+                key={gw}
+                onClick={() => {
+                  setViewAll(false);
+                  setSelectedGwIndex(idx);
+                }}
+                className={cn(
+                  "px-2 py-0.5 rounded text-[10px] font-mono font-bold transition-all",
+                  !viewAll && activeGwIndex === idx 
+                    ? "bg-fpl-green text-slate-950 shadow-sm font-black" 
+                    : "text-slate-400 hover:text-white hover:bg-slate-900"
+                )}
+              >
+                GW{gw}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {visibleGws.map(gwId => {
