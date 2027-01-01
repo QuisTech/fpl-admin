@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-29T10:33:19.632Z",
+  "generatedAt": "2027-01-01T10:47:49.419Z",
   "fuel": "native",
   "startGw": 1,
-  "endGw": 17,
+  "endGw": 18,
   "hasLivePoints": true,
   "totals": {
     "safe": {
-      "totalPoints": 1048,
-      "alphaVsTemplate": -138.7
+      "totalPoints": 1092,
+      "alphaVsTemplate": -164.8
     },
     "risky": {
-      "totalPoints": 846,
-      "alphaVsTemplate": -340.7
+      "totalPoints": 876,
+      "alphaVsTemplate": -380.8
     },
     "value": {
-      "totalPoints": 1256,
-      "alphaVsTemplate": 69.3
+      "totalPoints": 1354,
+      "alphaVsTemplate": 97.2
     },
     "template": {
-      "totalPoints": 1186.7
+      "totalPoints": 1256.8
     }
   },
   "gameweeks": [
@@ -33,41 +33,41 @@
           "Havertz (ARS)",
           "Osorio (CRY)",
           "Egan (HUL)",
-          "Ajayi (HUL)",
+          "Giles (HUL)",
           "Tzolakis (HUL)",
-          "Enzo (MCI)",
           "Haaland (MCI)",
           "B.Fernandes (MUN)",
-          "Gibbs-White (NFO)"
+          "Barnes (NEW)",
+          "Delap (NFO)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 83.9,
-        "projected8GwXp": 586.8,
-        "actualPoints": 59,
-        "averageXiEo": 27.2,
-        "alphaVsTemplate": -16.4
+        "projectedGwXp": 83.6,
+        "projected8GwXp": 578.3,
+        "actualPoints": 50,
+        "averageXiEo": 27.1,
+        "alphaVsTemplate": -25.4
       },
       "risky": {
         "mode": "RISKY",
         "startingXI": [
-          "J.Timber (ARS)",
+          "Saliba (ARS)",
           "Hincapie (ARS)",
           "Havertz (ARS)",
-          "N.Jackson (AVL)",
-          "Osorio (CRY)",
-          "Egan (HUL)",
           "Ajayi (HUL)",
+          "Giles (HUL)",
           "Tzolakis (HUL)",
           "Enzo (MCI)",
+          "Doku (MCI)",
           "Barnes (NEW)",
+          "Delap (NFO)",
           "Gibbs-White (NFO)"
         ],
         "captain": "Havertz (C)",
-        "projectedGwXp": 76.8,
-        "projected8GwXp": 544.6,
-        "actualPoints": 50,
-        "averageXiEo": 0.3,
-        "alphaVsTemplate": -25.4
+        "projectedGwXp": 76.9,
+        "projected8GwXp": 549.1,
+        "actualPoints": 48,
+        "averageXiEo": 0.1,
+        "alphaVsTemplate": -27.4
       },
       "value": {
         "mode": "VALUE",
@@ -77,7 +77,7 @@
           "White (ARS)",
           "Palmer (CHE)",
           "João Pedro (CHE)",
-          "Ajayi (HUL)",
+          "Giles (HUL)",
           "Szoboszlai (LIV)",
           "Isak (LIV)",
           "B.Fernandes (MUN)",
@@ -85,14 +85,14 @@
           "Barnes (NEW)"
         ],
         "captain": "B.Fernandes (C)",
-        "projectedGwXp": 68.3,
-        "projected8GwXp": 483.2,
-        "actualPoints": 82,
+        "projectedGwXp": 70.6,
+        "projected8GwXp": 496,
+        "actualPoints": 74,
         "averageXiEo": 53.5,
-        "alphaVsTemplate": 6.6
+        "alphaVsTemplate": -1.4
       },
-      "riskySwapCount": 3,
-      "riskyAvgSwapCost": 1.76,
+      "riskySwapCount": 5,
+      "riskyAvgSwapCost": 0.73,
       "riskyQuality": "WARNING"
     },
     {
@@ -102,45 +102,45 @@
         "mode": "SAFE",
         "startingXI": [
           "Hincapie (ARS)",
-          "Gyökeres (ARS)",
-          "Silva (BOU)",
           "Egan (HUL)",
-          "Ajayi (HUL)",
+          "Giles (HUL)",
           "Tzolakis (HUL)",
+          "Gvardiol (MCI)",
           "Foden (MCI)",
-          "Doku (MCI)",
           "Haaland (MCI)",
           "B.Fernandes (MUN)",
-          "Barnes (NEW)"
+          "Barnes (NEW)",
+          "Delap (NFO)",
+          "Gibbs-White (NFO)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 83.9,
-        "projected8GwXp": 563.5,
-        "actualPoints": 90,
-        "averageXiEo": 23.7,
-        "alphaVsTemplate": -32.8
+        "projectedGwXp": 83,
+        "projected8GwXp": 563.3,
+        "actualPoints": 105,
+        "averageXiEo": 24.4,
+        "alphaVsTemplate": -17.8
       },
       "risky": {
         "mode": "RISKY",
         "startingXI": [
           "Hincapie (ARS)",
           "Havertz (ARS)",
-          "N.Jackson (AVL)",
           "Silva (BOU)",
-          "Egan (HUL)",
           "Ajayi (HUL)",
+          "Giles (HUL)",
           "Tzolakis (HUL)",
           "Enzo (MCI)",
           "Doku (MCI)",
           "Haaland (MCI)",
-          "Barnes (NEW)"
+          "Barnes (NEW)",
+          "Gibbs-White (NFO)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 81.2,
-        "projected8GwXp": 556,
-        "actualPoints": 62,
+        "projectedGwXp": 81.5,
+        "projected8GwXp": 559,
+        "actualPoints": 70,
         "averageXiEo": 4.7,
-        "alphaVsTemplate": -60.8
+        "alphaVsTemplate": -52.8
       },
       "value": {
         "mode": "VALUE",
@@ -150,22 +150,22 @@
           "White (ARS)",
           "Palmer (CHE)",
           "João Pedro (CHE)",
-          "Egan (HUL)",
           "Ajayi (HUL)",
+          "Giles (HUL)",
           "Szoboszlai (LIV)",
           "Isak (LIV)",
           "B.Fernandes (MUN)",
           "Mbeumo (MUN)"
         ],
         "captain": "B.Fernandes (C)",
-        "projectedGwXp": 76,
-        "projected8GwXp": 484.3,
-        "actualPoints": 124,
-        "averageXiEo": 66.1,
-        "alphaVsTemplate": 1.2
+        "projectedGwXp": 77,
+        "projected8GwXp": 494.1,
+        "actualPoints": 121,
+        "averageXiEo": 66,
+        "alphaVsTemplate": -1.8
       },
-      "riskySwapCount": 3,
-      "riskyAvgSwapCost": 0.31,
+      "riskySwapCount": 5,
+      "riskyAvgSwapCost": 0.11,
       "riskyQuality": "WARNING"
     },
     {
@@ -174,55 +174,55 @@
       "safe": {
         "mode": "SAFE",
         "startingXI": [
+          "Hincapie (ARS)",
           "N.Jackson (AVL)",
           "Silva (BOU)",
-          "Osorio (CRY)",
-          "Branthwaite (EVE)",
+          "Thiago (BRE)",
           "Ajayi (HUL)",
+          "Giles (HUL)",
           "Tzolakis (HUL)",
           "Foden (MCI)",
-          "Doku (MCI)",
           "Haaland (MCI)",
           "B.Fernandes (MUN)",
           "Barnes (NEW)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 84.2,
-        "projected8GwXp": 548,
-        "actualPoints": 51,
-        "averageXiEo": 32.5,
-        "alphaVsTemplate": -9.4
+        "projectedGwXp": 82.9,
+        "projected8GwXp": 545.4,
+        "actualPoints": 58,
+        "averageXiEo": 32.7,
+        "alphaVsTemplate": -2.4
       },
       "risky": {
         "mode": "RISKY",
         "startingXI": [
-          "Maatsen (AVL)",
+          "Hincapie (ARS)",
           "N.Jackson (AVL)",
           "Silva (BOU)",
-          "Thomas-Asante (COV)",
-          "Osorio (CRY)",
+          "Thiago (BRE)",
           "Branthwaite (EVE)",
           "Ajayi (HUL)",
           "Tzolakis (HUL)",
           "Enzo (MCI)",
           "Doku (MCI)",
-          "Barnes (NEW)"
+          "Barnes (NEW)",
+          "Gibbs-White (NFO)"
         ],
-        "captain": "Doku (C)",
-        "projectedGwXp": 70.4,
-        "projected8GwXp": 499.5,
-        "actualPoints": 41,
-        "averageXiEo": 0.4,
-        "alphaVsTemplate": -19.4
+        "captain": "Thiago (C)",
+        "projectedGwXp": 76,
+        "projected8GwXp": 506.1,
+        "actualPoints": 40,
+        "averageXiEo": 1,
+        "alphaVsTemplate": -20.4
       },
       "value": {
         "mode": "VALUE",
         "startingXI": [
           "Calafiori (ARS)",
           "João Pedro (CHE)",
-          "Ajayi (HUL)",
+          "Affengruber (FUL)",
+          "Giles (HUL)",
           "Tzolakis (HUL)",
-          "Herrington (HUL)",
           "Gakpo (LIV)",
           "Isak (LIV)",
           "Gvardiol (MCI)",
@@ -231,14 +231,14 @@
           "Mbeumo (MUN)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 75.5,
-        "projected8GwXp": 484.5,
-        "actualPoints": 75,
+        "projectedGwXp": 75.1,
+        "projected8GwXp": 490.6,
+        "actualPoints": 77,
         "averageXiEo": 56.3,
-        "alphaVsTemplate": 14.6
+        "alphaVsTemplate": 16.6
       },
-      "riskySwapCount": 3,
-      "riskyAvgSwapCost": 2.02,
+      "riskySwapCount": 4,
+      "riskyAvgSwapCost": 1.23,
       "riskyQuality": "WARNING"
     },
     {
@@ -247,12 +247,12 @@
       "safe": {
         "mode": "SAFE",
         "startingXI": [
+          "Hincapie (ARS)",
           "Maatsen (AVL)",
           "N.Jackson (AVL)",
           "Suzuki (AVL)",
-          "Silva (BOU)",
-          "Thomas-Asante (COV)",
-          "O'Reilly (MCI)",
+          "Calvert-Lewin (LEE)",
+          "Elvedi (LEE)",
           "Foden (MCI)",
           "Haaland (MCI)",
           "B.Fernandes (MUN)",
@@ -260,33 +260,33 @@
           "Gibbs-White (NFO)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 75,
-        "projected8GwXp": 546.5,
-        "actualPoints": 36,
-        "averageXiEo": 13.3,
-        "alphaVsTemplate": -63.2
+        "projectedGwXp": 76.8,
+        "projected8GwXp": 543.7,
+        "actualPoints": 43,
+        "averageXiEo": 17.4,
+        "alphaVsTemplate": -56.2
       },
       "risky": {
         "mode": "RISKY",
         "startingXI": [
+          "Hincapie (ARS)",
           "Maatsen (AVL)",
           "N.Jackson (AVL)",
           "Suzuki (AVL)",
           "Silva (BOU)",
-          "Thomas-Asante (COV)",
+          "Thiago (BRE)",
+          "Rudoni (COV)",
           "Osorio (CRY)",
-          "O'Reilly (MCI)",
-          "Doku (MCI)",
-          "Haaland (MCI)",
-          "Barnes (NEW)",
-          "Maddison (TOT)"
+          "Elvedi (LEE)",
+          "Foden (MCI)",
+          "Barnes (NEW)"
         ],
-        "captain": "Haaland (C)",
-        "projectedGwXp": 75.8,
-        "projected8GwXp": 530.6,
-        "actualPoints": 29,
-        "averageXiEo": 8.5,
-        "alphaVsTemplate": -70.2
+        "captain": "N.Jackson (C)",
+        "projectedGwXp": 70,
+        "projected8GwXp": 499.4,
+        "actualPoints": 11,
+        "averageXiEo": 0.3,
+        "alphaVsTemplate": -88.2
       },
       "value": {
         "mode": "VALUE",
@@ -304,14 +304,14 @@
           "Haaland (MCI)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 70.6,
-        "projected8GwXp": 478,
+        "projectedGwXp": 71.7,
+        "projected8GwXp": 490.3,
         "actualPoints": 105,
         "averageXiEo": 76.4,
         "alphaVsTemplate": 5.8
       },
-      "riskySwapCount": 3,
-      "riskyAvgSwapCost": 0.66,
+      "riskySwapCount": 4,
+      "riskyAvgSwapCost": 1.38,
       "riskyQuality": "WARNING"
     },
     {
@@ -320,46 +320,46 @@
       "safe": {
         "mode": "SAFE",
         "startingXI": [
-          "Havertz (ARS)",
           "Maatsen (AVL)",
           "N.Jackson (AVL)",
-          "Suzuki (AVL)",
+          "Silva (BOU)",
+          "João Pedro (CHE)",
           "Mfuni (COV)",
           "Osorio (CRY)",
-          "Ajayi (HUL)",
+          "Tzolakis (HUL)",
           "Foden (MCI)",
           "Haaland (MCI)",
           "B.Fernandes (MUN)",
           "Barnes (NEW)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 77.3,
-        "projected8GwXp": 529.4,
-        "actualPoints": 40,
-        "averageXiEo": 11.6,
-        "alphaVsTemplate": -24.8
+        "projectedGwXp": 73.9,
+        "projected8GwXp": 531.3,
+        "actualPoints": 44,
+        "averageXiEo": 23.4,
+        "alphaVsTemplate": -20.8
       },
       "risky": {
         "mode": "RISKY",
         "startingXI": [
-          "Havertz (ARS)",
           "Maatsen (AVL)",
           "N.Jackson (AVL)",
+          "Silva (BOU)",
+          "Thiago (BRE)",
           "Mfuni (COV)",
           "Osorio (CRY)",
-          "Ajayi (HUL)",
           "Tzolakis (HUL)",
-          "Doku (MCI)",
+          "Foden (MCI)",
           "Haaland (MCI)",
           "B.Fernandes (MUN)",
           "Barnes (NEW)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 77.6,
-        "projected8GwXp": 524,
-        "actualPoints": 45,
-        "averageXiEo": 11.6,
-        "alphaVsTemplate": -19.8
+        "projectedGwXp": 75.4,
+        "projected8GwXp": 528.8,
+        "actualPoints": 49,
+        "averageXiEo": 11.7,
+        "alphaVsTemplate": -15.8
       },
       "value": {
         "mode": "VALUE",
@@ -377,15 +377,15 @@
           "Barnes (NEW)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 65.7,
-        "projected8GwXp": 494.8,
+        "projectedGwXp": 64.9,
+        "projected8GwXp": 495.5,
         "actualPoints": 68,
         "averageXiEo": 51.4,
         "alphaVsTemplate": 3.2
       },
-      "riskySwapCount": 2,
-      "riskyAvgSwapCost": 0.34,
-      "riskyQuality": "WARNING"
+      "riskySwapCount": 1,
+      "riskyAvgSwapCost": 0.31,
+      "riskyQuality": "PASS"
     },
     {
       "gameweek": 6,
@@ -394,45 +394,45 @@
         "mode": "SAFE",
         "startingXI": [
           "N.Jackson (AVL)",
-          "Suzuki (AVL)",
-          "De Cuyper (BHA)",
+          "Petrović (BOU)",
+          "Kluivert (BOU)",
+          "Silva (BOU)",
           "Hinshelwood (BHA)",
           "Gusto (CHE)",
-          "Thomas-Asante (COV)",
+          "João Pedro (CHE)",
           "Mfuni (COV)",
           "Haaland (MCI)",
           "B.Fernandes (MUN)",
-          "Barnes (NEW)",
-          "Maddison (TOT)"
+          "Barnes (NEW)"
         ],
-        "captain": "Haaland (C)",
-        "projectedGwXp": 75.8,
-        "projected8GwXp": 531.8,
-        "actualPoints": 55,
-        "averageXiEo": 21.8,
-        "alphaVsTemplate": -27.2
+        "captain": "B.Fernandes (C)",
+        "projectedGwXp": 69.6,
+        "projected8GwXp": 533.3,
+        "actualPoints": 39,
+        "averageXiEo": 23.6,
+        "alphaVsTemplate": -43.2
       },
       "risky": {
         "mode": "RISKY",
         "startingXI": [
           "N.Jackson (AVL)",
-          "Suzuki (AVL)",
+          "Kluivert (BOU)",
+          "Kroupi.Jr (BOU)",
+          "Silva (BOU)",
+          "Thiago (BRE)",
           "Hinshelwood (BHA)",
           "Gusto (CHE)",
-          "Thomas-Asante (COV)",
           "Mfuni (COV)",
           "Osorio (CRY)",
-          "Ajayi (HUL)",
-          "Foden (MCI)",
           "B.Fernandes (MUN)",
-          "Maddison (TOT)"
+          "Roefs (SUN)"
         ],
         "captain": "B.Fernandes (C)",
-        "projectedGwXp": 70.1,
-        "projected8GwXp": 501.9,
-        "actualPoints": 28,
+        "projectedGwXp": 65.4,
+        "projected8GwXp": 505,
+        "actualPoints": 24,
         "averageXiEo": 1.4,
-        "alphaVsTemplate": -54.2
+        "alphaVsTemplate": -58.2
       },
       "value": {
         "mode": "VALUE",
@@ -450,14 +450,14 @@
           "Haaland (MCI)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 70.5,
-        "projected8GwXp": 491.7,
+        "projectedGwXp": 70.4,
+        "projected8GwXp": 497.6,
         "actualPoints": 81,
         "averageXiEo": 68.1,
         "alphaVsTemplate": -1.2
       },
-      "riskySwapCount": 3,
-      "riskyAvgSwapCost": 1.25,
+      "riskySwapCount": 4,
+      "riskyAvgSwapCost": 0.88,
       "riskyQuality": "WARNING"
     },
     {
@@ -466,46 +466,46 @@
       "safe": {
         "mode": "SAFE",
         "startingXI": [
-          "Suzuki (AVL)",
-          "Tavernier (BOU)",
+          "N.Jackson (AVL)",
           "Silva (BOU)",
           "Hinshelwood (BHA)",
+          "João Pedro (CHE)",
           "Bogle (LEE)",
           "Foden (MCI)",
           "Haaland (MCI)",
           "B.Fernandes (MUN)",
-          "Hall (NEW)",
           "Barnes (NEW)",
+          "Roefs (SUN)",
           "Hume (SUN)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 81.7,
-        "projected8GwXp": 533.1,
-        "actualPoints": 79,
-        "averageXiEo": 18.9,
-        "alphaVsTemplate": 6
+        "projectedGwXp": 79.4,
+        "projected8GwXp": 534.5,
+        "actualPoints": 63,
+        "averageXiEo": 23.6,
+        "alphaVsTemplate": -10
       },
       "risky": {
         "mode": "RISKY",
         "startingXI": [
           "Manzambi (AVL)",
           "N.Jackson (AVL)",
-          "Suzuki (AVL)",
-          "Tavernier (BOU)",
+          "Kluivert (BOU)",
           "Silva (BOU)",
+          "Thiago (BRE)",
           "Hinshelwood (BHA)",
-          "Thomas-Asante (COV)",
+          "Gusto (CHE)",
           "Bogle (LEE)",
-          "O'Reilly (MCI)",
           "Foden (MCI)",
+          "Roefs (SUN)",
           "Hume (SUN)"
         ],
         "captain": "Foden (C)",
-        "projectedGwXp": 72.1,
-        "projected8GwXp": 494.1,
-        "actualPoints": 75,
-        "averageXiEo": 0.2,
-        "alphaVsTemplate": 2
+        "projectedGwXp": 70.5,
+        "projected8GwXp": 492.7,
+        "actualPoints": 57,
+        "averageXiEo": 0.1,
+        "alphaVsTemplate": -16
       },
       "value": {
         "mode": "VALUE",
@@ -513,8 +513,8 @@
           "Raya (ARS)",
           "Calafiori (ARS)",
           "Konsa (ARS)",
+          "N.Jackson (AVL)",
           "De Cuyper (BHA)",
-          "Hinshelwood (BHA)",
           "Groß (BHA)",
           "Rogers (CHE)",
           "Palmer (CHE)",
@@ -523,14 +523,14 @@
           "Hume (SUN)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 70,
-        "projected8GwXp": 458.3,
-        "actualPoints": 76,
+        "projectedGwXp": 69.6,
+        "projected8GwXp": 468,
+        "actualPoints": 72,
         "averageXiEo": 71.5,
-        "alphaVsTemplate": 3
+        "alphaVsTemplate": -1
       },
       "riskySwapCount": 4,
-      "riskyAvgSwapCost": 1.22,
+      "riskyAvgSwapCost": 1.31,
       "riskyQuality": "WARNING"
     },
     {
@@ -539,24 +539,24 @@
       "safe": {
         "mode": "SAFE",
         "startingXI": [
-          "N.Jackson (AVL)",
           "Silva (BOU)",
           "De Cuyper (BHA)",
-          "Thomas-Asante (COV)",
+          "Hinshelwood (BHA)",
+          "João Pedro (CHE)",
+          "Rudoni (COV)",
           "Mfuni (COV)",
           "Haaland (MCI)",
           "B.Fernandes (MUN)",
-          "Mbeumo (MUN)",
           "Barnes (NEW)",
           "Roefs (SUN)",
           "Hume (SUN)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 75.4,
+        "projectedGwXp": 75.2,
         "projected8GwXp": 529.1,
-        "actualPoints": 66,
-        "averageXiEo": 23.5,
-        "alphaVsTemplate": 34.4
+        "actualPoints": 52,
+        "averageXiEo": 31.2,
+        "alphaVsTemplate": 20.4
       },
       "risky": {
         "mode": "RISKY",
@@ -564,20 +564,20 @@
           "Manzambi (AVL)",
           "N.Jackson (AVL)",
           "Silva (BOU)",
+          "Thiago (BRE)",
           "Hinshelwood (BHA)",
-          "Colwill (CHE)",
+          "Gusto (CHE)",
           "Rudoni (COV)",
           "Mfuni (COV)",
-          "Tzolakis (HUL)",
-          "Isak (LIV)",
-          "Maddison (TOT)",
+          "Wirtz (LIV)",
+          "Roefs (SUN)",
           "Hume (SUN)"
         ],
-        "captain": "Isak (C)",
-        "projectedGwXp": 62.2,
-        "projected8GwXp": 492.3,
+        "captain": "Thiago (C)",
+        "projectedGwXp": 64.8,
+        "projected8GwXp": 501.2,
         "actualPoints": 57,
-        "averageXiEo": 0.1,
+        "averageXiEo": 0.2,
         "alphaVsTemplate": 25.4
       },
       "value": {
@@ -596,14 +596,14 @@
           "Haaland (MCI)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 61,
-        "projected8GwXp": 415.2,
+        "projectedGwXp": 59.6,
+        "projected8GwXp": 411.8,
         "actualPoints": 60,
         "averageXiEo": 62.5,
         "alphaVsTemplate": 28.4
       },
-      "riskySwapCount": 7,
-      "riskyAvgSwapCost": 0.66,
+      "riskySwapCount": 5,
+      "riskyAvgSwapCost": 0.7,
       "riskyQuality": "WARNING"
     },
     {
@@ -617,41 +617,41 @@
           "Suzuki (AVL)",
           "Silva (BOU)",
           "Mfuni (COV)",
-          "Calvert-Lewin (LEE)",
           "Wirtz (LIV)",
+          "Szoboszlai (LIV)",
           "Haaland (MCI)",
           "B.Fernandes (MUN)",
           "Barnes (NEW)",
           "Hume (SUN)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 74.5,
-        "projected8GwXp": 528.9,
-        "actualPoints": 37,
-        "averageXiEo": 31.3,
-        "alphaVsTemplate": -31.3
+        "projectedGwXp": 72,
+        "projected8GwXp": 531.8,
+        "actualPoints": 36,
+        "averageXiEo": 28.3,
+        "alphaVsTemplate": -32.3
       },
       "risky": {
         "mode": "RISKY",
         "startingXI": [
           "Maatsen (AVL)",
-          "Suzuki (AVL)",
-          "Hill (BOU)",
-          "Gomez (BHA)",
-          "Thomas-Asante (COV)",
+          "McGinn (AVL)",
+          "Thiago (BRE)",
           "Mfuni (COV)",
           "Wirtz (LIV)",
           "Szoboszlai (LIV)",
+          "O'Reilly (MCI)",
           "B.Fernandes (MUN)",
-          "Maddison (TOT)",
-          "Hume (SUN)"
+          "Roefs (SUN)",
+          "Hume (SUN)",
+          "Isidor (SUN)"
         ],
         "captain": "B.Fernandes (C)",
-        "projectedGwXp": 66.7,
-        "projected8GwXp": 501.4,
-        "actualPoints": 25,
+        "projectedGwXp": 67.9,
+        "projected8GwXp": 504.6,
+        "actualPoints": 26,
         "averageXiEo": 0.3,
-        "alphaVsTemplate": -43.3
+        "alphaVsTemplate": -42.3
       },
       "value": {
         "mode": "VALUE",
@@ -660,24 +660,24 @@
           "Konsa (ARS)",
           "N.Jackson (AVL)",
           "Tavernier (BOU)",
+          "Thiago (BRE)",
           "Groß (BHA)",
           "Rogers (CHE)",
           "Palmer (CHE)",
           "Haaland (MCI)",
           "Van Hecke (TOT)",
-          "Maddison (TOT)",
           "Hume (SUN)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 66.4,
-        "projected8GwXp": 453,
-        "actualPoints": 66,
-        "averageXiEo": 68.4,
-        "alphaVsTemplate": -2.3
+        "projectedGwXp": 65.2,
+        "projected8GwXp": 450.2,
+        "actualPoints": 75,
+        "averageXiEo": 68.5,
+        "alphaVsTemplate": 6.7
       },
       "riskySwapCount": 5,
-      "riskyAvgSwapCost": 0.69,
-      "riskyQuality": "WARNING"
+      "riskyAvgSwapCost": 0.68,
+      "riskyQuality": "PASS"
     },
     {
       "gameweek": 10,
@@ -685,46 +685,46 @@
       "safe": {
         "mode": "SAFE",
         "startingXI": [
-          "Manzambi (AVL)",
+          "Maatsen (AVL)",
+          "McGinn (AVL)",
           "N.Jackson (AVL)",
           "Silva (BOU)",
           "F.Kadıoğlu (BHA)",
-          "Calvert-Lewin (LEE)",
+          "Wirtz (LIV)",
           "Szoboszlai (LIV)",
           "Haaland (MCI)",
           "B.Fernandes (MUN)",
-          "Mbeumo (MUN)",
           "Roefs (SUN)",
           "Hume (SUN)"
         ],
-        "captain": "Haaland (C)",
-        "projectedGwXp": 75.7,
-        "projected8GwXp": 524.3,
-        "actualPoints": 56,
-        "averageXiEo": 34.7,
-        "alphaVsTemplate": -9.4
+        "captain": "B.Fernandes (C)",
+        "projectedGwXp": 75,
+        "projected8GwXp": 528.2,
+        "actualPoints": 81,
+        "averageXiEo": 27.4,
+        "alphaVsTemplate": 15.6
       },
       "risky": {
         "mode": "RISKY",
         "startingXI": [
           "Maatsen (AVL)",
-          "Suzuki (AVL)",
-          "Hill (BOU)",
+          "McGinn (AVL)",
+          "Thiago (BRE)",
           "F.Kadıoğlu (BHA)",
-          "Rudoni (COV)",
-          "Thomas-Asante (COV)",
+          "Hinshelwood (BHA)",
           "Wirtz (LIV)",
           "Szoboszlai (LIV)",
+          "O'Reilly (MCI)",
           "B.Fernandes (MUN)",
-          "Maddison (TOT)",
+          "Roefs (SUN)",
           "Hume (SUN)"
         ],
         "captain": "B.Fernandes (C)",
-        "projectedGwXp": 70.2,
-        "projected8GwXp": 499.2,
-        "actualPoints": 53,
-        "averageXiEo": 0.5,
-        "alphaVsTemplate": -12.4
+        "projectedGwXp": 71.6,
+        "projected8GwXp": 515.9,
+        "actualPoints": 65,
+        "averageXiEo": 0.3,
+        "alphaVsTemplate": -0.4
       },
       "value": {
         "mode": "VALUE",
@@ -742,14 +742,14 @@
           "Hume (SUN)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 60.2,
-        "projected8GwXp": 404.1,
+        "projectedGwXp": 59.2,
+        "projected8GwXp": 401.1,
         "actualPoints": 64,
         "averageXiEo": 68.4,
         "alphaVsTemplate": -1.4
       },
-      "riskySwapCount": 7,
-      "riskyAvgSwapCost": 0.45,
+      "riskySwapCount": 3,
+      "riskyAvgSwapCost": 0.51,
       "riskyQuality": "WARNING"
     },
     {
@@ -759,45 +759,45 @@
         "mode": "SAFE",
         "startingXI": [
           "Maatsen (AVL)",
-          "Manzambi (AVL)",
+          "McGinn (AVL)",
           "N.Jackson (AVL)",
-          "Silva (BOU)",
+          "F.Kadıoğlu (BHA)",
           "Mfuni (COV)",
+          "Wirtz (LIV)",
           "Haaland (MCI)",
           "B.Fernandes (MUN)",
           "Barnes (NEW)",
-          "Maddison (TOT)",
           "Roefs (SUN)",
           "Hume (SUN)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 79.1,
-        "projected8GwXp": 520.2,
-        "actualPoints": 50,
-        "averageXiEo": 30.2,
-        "alphaVsTemplate": 2.1
+        "projectedGwXp": 76.5,
+        "projected8GwXp": 524.9,
+        "actualPoints": 54,
+        "averageXiEo": 26.4,
+        "alphaVsTemplate": 6.1
       },
       "risky": {
         "mode": "RISKY",
         "startingXI": [
           "Maatsen (AVL)",
-          "Suzuki (AVL)",
+          "McGinn (AVL)",
           "Thiago (BRE)",
-          "Gomez (BHA)",
+          "Kostoulas (BHA)",
+          "Struijk (BHA)",
           "Mfuni (COV)",
           "Wirtz (LIV)",
+          "Szoboszlai (LIV)",
           "B.Fernandes (MUN)",
-          "Barnes (NEW)",
-          "Robertson (TOT)",
-          "Maddison (TOT)",
+          "Roefs (SUN)",
           "Hume (SUN)"
         ],
         "captain": "B.Fernandes (C)",
-        "projectedGwXp": 71.1,
-        "projected8GwXp": 498.5,
-        "actualPoints": 50,
-        "averageXiEo": 1.2,
-        "alphaVsTemplate": 2.1
+        "projectedGwXp": 70.5,
+        "projected8GwXp": 502.2,
+        "actualPoints": 53,
+        "averageXiEo": 0.4,
+        "alphaVsTemplate": 5.1
       },
       "value": {
         "mode": "VALUE",
@@ -815,14 +815,14 @@
           "Hume (SUN)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 70.1,
-        "projected8GwXp": 437.3,
+        "projectedGwXp": 68.7,
+        "projected8GwXp": 433.8,
         "actualPoints": 43,
         "averageXiEo": 63.8,
         "alphaVsTemplate": -4.9
       },
-      "riskySwapCount": 5,
-      "riskyAvgSwapCost": 0.54,
+      "riskySwapCount": 4,
+      "riskyAvgSwapCost": 0.71,
       "riskyQuality": "WARNING"
     },
     {
@@ -832,51 +832,50 @@
         "mode": "SAFE",
         "startingXI": [
           "Maatsen (AVL)",
+          "McGinn (AVL)",
           "N.Jackson (AVL)",
-          "Suzuki (AVL)",
+          "Thiago (BRE)",
           "F.Kadıoğlu (BHA)",
-          "Gomez (BHA)",
-          "Calvert-Lewin (LEE)",
+          "Tzolakis (HUL)",
+          "Wirtz (LIV)",
           "Haaland (MCI)",
           "B.Fernandes (MUN)",
-          "Mbeumo (MUN)",
           "Barnes (NEW)",
           "Hume (SUN)"
         ],
         "captain": "B.Fernandes (C)",
-        "projectedGwXp": 73.2,
-        "projected8GwXp": 526.3,
-        "actualPoints": 43,
-        "averageXiEo": 31.8,
-        "alphaVsTemplate": -16.6
+        "projectedGwXp": 72.8,
+        "projected8GwXp": 527.9,
+        "actualPoints": 40,
+        "averageXiEo": 26.5,
+        "alphaVsTemplate": -19.6
       },
       "risky": {
         "mode": "RISKY",
         "startingXI": [
-          "White (ARS)",
-          "Ødegaard (ARS)",
           "Maatsen (AVL)",
-          "Suzuki (AVL)",
           "Thiago (BRE)",
           "F.Kadıoğlu (BHA)",
           "Gomez (BHA)",
-          "Thomas-Asante (COV)",
+          "Kostoulas (BHA)",
+          "Tzolakis (HUL)",
           "Wirtz (LIV)",
+          "Szoboszlai (LIV)",
+          "Shaw (MUN)",
           "B.Fernandes (MUN)",
           "Hume (SUN)"
         ],
         "captain": "B.Fernandes (C)",
-        "projectedGwXp": 65.7,
-        "projected8GwXp": 498.7,
-        "actualPoints": 24,
-        "averageXiEo": 0.5,
-        "alphaVsTemplate": -35.6
+        "projectedGwXp": 70.1,
+        "projected8GwXp": 500.5,
+        "actualPoints": 31,
+        "averageXiEo": 0.4,
+        "alphaVsTemplate": -28.6
       },
       "value": {
         "mode": "VALUE",
         "startingXI": [
           "N.Jackson (AVL)",
-          "Suzuki (AVL)",
           "Tavernier (BOU)",
           "De Cuyper (BHA)",
           "Groß (BHA)",
@@ -885,17 +884,18 @@
           "Calvert-Lewin (LEE)",
           "Wirtz (LIV)",
           "Haaland (MCI)",
-          "Van Hecke (TOT)"
+          "Van Hecke (TOT)",
+          "Roefs (SUN)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 63.7,
-        "projected8GwXp": 437.3,
-        "actualPoints": 67,
+        "projectedGwXp": 62.9,
+        "projected8GwXp": 438,
+        "actualPoints": 66,
         "averageXiEo": 55.9,
-        "alphaVsTemplate": 7.4
+        "alphaVsTemplate": 6.4
       },
-      "riskySwapCount": 5,
-      "riskyAvgSwapCost": 0.69,
+      "riskySwapCount": 4,
+      "riskyAvgSwapCost": 0.86,
       "riskyQuality": "WARNING"
     },
     {
@@ -904,46 +904,46 @@
       "safe": {
         "mode": "SAFE",
         "startingXI": [
-          "Maatsen (AVL)",
+          "Ødegaard (ARS)",
           "N.Jackson (AVL)",
-          "Suzuki (AVL)",
+          "Thiago (BRE)",
           "F.Kadıoğlu (BHA)",
           "Gomez (BHA)",
-          "Mfuni (COV)",
+          "Tzolakis (HUL)",
           "Haaland (MCI)",
+          "Shaw (MUN)",
           "B.Fernandes (MUN)",
-          "Mbeumo (MUN)",
           "Barnes (NEW)",
           "Hume (SUN)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 73.5,
-        "projected8GwXp": 519.5,
-        "actualPoints": 68,
-        "averageXiEo": 26.7,
-        "alphaVsTemplate": 10.2
+        "projectedGwXp": 70.3,
+        "projected8GwXp": 522.5,
+        "actualPoints": 63,
+        "averageXiEo": 26.4,
+        "alphaVsTemplate": 5.2
       },
       "risky": {
         "mode": "RISKY",
         "startingXI": [
+          "White (ARS)",
           "Ødegaard (ARS)",
-          "Maatsen (AVL)",
-          "Buendía (AVL)",
-          "Suzuki (AVL)",
+          "McGinn (AVL)",
           "Thiago (BRE)",
           "F.Kadıoğlu (BHA)",
           "Gomez (BHA)",
           "Mfuni (COV)",
+          "Tzolakis (HUL)",
           "B.Fernandes (MUN)",
           "Mbeumo (MUN)",
           "Hume (SUN)"
         ],
         "captain": "B.Fernandes (C)",
         "projectedGwXp": 64.7,
-        "projected8GwXp": 498.9,
-        "actualPoints": 41,
-        "averageXiEo": 0.9,
-        "alphaVsTemplate": -16.8
+        "projected8GwXp": 510.2,
+        "actualPoints": 47,
+        "averageXiEo": 0.8,
+        "alphaVsTemplate": -10.8
       },
       "value": {
         "mode": "VALUE",
@@ -961,15 +961,15 @@
           "Van Hecke (TOT)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 65.8,
-        "projected8GwXp": 468.3,
+        "projectedGwXp": 65,
+        "projected8GwXp": 466.5,
         "actualPoints": 55,
         "averageXiEo": 62.7,
         "alphaVsTemplate": -2.8
       },
-      "riskySwapCount": 3,
-      "riskyAvgSwapCost": 0.86,
-      "riskyQuality": "WARNING"
+      "riskySwapCount": 4,
+      "riskyAvgSwapCost": 0.38,
+      "riskyQuality": "PASS"
     },
     {
       "gameweek": 14,
@@ -979,29 +979,29 @@
         "startingXI": [
           "White (ARS)",
           "Ødegaard (ARS)",
-          "N.Jackson (AVL)",
           "Suzuki (AVL)",
+          "Thiago (BRE)",
           "F.Kadıoğlu (BHA)",
           "Gomez (BHA)",
-          "Bogle (LEE)",
+          "Elvedi (LEE)",
           "Haaland (MCI)",
           "B.Fernandes (MUN)",
           "Barnes (NEW)",
           "Hume (SUN)"
         ],
         "captain": "B.Fernandes (C)",
-        "projectedGwXp": 75.9,
-        "projected8GwXp": 520.7,
-        "actualPoints": 69,
-        "averageXiEo": 26.5,
-        "alphaVsTemplate": 8.5
+        "projectedGwXp": 74.8,
+        "projected8GwXp": 521.9,
+        "actualPoints": 83,
+        "averageXiEo": 19.7,
+        "alphaVsTemplate": 22.5
       },
       "risky": {
         "mode": "RISKY",
         "startingXI": [
+          "White (ARS)",
           "Ødegaard (ARS)",
-          "Havertz (ARS)",
-          "Maatsen (AVL)",
+          "McGinn (AVL)",
           "Thiago (BRE)",
           "F.Kadıoğlu (BHA)",
           "Gomez (BHA)",
@@ -1012,8 +1012,8 @@
           "Hume (SUN)"
         ],
         "captain": "B.Fernandes (C)",
-        "projectedGwXp": 71.4,
-        "projected8GwXp": 491.3,
+        "projectedGwXp": 72.9,
+        "projected8GwXp": 502.6,
         "actualPoints": 81,
         "averageXiEo": 0.8,
         "alphaVsTemplate": 20.5
@@ -1023,7 +1023,6 @@
         "startingXI": [
           "Gabriel (ARS)",
           "N.Jackson (AVL)",
-          "Suzuki (AVL)",
           "Tavernier (BOU)",
           "Silva (BOU)",
           "De Cuyper (BHA)",
@@ -1031,18 +1030,19 @@
           "Calvert-Lewin (LEE)",
           "Wirtz (LIV)",
           "Haaland (MCI)",
-          "Barnes (NEW)"
+          "Barnes (NEW)",
+          "Roefs (SUN)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 63.8,
-        "projected8GwXp": 444.8,
-        "actualPoints": 54,
-        "averageXiEo": 52.1,
-        "alphaVsTemplate": -6.5
+        "projectedGwXp": 62.9,
+        "projected8GwXp": 443.1,
+        "actualPoints": 62,
+        "averageXiEo": 52,
+        "alphaVsTemplate": 1.5
       },
-      "riskySwapCount": 5,
-      "riskyAvgSwapCost": 0.74,
-      "riskyQuality": "WARNING"
+      "riskySwapCount": 4,
+      "riskyAvgSwapCost": 0.6,
+      "riskyQuality": "PASS"
     },
     {
       "gameweek": 15,
@@ -1051,45 +1051,45 @@
         "mode": "SAFE",
         "startingXI": [
           "Ødegaard (ARS)",
-          "Havertz (ARS)",
-          "N.Jackson (AVL)",
           "Silva (BOU)",
+          "Thiago (BRE)",
           "F.Kadıoğlu (BHA)",
-          "Gomez (BHA)",
-          "Bogle (LEE)",
+          "Kostoulas (BHA)",
+          "Elvedi (LEE)",
+          "Szoboszlai (LIV)",
           "Haaland (MCI)",
           "B.Fernandes (MUN)",
           "Roefs (SUN)",
           "Hume (SUN)"
         ],
-        "captain": "Haaland (C)",
-        "projectedGwXp": 69.8,
-        "projected8GwXp": 507.1,
-        "actualPoints": 82,
-        "averageXiEo": 28.4,
-        "alphaVsTemplate": 20.8
+        "captain": "B.Fernandes (C)",
+        "projectedGwXp": 70.6,
+        "projected8GwXp": 508.5,
+        "actualPoints": 55,
+        "averageXiEo": 22.6,
+        "alphaVsTemplate": -6.2
       },
       "risky": {
         "mode": "RISKY",
         "startingXI": [
           "Ødegaard (ARS)",
           "Havertz (ARS)",
+          "Kluivert (BOU)",
+          "Kayode (BRE)",
           "Thiago (BRE)",
           "F.Kadıoğlu (BHA)",
           "Gomez (BHA)",
-          "Neto (CHE)",
-          "Rushworth (COV)",
-          "Bogle (LEE)",
-          "Gvardiol (MCI)",
+          "Elvedi (LEE)",
           "B.Fernandes (MUN)",
+          "Roefs (SUN)",
           "Hume (SUN)"
         ],
         "captain": "B.Fernandes (C)",
-        "projectedGwXp": 66.3,
-        "projected8GwXp": 487.4,
-        "actualPoints": 63,
+        "projectedGwXp": 68.3,
+        "projected8GwXp": 490.8,
+        "actualPoints": 64,
         "averageXiEo": 0.6,
-        "alphaVsTemplate": 1.8
+        "alphaVsTemplate": 2.8
       },
       "value": {
         "mode": "VALUE",
@@ -1107,15 +1107,15 @@
           "Roefs (SUN)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 58.6,
-        "projected8GwXp": 384.8,
+        "projectedGwXp": 58.1,
+        "projected8GwXp": 384.1,
         "actualPoints": 72,
         "averageXiEo": 44.9,
         "alphaVsTemplate": 10.8
       },
       "riskySwapCount": 4,
-      "riskyAvgSwapCost": 0.62,
-      "riskyQuality": "PASS"
+      "riskyAvgSwapCost": 0.55,
+      "riskyQuality": "WARNING"
     },
     {
       "gameweek": 16,
@@ -1123,56 +1123,56 @@
       "safe": {
         "mode": "SAFE",
         "startingXI": [
-          "N.Jackson (AVL)",
-          "Suzuki (AVL)",
+          "Petrović (BOU)",
+          "Kluivert (BOU)",
+          "Thiago (BRE)",
           "De Cuyper (BHA)",
           "Groß (BHA)",
           "Colwill (CHE)",
-          "Rudoni (COV)",
-          "Bogle (LEE)",
-          "Calvert-Lewin (LEE)",
+          "Elvedi (LEE)",
           "Haaland (MCI)",
           "B.Fernandes (MUN)",
+          "Barnes (NEW)",
           "Hume (SUN)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 72.3,
-        "projected8GwXp": 520.1,
-        "actualPoints": 100,
-        "averageXiEo": 48.9,
-        "alphaVsTemplate": 9.8
+        "projectedGwXp": 73.3,
+        "projected8GwXp": 521,
+        "actualPoints": 103,
+        "averageXiEo": 39.9,
+        "alphaVsTemplate": 12.8
       },
       "risky": {
         "mode": "RISKY",
         "startingXI": [
           "Ødegaard (ARS)",
           "Havertz (ARS)",
-          "Maatsen (AVL)",
           "McGinn (AVL)",
-          "Suzuki (AVL)",
+          "Petrović (BOU)",
+          "Kluivert (BOU)",
           "Thiago (BRE)",
-          "Gomez (BHA)",
+          "F.Kadıoğlu (BHA)",
           "Colwill (CHE)",
-          "Bogle (LEE)",
+          "Elvedi (LEE)",
           "Mbeumo (MUN)",
           "Hume (SUN)"
         ],
-        "captain": "Havertz (C)",
-        "projectedGwXp": 61.9,
-        "projected8GwXp": 469.1,
-        "actualPoints": 73,
-        "averageXiEo": 1.2,
-        "alphaVsTemplate": -17.2
+        "captain": "Ødegaard (C)",
+        "projectedGwXp": 66.1,
+        "projected8GwXp": 477.8,
+        "actualPoints": 44,
+        "averageXiEo": 0.9,
+        "alphaVsTemplate": -46.2
       },
       "value": {
         "mode": "VALUE",
         "startingXI": [
+          "Ødegaard (ARS)",
           "Tavernier (BOU)",
           "Silva (BOU)",
           "Verbruggen (BHA)",
           "De Cuyper (BHA)",
           "Groß (BHA)",
-          "Neto (CHE)",
           "Muharemović (LEE)",
           "Calvert-Lewin (LEE)",
           "Wirtz (LIV)",
@@ -1180,14 +1180,14 @@
           "Hume (SUN)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 64.1,
-        "projected8GwXp": 405.9,
+        "projectedGwXp": 64.9,
+        "projected8GwXp": 406.7,
         "actualPoints": 102,
-        "averageXiEo": 50.5,
+        "averageXiEo": 50.7,
         "alphaVsTemplate": 11.8
       },
-      "riskySwapCount": 7,
-      "riskyAvgSwapCost": 0.91,
+      "riskySwapCount": 5,
+      "riskyAvgSwapCost": 1.08,
       "riskyQuality": "WARNING"
     },
     {
@@ -1202,40 +1202,40 @@
           "Verbruggen (BHA)",
           "De Cuyper (BHA)",
           "Groß (BHA)",
-          "Bogle (LEE)",
-          "Calvert-Lewin (LEE)",
+          "Elvedi (LEE)",
+          "Wirtz (LIV)",
           "Haaland (MCI)",
           "Mbeumo (MUN)",
           "Hume (SUN)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 74.3,
-        "projected8GwXp": 503.6,
-        "actualPoints": 67,
+        "projectedGwXp": 74.7,
+        "projected8GwXp": 504.7,
+        "actualPoints": 66,
         "averageXiEo": 53.3,
-        "alphaVsTemplate": 0.6
+        "alphaVsTemplate": -0.4
       },
       "risky": {
         "mode": "RISKY",
         "startingXI": [
           "Havertz (ARS)",
-          "Maatsen (AVL)",
           "McGinn (AVL)",
           "Suzuki (AVL)",
-          "Groß (BHA)",
+          "Kluivert (BOU)",
+          "Thiago (BRE)",
+          "F.Kadıoğlu (BHA)",
           "Colwill (CHE)",
           "Neto (CHE)",
-          "Enzo (MCI)",
           "Gvardiol (MCI)",
           "Mbeumo (MUN)",
           "Hume (SUN)"
         ],
         "captain": "Mbeumo (C)",
-        "projectedGwXp": 66.9,
-        "projected8GwXp": 461.2,
-        "actualPoints": 49,
-        "averageXiEo": 8.9,
-        "alphaVsTemplate": -17.4
+        "projectedGwXp": 67.9,
+        "projected8GwXp": 465.9,
+        "actualPoints": 48,
+        "averageXiEo": 1.1,
+        "alphaVsTemplate": -18.4
       },
       "value": {
         "mode": "VALUE",
@@ -1245,21 +1245,94 @@
           "Groß (BHA)",
           "Rogers (CHE)",
           "Colwill (CHE)",
-          "Neto (CHE)",
           "Calvert-Lewin (LEE)",
+          "Elvedi (LEE)",
           "Wirtz (LIV)",
           "Haaland (MCI)",
           "Mbeumo (MUN)",
           "Hume (SUN)"
         ],
         "captain": "Haaland (C)",
-        "projectedGwXp": 73.4,
-        "projected8GwXp": 497.2,
-        "actualPoints": 62,
+        "projectedGwXp": 74,
+        "projected8GwXp": 505.1,
+        "actualPoints": 63,
         "averageXiEo": 56.7,
-        "alphaVsTemplate": -4.4
+        "alphaVsTemplate": -3.4
       },
       "riskySwapCount": 8,
+      "riskyAvgSwapCost": 0.61,
+      "riskyQuality": "WARNING"
+    },
+    {
+      "gameweek": 18,
+      "templateScore": 70.1,
+      "safe": {
+        "mode": "SAFE",
+        "startingXI": [
+          "Ødegaard (ARS)",
+          "N.Jackson (AVL)",
+          "Verbruggen (BHA)",
+          "De Cuyper (BHA)",
+          "Groß (BHA)",
+          "Colwill (CHE)",
+          "Egan (HUL)",
+          "Wirtz (LIV)",
+          "Haaland (MCI)",
+          "B.Fernandes (MUN)",
+          "Hume (SUN)"
+        ],
+        "captain": "B.Fernandes (C)",
+        "projectedGwXp": 74.9,
+        "projected8GwXp": 509.4,
+        "actualPoints": 57,
+        "averageXiEo": 51.1,
+        "alphaVsTemplate": -13.1
+      },
+      "risky": {
+        "mode": "RISKY",
+        "startingXI": [
+          "McGinn (AVL)",
+          "Colwill (CHE)",
+          "Neto (CHE)",
+          "Egan (HUL)",
+          "Tzolakis (HUL)",
+          "Bogle (LEE)",
+          "Isak (LIV)",
+          "B.Fernandes (MUN)",
+          "Mbeumo (MUN)",
+          "Delap (NFO)",
+          "Hume (SUN)"
+        ],
+        "captain": "B.Fernandes (C)",
+        "projectedGwXp": 68.9,
+        "projected8GwXp": 472.7,
+        "actualPoints": 61,
+        "averageXiEo": 3.8,
+        "alphaVsTemplate": -9.1
+      },
+      "value": {
+        "mode": "VALUE",
+        "startingXI": [
+          "Silva (BOU)",
+          "Thiago (BRE)",
+          "De Cuyper (BHA)",
+          "Groß (BHA)",
+          "Rogers (CHE)",
+          "Tzolakis (HUL)",
+          "Muharemović (LEE)",
+          "Calvert-Lewin (LEE)",
+          "Wirtz (LIV)",
+          "Haaland (MCI)",
+          "Barnes (NEW)"
+        ],
+        "captain": "Haaland (C)",
+        "projectedGwXp": 66.6,
+        "projected8GwXp": 431.2,
+        "actualPoints": 94,
+        "averageXiEo": 63,
+        "alphaVsTemplate": 23.9
+      },
+      "riskySwapCount": 7,
       "riskyAvgSwapCost": 0.66,
       "riskyQuality": "WARNING"
     }
